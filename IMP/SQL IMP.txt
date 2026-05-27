@@ -294,6 +294,9 @@ Null values
 Backend Validation
 Stored procedure validation
 Trigger validation
+
+-----------------------------------
+
 23. Important Real-Time Queries for Testers
 Duplicate Records
 SELECT email, COUNT(*)
@@ -311,6 +314,9 @@ Count Employees by Department
 SELECT department, COUNT(*)
 FROM employees
 GROUP BY department;
+
+-----------------------------------
+
 24. SQL in Automation Testing
 Selenium + SQL Usage
 Validate DB after UI actions
@@ -319,6 +325,9 @@ Check transactions
 API + SQL Usage
 Verify API-created data
 Validate response persistence
+
+-----------------------------------
+
 25. JDBC Basics for Automation Testers
 Steps
 Load Driver
@@ -345,6 +354,9 @@ while(rs.next()) {
 }
 
 con.close();
+
+-----------------------------------
+
 26. Common SQL Interview Questions
 Basic
 Difference between DELETE and TRUNCATE?
@@ -358,6 +370,9 @@ Advanced
 Explain ACID properties.
 What are indexes?
 How do you validate DB in automation?
+
+-----------------------------------
+
 27. Frequently Asked Scenario Questions
 Scenario 1
 
@@ -385,6 +400,9 @@ Trigger API
 Capture response ID
 Run DB query
 Compare values
+
+-----------------------------------
+
 28. Most Important SQL Topics for Automation Engineers
 Must Prepare
 SELECT Queries
@@ -396,12 +414,18 @@ Constraints
 Transactions
 JDBC
 Real-time validation queries
+
+-----------------------------------
+
 29. Best Practice Tips
 Learn JOINS thoroughly
 Practice real-time queries
 Understand backend validations
 Practice JDBC integration
 Learn DB validation in frameworks
+
+-----------------------------------
+
 30. Mini Real-Time Example
 Scenario
 
@@ -417,3 +441,5 @@ User created
 Correct data saved
 Timestamp generated
 Status active
+
+-----------------------------------
