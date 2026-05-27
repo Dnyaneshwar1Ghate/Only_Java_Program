@@ -41,14 +41,98 @@ public void teardown() {
 }
 
 -----------------------------------
+4. @BeforeClass and @AfterClass
+
+@BeforeClass
+public void beforeClass() {
+
+    System.out.println("Before Class");
+}
+
+@AfterClass
+public void afterClass() {
+
+    System.out.println("After Class");
+}
+
 -----------------------------------
+5. @BeforeTest and @AfterTest
+
+@BeforeTest
+public void beforeTest() {
+
+    System.out.println("Before Test");
+}
+
+@AfterTest
+public void afterTest() {
+
+    System.out.println("After Test");
+}
+
 -----------------------------------
+6. @BeforeSuite and @AfterSuite
+
+@BeforeSuite
+public void startSuite() {
+
+    System.out.println("Suite Started");
+}
+
+@AfterSuite
+public void endSuite() {
+
+    System.out.println("Suite Ended");
+}
+
 -----------------------------------
+7. Priority in TestNG
+
+@Test(priority = 1)
+public void login() {}
+
+@Test(priority = 2)
+public void dashboard() {}
+
 -----------------------------------
+8. Disable Test Case
+
+@Test(enabled = false)
+public void skipTest() {
+
+}
 -----------------------------------
+9. Test Description
+
+@Test(description = "Verify login functionality")
+public void loginTest() {
+
+}
+
 -----------------------------------
+10. Grouping Test Cases
+
+@Test(groups = {"smoke"})
+public void login() {
+
+}
+
+@Test(groups = {"regression"})
+public void payment() {
+
+}
+
 -----------------------------------
+11. Execute Groups from XML
+
+<groups>
+    <run>
+        <include name="smoke"/>
+    </run>
+</groups>
+
 -----------------------------------
+
 -----------------------------------
 -----------------------------------
 -----------------------------------
