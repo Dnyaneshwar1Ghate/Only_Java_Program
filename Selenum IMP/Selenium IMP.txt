@@ -255,7 +255,7 @@ js.executeScript("arguments[0].click();", element);
 WebDriver driver = new ChromeDriver();
 
 driver.manage().window().maximize();
-------------------------------------
+-----------------------------------
 28. XPath Examples
 
 // Absolute XPath
@@ -270,13 +270,13 @@ driver.manage().window().maximize();
 // Text
 //button[text()='Login']
 
-------------------------------------
+-----------------------------------
 29. CSS Selector Examples
 
 #email          // id
 .input-field    // class
 input[type='text']
-------------------------------------
+-----------------------------------
 30. Handle Auto Suggestions
 
 List<WebElement> options =
@@ -289,7 +289,7 @@ for (WebElement option : options) {
     }
 }
 
-------------------------------------
+-----------------------------------
 31. Handling Broken Links
 
 List<WebElement> links = driver.findElements(By.tagName("a"));
@@ -309,14 +309,14 @@ for (WebElement link : links) {
 }
 
 
-------------------------------------
+-----------------------------------
 32. Get Page Source
 
 String pageSource = driver.getPageSource();
 
 System.out.println(pageSource);
 
-------------------------------------
+-----------------------------------
 33. Handle Nested Frames
 
 driver.switchTo().frame("frame1");
@@ -325,7 +325,7 @@ driver.switchTo().frame("frame2");
 
 driver.switchTo().defaultContent();
 
-------------------------------------
+-----------------------------------
 34. Clear Text Box
 
 WebElement textbox =
@@ -333,13 +333,13 @@ driver.findElement(By.id("username"));
 
 textbox.clear();
 
-------------------------------------
+-----------------------------------
 35. Submit Form
 
 driver.findElement(By.id("loginForm"))
       .submit();
 
-------------------------------------
+-----------------------------------
 36. Get Window Size & Position
 
 Dimension size = driver.manage()
@@ -348,13 +348,13 @@ Dimension size = driver.manage()
 Point position = driver.manage()
                        .window().getPosition();
 
-------------------------------------
+-----------------------------------
 37. Set Browser Window Size
 
 driver.manage().window()
       .setSize(new Dimension(1024, 768));
 
-------------------------------------
+-----------------------------------
 38. Handle SSL Certificate Error
 
 ChromeOptions options = new ChromeOptions();
@@ -364,7 +364,7 @@ options.setAcceptInsecureCerts(true);
 WebDriver driver =
 new ChromeDriver(options);
 
-------------------------------------
+-----------------------------------
 39. Open Browser in Headless Mode
 
 ChromeOptions options = new ChromeOptions();
@@ -374,34 +374,34 @@ options.addArguments("--headless");
 WebDriver driver =
 new ChromeDriver(options);
 
-------------------------------------
+-----------------------------------
 40. Disable Browser Notifications
 
 ChromeOptions options = new ChromeOptions();
 
 options.addArguments("--disable-notifications");
 
-------------------------------------
+-----------------------------------
 41. Maximize Browser Window
 
 driver.manage().window().maximize();
 
-------------------------------------
+-----------------------------------
 42. Minimize Browser Window
 
 driver.manage().window().minimize();
 
-------------------------------------
+-----------------------------------
 43. Delete Cookies
 
 driver.manage().deleteAllCookies();
 
-------------------------------------
+-----------------------------------
 44. Refresh Page
 
 driver.navigate().refresh();
 
-------------------------------------
+-----------------------------------
 45. Verify Page Title
 
 String actualTitle = driver.getTitle();
@@ -410,14 +410,14 @@ if(actualTitle.equals("Dashboard")) {
     System.out.println("Title matched");
 }
 
-------------------------------------
+-----------------------------------
 46. Verify Current URL
 
 String url = driver.getCurrentUrl();
 
 System.out.println(url);
 
-------------------------------------
+-----------------------------------
 47. Implicit vs Explicit Wait
 
 // Implicit Wait
@@ -431,7 +431,7 @@ new WebDriverWait(driver, Duration.ofSeconds(10));
 wait.until(ExpectedConditions.elementToBeClickable(
 By.id("login")));
 
-------------------------------------
+-----------------------------------
 48. Select Multiple Values from Dropdown
 
 Select select =
@@ -440,14 +440,14 @@ new Select(driver.findElement(By.id("cars")));
 select.selectByVisibleText("BMW");
 
 select.selectByVisibleText("Audi");
-------------------------------------
+-----------------------------------
 49. Deselect Dropdown Values
 
 select.deselectAll();
 
 select.deselectByVisibleText("BMW");
 
-------------------------------------
+-----------------------------------
 50. Count Dropdown Options
 
 List<WebElement> options =
@@ -455,13 +455,13 @@ select.getOptions();
 
 System.out.println(options.size());
 
-------------------------------------
+-----------------------------------
 51. Handle Date Picker
 
 driver.findElement(By.id("date"))
       .sendKeys("27-05-2026");
 
-------------------------------------
+-----------------------------------
 52. Double Click Action
 
 Actions action = new Actions(driver);
@@ -469,48 +469,48 @@ Actions action = new Actions(driver);
 action.doubleClick(element).perform();
 
 
-------------------------------------
+-----------------------------------
 53. Right Click Action
 
 Actions action = new Actions(driver);
 
 action.contextClick(element).perform();
 
-------------------------------------
+-----------------------------------
 54. Click and Hold
 
 Actions action = new Actions(driver);
 
 action.clickAndHold(element).perform();
 
-------------------------------------
+-----------------------------------
 55. Release Mouse Action
 
 Actions action = new Actions(driver);
 
 action.release(element).perform();
 
-------------------------------------
+-----------------------------------
 56. Move by Offset
 
 Actions action = new Actions(driver);
 
 action.moveByOffset(100, 200).perform();
 
-------------------------------------
+-----------------------------------
 57. Send Keyboard Keys using Actions
 
 Actions action = new Actions(driver);
 
 action.sendKeys(Keys.ENTER).perform();
 
-------------------------------------
+-----------------------------------
 58. Press ENTER Key
 
 driver.findElement(By.id("search"))
       .sendKeys(Keys.ENTER);
 
-------------------------------------
+-----------------------------------
 59. Copy-Paste using Keys
 
 WebElement input =
@@ -520,7 +520,7 @@ input.sendKeys(Keys.CONTROL + "a");
 input.sendKeys(Keys.CONTROL + "c");
 input.sendKeys(Keys.CONTROL + "v");
 
-------------------------------------
+-----------------------------------
 60. Handle Infinite Scroll
 JavascriptExecutor js =
 (JavascriptExecutor) driver;
@@ -528,7 +528,7 @@ JavascriptExecutor js =
 js.executeScript(
 "window.scrollTo(0, document.body.scrollHeight)");
 
-------------------------------------
+-----------------------------------
 61. Scroll Horizontally
 
 JavascriptExecutor js =
@@ -536,13 +536,13 @@ JavascriptExecutor js =
 
 js.executeScript("window.scrollBy(500,0)");
 
-------------------------------------
+-----------------------------------
 62. Get CSS Value
 
 String color =
 element.getCssValue("color");
 
-------------------------------------
+-----------------------------------
 63. Handle Read-Only Textbox
 
 JavascriptExecutor js =
@@ -552,7 +552,7 @@ js.executeScript(
 "arguments[0].removeAttribute('readonly')",
 element);
 
-------------------------------------
+-----------------------------------
 64. Highlight Element
 
 JavascriptExecutor js =
@@ -562,25 +562,25 @@ js.executeScript(
 "arguments[0].style.border='3px solid red'",
 element);
 
-------------------------------------
+-----------------------------------
 65. Generate Random Email
 
 String email =
 "user" + System.currentTimeMillis() + "@gmail.com";
 
-------------------------------------
+-----------------------------------
 66. Take Full Page Screenshot
 
 File src =
 ((TakesScreenshot)driver)
 .getScreenshotAs(OutputType.FILE);
 
-------------------------------------
+-----------------------------------
 67. Close Specific Browser Tab
 
 driver.close();
 
-------------------------------------
+-----------------------------------
 68. Switch Between Tabs
 
 ArrayList<String> tabs =
@@ -588,7 +588,7 @@ new ArrayList<>(driver.getWindowHandles());
 
 driver.switchTo().window(tabs.get(1));
 
-------------------------------------
+-----------------------------------
 69. Get Element Location
 
 Point point = element.getLocation();
@@ -596,7 +596,7 @@ Point point = element.getLocation();
 System.out.println(point.x);
 System.out.println(point.y);
 	
-------------------------------------
+-----------------------------------
 70. Get Element Size
 
 Dimension dim = element.getSize();
@@ -604,29 +604,29 @@ Dimension dim = element.getSize();
 System.out.println(dim.height);
 System.out.println(dim.width);
 
-------------------------------------
+-----------------------------------
 71. Verify Element is Displayed
 
 element.isDisplayed();
 
-------------------------------------
+-----------------------------------
 72. Verify Element is Enabled
 
 element.isEnabled();
 
-------------------------------------
+-----------------------------------
 73. Verify Element is Selected
 
 element.isSelected();
 
-------------------------------------
+-----------------------------------
 74. Drag Slider
 
 Actions action = new Actions(driver);
 
 action.dragAndDropBy(slider, 50, 0).perform();
 
-------------------------------------
+-----------------------------------
 75. Handle Tooltips
 
 String tooltip =
@@ -634,7 +634,7 @@ element.getAttribute("title");
 
 System.out.println(tooltip);
 
-------------------------------------
+-----------------------------------
 76. Execute Async JavaScript
 
 JavascriptExecutor js =
@@ -643,7 +643,7 @@ JavascriptExecutor js =
 js.executeAsyncScript(
 "window.setTimeout(arguments[arguments.length - 1], 3000);");
 
-------------------------------------
+-----------------------------------
 77. Fluent Wait with Custom Polling
 
 Wait<WebDriver> wait =
@@ -656,68 +656,382 @@ WebElement element =
 wait.until(driver ->
 driver.findElement(By.id("login")));
 
-------------------------------------
+-----------------------------------
+78. Handle StaleElementReferenceException
 
-------------------------------------
+try {
+    element.click();
+}
+catch (StaleElementReferenceException e) {
 
-------------------------------------
+    element = driver.findElement(By.id("btn"));
+    element.click();
+}
 
-------------------------------------
 
-------------------------------------
+-----------------------------------
+79. Retry Failed Element Click
 
-------------------------------------
+int attempts = 0;
 
-------------------------------------
+while(attempts < 3) {
 
-------------------------------------
+    try {
+        driver.findElement(By.id("submit")).click();
+        break;
+    }
+    catch(Exception e) {
+        attempts++;
+    }
+}
 
-------------------------------------
+-----------------------------------
+80. Wait Until Page Loads Completely
 
-------------------------------------
+WebDriverWait wait =
+new WebDriverWait(driver, Duration.ofSeconds(30));
 
-------------------------------------
+wait.until(webDriver ->
+((JavascriptExecutor) webDriver)
+.executeScript("return document.readyState")
+.equals("complete"));
 
-------------------------------------
+-----------------------------------
+81. Capture Browser Console Logs
 
-------------------------------------
+LogEntries logs =
+driver.manage().logs().get(LogType.BROWSER);
 
-------------------------------------
+for(LogEntry entry : logs) {
+    System.out.println(entry.getMessage());
+}
 
-------------------------------------
+-----------------------------------
+82. Capture Network Logs (Chrome DevTools)
 
-------------------------------------
+DevTools devTools =
+((ChromeDriver) driver).getDevTools();
 
-------------------------------------
+devTools.createSession();
 
-------------------------------------
+-----------------------------------
+83. Block URLs using DevTools
 
-------------------------------------
+devTools.send(Network.enable(
+Optional.empty(),
+Optional.empty(),
+Optional.empty()));
 
-------------------------------------
+devTools.send(Network.setBlockedURLs(
+List.of("*.png", "*.jpg")));
 
-------------------------------------
+-----------------------------------
+84. Emulate Mobile Device
 
-------------------------------------
+Map<String, String> mobile =
+new HashMap<>();
 
-------------------------------------
+mobile.put("deviceName", "iPhone X");
 
-------------------------------------
+ChromeOptions options =
+new ChromeOptions();
 
-------------------------------------
+options.setExperimentalOption(
+"mobileEmulation", mobile);
 
-------------------------------------
+WebDriver driver =
+new ChromeDriver(options);
 
-------------------------------------
+-----------------------------------
+85. Run Tests in Incognito Mode
 
-------------------------------------
+ChromeOptions options =
+new ChromeOptions();
 
-------------------------------------
+options.addArguments("--incognito");
 
-------------------------------------
+WebDriver driver =
+new ChromeDriver(options);
 
-------------------------------------
+-----------------------------------
+86. Disable Images for Faster Execution
 
+ChromeOptions options =
+new ChromeOptions();
+
+Map<String, Object> prefs =
+new HashMap<>();
+
+prefs.put(
+"profile.managed_default_content_settings.images", 2);
+
+options.setExperimentalOption("prefs", prefs);
+
+-----------------------------------
+87. Handle Shadow DOM
+
+WebElement shadowHost =
+driver.findElement(By.cssSelector("#shadow-host"));
+
+SearchContext shadowRoot =
+shadowHost.getShadowRoot();
+
+WebElement element =
+shadowRoot.findElement(By.cssSelector("#shadow-element"));
+
+-----------------------------------
+88. Scroll Until Element Visible
+
+JavascriptExecutor js =
+(JavascriptExecutor) driver;
+
+js.executeScript(
+"arguments[0].scrollIntoView({block:'center'});",
+element);
+
+-----------------------------------
+89. Upload File using Robot Class
+
+StringSelection file =
+new StringSelection("C:\\test.pdf");
+
+Toolkit.getDefaultToolkit()
+.getSystemClipboard()
+.setContents(file, null);
+
+Robot robot = new Robot();
+
+robot.keyPress(KeyEvent.VK_CONTROL);
+robot.keyPress(KeyEvent.VK_V);
+
+robot.keyRelease(KeyEvent.VK_V);
+robot.keyRelease(KeyEvent.VK_CONTROL);
+
+robot.keyPress(KeyEvent.VK_ENTER);
+robot.keyRelease(KeyEvent.VK_ENTER);
+
+-----------------------------------
+90. Download File in Chrome
+
+HashMap<String, Object> prefs =
+new HashMap<>();
+
+prefs.put(
+"download.default_directory",
+"C:\\Downloads");
+
+ChromeOptions options =
+new ChromeOptions();
+
+options.setExperimentalOption("prefs", prefs);
+
+-----------------------------------
+91. Headless Browser with Window Size
+
+ChromeOptions options =
+new ChromeOptions();
+
+options.addArguments("--headless");
+options.addArguments("window-size=1920,1080");
+
+
+-----------------------------------
+92. Handle Authentication Popup using DevTools
+
+devTools.send(
+Network.enable(Optional.empty(),
+Optional.empty(),
+Optional.empty()));
+-----------------------------------
+93. Intercept Network Requests
+
+devTools.send(Network.enable(
+Optional.empty(),
+Optional.empty(),
+Optional.empty()));
+
+-----------------------------------
+94. Get Performance Metrics
+
+devTools.send(Performance.enable(Optional.empty()));
+
+List<Metric> metrics =
+devTools.send(Performance.getMetrics());
+-----------------------------------
+95. Handle Dynamic XPath
+
+driver.findElement(
+By.xpath("//input[contains(@id,'user')]"));
+
+-----------------------------------
+96. Relative Locators (Selenium 4)
+
+WebElement element =
+driver.findElement(with(By.tagName("input"))
+.above(By.id("password")));
+
+-----------------------------------
+97. Open New Browser Window
+
+driver.switchTo()
+.newWindow(WindowType.WINDOW);
+
+-----------------------------------
+98. Capture Element Screenshot
+
+File src =
+element.getScreenshotAs(OutputType.FILE);
+
+-----------------------------------
+99. Wait for Alert
+
+WebDriverWait wait =
+new WebDriverWait(driver, Duration.ofSeconds(10));
+
+wait.until(ExpectedConditions.alertIsPresent());
+
+-----------------------------------
+100. Wait for Frame and Switch
+
+WebDriverWait wait =
+new WebDriverWait(driver, Duration.ofSeconds(10));
+
+wait.until(ExpectedConditions
+.frameToBeAvailableAndSwitchToIt("frameName"));
+
+-----------------------------------
+101. Handle AJAX Calls
+
+WebDriverWait wait =
+new WebDriverWait(driver, Duration.ofSeconds(20));
+
+wait.until(ExpectedConditions
+.invisibilityOfElementLocated(
+By.id("loading")));
+
+-----------------------------------
+102. Parallel Test Execution (TestNG)
+
+<suite name="Suite" parallel="tests" thread-count="2">
+
+    <test name="ChromeTest">
+        <classes>
+            <class name="Test1"/>
+        </classes>
+    </test>
+
+</suite>
+
+-----------------------------------
+103. Data Provider in TestNG
+
+@DataProvider(name="loginData")
+public Object[][] data() {
+
+    return new Object[][] {
+        {"admin", "admin123"},
+        {"user", "user123"}
+    };
+}
+
+-----------------------------------
+104. Retry Failed Test (TestNG)
+
+public class Retry
+implements IRetryAnalyzer {
+
+    int count = 0;
+
+    public boolean retry(ITestResult result) {
+
+        if(count < 2) {
+            count++;
+            return true;
+        }
+        return false;
+    }
+}
+
+-----------------------------------
+105. Read Data from Excel (Apache POI)
+
+FileInputStream file =
+new FileInputStream("data.xlsx");
+
+Workbook wb =
+WorkbookFactory.create(file);
+
+Sheet sheet = wb.getSheet("Sheet1");
+
+String value =
+sheet.getRow(0).getCell(0).getStringCellValue();
+
+-----------------------------------
+106. Screenshot on Test Failure
+
+TakesScreenshot ts =
+(TakesScreenshot) driver;
+
+File src =
+ts.getScreenshotAs(OutputType.FILE);
+-----------------------------------
+107. Handle Calendar using Loop
+
+while(true) {
+
+    String month =
+driver.findElement(By.className("month"))
+.getText();
+
+    if(month.equals("May 2026")) {
+        break;
+    }
+
+    driver.findElement(By.id("next")).click();
+}
+
+-----------------------------------
+108. Switch Between iFrames Dynamically
+
+List<WebElement> frames =
+driver.findElements(By.tagName("iframe"));
+
+for(WebElement frame : frames) {
+
+    driver.switchTo().frame(frame);
+
+    // Perform action
+
+    driver.switchTo().defaultContent();
+}
+
+-----------------------------------
+109. Handle Auto-Suggestive Dropdown
+
+List<WebElement> list =
+driver.findElements(
+By.cssSelector(".suggestion"));
+
+for(WebElement option : list) {
+
+    if(option.getText().contains("India")) {
+
+        option.click();
+        break;
+    }
+}
+
+-----------------------------------
+110. Run JavaScript to Set Value
+
+JavascriptExecutor js =
+(JavascriptExecutor) driver;
+
+js.executeScript(
+"arguments[0].value='Admin';",
+element);
+
+-----------------------------------
 
 
 
