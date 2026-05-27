@@ -1068,41 +1068,260 @@ public class ScreenshotUtil {
 }
 
 -----------------------------------
+113. Reusable Wait Method
+
+public static void waitForElement(
+WebDriver driver,
+WebElement element) {
+
+    WebDriverWait wait =
+    new WebDriverWait(driver,
+    Duration.ofSeconds(10));
+
+    wait.until(
+    ExpectedConditions.visibilityOf(element));
+}
+
+
 -----------------------------------
+114. Custom Assertion Message
+
+Assert.assertEquals(actual,
+expected,
+"Values are not matching");
+
 -----------------------------------
+115. Verify Element Present
+
+driver.findElements(By.id("user"))
+.size() > 0;
+
 -----------------------------------
+116. Retry Failed Tests Automatically
+
+annotation.setRetryAnalyzer(
+RetryLogic.class);
+
 -----------------------------------
+117. Extent Report Test Creation
+
+ExtentTest test =
+extent.createTest("Login Test");
+
 -----------------------------------
+118. Log Status in Extent Report
+
+test.pass("Login Successful");
+
+test.fail("Login Failed");
+
 -----------------------------------
+119. Attach Screenshot to Report
+
+test.addScreenCaptureFromPath(path);
+
 -----------------------------------
+120. Listener for Screenshot Capture
+
+public void onTestFailure(
+ITestResult result) {
+
+    captureScreenshot();
+}
+
 -----------------------------------
+121. Read Excel using DataProvider
+
+@DataProvider(name="excelData")
+
+public Object[][] getData() {
+
+    return ExcelUtil.readData();
+}
+
 -----------------------------------
+122. Handle Null Values in DataProvider
+
+if(data == null) {
+
+    return new Object[][] {};
+}
+
 -----------------------------------
+123. Dynamic Browser from Maven
+
+mvn test -Dbrowser=chrome
+
 -----------------------------------
+124. Read Maven Parameters
+
+String browser =
+System.getProperty("browser");
+
 -----------------------------------
+125. Environment Based Execution
+
+mvn test -Denv=qa
+
 -----------------------------------
+126. Capture Failed Test Name
+
+result.getName();
+
 -----------------------------------
+127. Get Current Test Class
+
+result.getTestClass().getName();
+
 -----------------------------------
+128. Execute Smoke Tests Only
+
+<include name="smoke"/>
+
 -----------------------------------
+129. Execute Regression Tests
+
+<include name="regression"/>
+
 -----------------------------------
+130. Generate Timestamp
+
+String time =
+new SimpleDateFormat(
+"yyyyMMddHHmmss")
+.format(new Date());
+
 -----------------------------------
+131. Custom Exception Handling
+
+try {
+
+}
+catch(Exception e) {
+
+    Assert.fail(e.getMessage());
+}
+
 -----------------------------------
+132. Screenshot with Timestamp
+
+File dest = new File(
+"time.png");
+
 -----------------------------------
+133. Handle Parallel Execution Issue
+
+ThreadLocal<WebDriver>
+
 -----------------------------------
+134. Generic WebDriver Initialization
+
+public WebDriver initDriver(
+String browser) {
+
+    return driver;
+}
+
 -----------------------------------
+135. Launch Browser Maximized
+
+driver.manage().window().maximize();
+
 -----------------------------------
+136. Delete Browser Cookies Before Test
+
+driver.manage().deleteAllCookies();
+
 -----------------------------------
+137. Common Config Reader
+
+Properties prop =
+new Properties();
 -----------------------------------
+138. Run Tests in Headless Mode
+
+options.addArguments("--headless");
+
 -----------------------------------
+139. Selenium Grid with TestNG
+
+driver = new RemoteWebDriver(
+new URL("http://localhost:4444"),
+options);
+
 -----------------------------------
+140. Docker Execution with Selenium
+
+docker-compose up
+
 -----------------------------------
+141. CI Integration with GitHub Actions
+
+- run: mvn clean test
+
 -----------------------------------
+142. Jenkins Pipeline Example
+
+stage('Test') {
+
+    steps {
+
+        sh 'mvn test'
+    }
+}
+
 -----------------------------------
+143. Capture Browser Logs on Failure
+
+driver.manage().logs()
+.get(LogType.BROWSER);
+
 -----------------------------------
+144. Execute Tests using XML Suite
+
+mvn test -DsuiteXmlFile=testng.xml
+
 -----------------------------------
+145. Dynamic Suite Generation
+	
+XmlSuite suite =
+new XmlSuite();
+
 -----------------------------------
+146. Execute Tests based on Priority
+
+@Test(priority = -1)
+
 -----------------------------------
+147. Handle Dependent Test Failure
+
+@Test(dependsOnMethods = "login",
+alwaysRun = true)
+
 -----------------------------------
+148. Skip Tests Dynamically
+
+throw new SkipException("Skipping");
+	
+-----------------------------------
+149. Store Test Data in HashMap
+
+Map<String, String> data =
+new HashMap<>();
+-----------------------------------
+150. Framework Folder Structure
+
+src/test/java
+src/main/java
+pages
+tests
+utils
+reports
+testdata
+
+-----------------------------------The End-----------------------------------
+
+
 
 
 
