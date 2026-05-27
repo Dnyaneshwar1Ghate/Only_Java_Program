@@ -1,92 +1,484 @@
-🔥Important Points of  JAVA
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
+🔥Java for Testers: Basic to Advanced
+-----------------------------------
+
+
+Java is widely used in test automation with tools like Selenium, TestNG, and JUnit.
+For testers, the goal is not just learning syntax, but learning how to write maintainable automation code.
+
+1. Java Basics
+1.1 Hello World
+public class HelloWorld {
+    public static void main(String[] args) {
+        System.out.println("Hello Tester");
+    }
+}
+Key Concepts
+class → blueprint
+main() → entry point
+System.out.println() → print output
+-----------------------------------
+
+2. Variables and Data Types
+public class VariablesDemo {
+    public static void main(String[] args) {
+
+        int age = 25;
+        double salary = 55000.50;
+        char grade = 'A';
+        boolean status = true;
+        String name = "John";
+
+        System.out.println(name);
+        System.out.println(age);
+    }
+}
+Common Data Types
+Type	Example
+int	10
+double	10.5
+char	'A'
+boolean	true
+String	"Java"
+
+-----------------------------------
+
+3. Operators
+int a = 10;
+int b = 5;
+
+System.out.println(a + b);
+System.out.println(a - b);
+System.out.println(a * b);
+System.out.println(a / b);
+Comparison Operators
+System.out.println(a > b);
+System.out.println(a == b);
+
+-----------------------------------
+
+4. Conditional Statements
+if-else
+int marks = 75;
+
+if(marks >= 40) {
+    System.out.println("Pass");
+} else {
+    System.out.println("Fail");
+}
+switch
+int day = 2;
+
+switch(day) {
+    case 1:
+        System.out.println("Monday");
+        break;
+
+    case 2:
+        System.out.println("Tuesday");
+        break;
+
+    default:
+        System.out.println("Invalid");
+}
+
+-----------------------------------
+
+5. Loops
+for loop
+for(int i=1; i<=5; i++) {
+    System.out.println(i);
+}
+while loop
+int i = 1;
+
+while(i <= 5) {
+    System.out.println(i);
+    i++;
+}
+
+-----------------------------------
+
+6. Arrays
+String[] browsers = {"Chrome", "Firefox", "Edge"};
+
+System.out.println(browsers[0]);
+
+for(String browser : browsers) {
+    System.out.println(browser);
+}
+
+-----------------------------------
+
+7. Methods
+public class MethodDemo {
+
+    static void login() {
+        System.out.println("Login Successful");
+    }
+
+    public static void main(String[] args) {
+        login();
+    }
+}
+Method with Parameters
+static int add(int a, int b) {
+    return a + b;
+}
+
+-----------------------------------
+
+8. Object-Oriented Programming (OOP)
+8.1 Class and Object
+class Employee {
+
+    String name;
+    int id;
+
+    void display() {
+        System.out.println(name);
+        System.out.println(id);
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+
+        Employee emp = new Employee();
+
+        emp.name = "John";
+        emp.id = 101;
+
+        emp.display();
+    }
+}
+
+-----------------------------------
+
+9. Constructor
+class Student {
+
+    String name;
+
+    Student(String n) {
+        name = n;
+    }
+
+    void display() {
+        System.out.println(name);
+    }
+}
+
+-----------------------------------
+
+10. Inheritance
+class Animal {
+    void sound() {
+        System.out.println("Animal Sound");
+    }
+}
+
+class Dog extends Animal {
+    void bark() {
+        System.out.println("Dog Bark");
+    }
+}
+
+-----------------------------------
+
+11. Polymorphism
+Method Overloading
+class MathUtil {
+
+    int add(int a, int b) {
+        return a + b;
+    }
+
+    int add(int a, int b, int c) {
+        return a + b + c;
+    }
+}
+
+-----------------------------------
+
+12. Encapsulation
+class User {
+
+    private String password;
+
+    public void setPassword(String password) {
+        this.password = password;
+    }
+
+    public String getPassword() {
+        return password;
+    }
+}
+-----------------------------------
+
+13. Abstraction
+Interface Example
+interface Vehicle {
+    void start();
+}
+
+class Car implements Vehicle {
+
+    public void start() {
+        System.out.println("Car Started");
+    }
+}
+
+-----------------------------------
+
+
+14. Exception Handling
+try-catch
+public class ExceptionDemo {
+
+    public static void main(String[] args) {
+
+        try {
+            int result = 10 / 0;
+        }
+        catch(Exception e) {
+            System.out.println("Exception Handled");
+        }
+
+        finally {
+            System.out.println("Execution Completed");
+        }
+    }
+}
+
+-----------------------------------
+
+15. Collections Framework
+ArrayList
+import java.util.ArrayList;
+
+public class ListDemo {
+
+    public static void main(String[] args) {
+
+        ArrayList<String> list = new ArrayList<>();
+
+        list.add("Chrome");
+        list.add("Firefox");
+
+        System.out.println(list);
+    }
+}
+HashMap
+import java.util.HashMap;
+
+HashMap<String, String> map = new HashMap<>();
+
+map.put("username", "admin");
+map.put("password", "admin123");
+
+System.out.println(map.get("username"));
+
+-----------------------------------
+
+16. File Handling
+import java.io.File;
+
+public class FileDemo {
+
+    public static void main(String[] args) {
+
+        File file = new File("test.txt");
+
+        System.out.println(file.exists());
+    }
+}
+
+-----------------------------------
+
+17. Java for Selenium Testers
+Launch Browser
+WebDriver driver = new ChromeDriver();
+
+driver.get("https://google.com");
+
+System.out.println(driver.getTitle());
+
+driver.quit();
+
+-----------------------------------
+
+18. TestNG Basics
+import org.testng.annotations.Test;
+
+public class LoginTest {
+
+    @Test
+    public void login() {
+        System.out.println("Test Executed");
+    }
+}
+
+-----------------------------------
+
+19. Advanced Java for Testers
+19.1 Collections Advanced
+List Interface
+List<String> users = new ArrayList<>();
+Set Interface
+Set<String> names = new HashSet<>();
+Map Interface
+Map<Integer, String> data = new HashMap<>();
+-----------------------------------
+
+20. Lambda Expressions
+List<String> names = Arrays.asList("John", "Sam");
+
+names.forEach(name -> System.out.println(name));
+-----------------------------------
+
+21. Streams API
+List<Integer> numbers = Arrays.asList(1,2,3,4,5);
+
+numbers.stream()
+       .filter(n -> n % 2 == 0)
+       .forEach(System.out::println);
+
+-----------------------------------
+
+22. Multithreading
+class MyThread extends Thread {
+
+    public void run() {
+        System.out.println("Thread Running");
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+
+        MyThread t1 = new MyThread();
+        t1.start();
+    }
+}
+
+-----------------------------------
+
+23. Maven Basics
+pom.xml Dependency
+<dependency>
+    <groupId>org.seleniumhq.selenium</groupId>
+    <artifactId>selenium-java</artifactId>
+    <version>4.0.0</version>
+</dependency>
+
+-----------------------------------
+
+24. Real-Time Automation Framework Concepts
+Page Object Model (POM)
+public class LoginPage {
+
+    WebDriver driver;
+
+    By username = By.id("user");
+    By password = By.id("pass");
+
+    public LoginPage(WebDriver driver) {
+
+        this.driver = driver;
+    }
+
+    public void login(String user, String pass) {
+        driver.findElement(username).sendKeys(user);
+        driver.findElement(password).sendKeys(pass);
+    }
+}
+
+-----------------------------------
+
+25. Common Interview Programs
+Reverse String
+String str = "Java";
+
+String reverse = "";
+
+for(int i=str.length()-1; i>=0; i--) {
+    reverse += str.charAt(i);
+}
+
+System.out.println(reverse);
+Palindrome
+String str = "madam";
+
+String rev = "";
+
+for(int i=str.length()-1; i>=0; i--) {
+    rev += str.charAt(i);
+}
+
+if(str.equals(rev)) {
+    System.out.println("Palindrome");
+}
+
+-----------------------------------
+
+26. Recommended Learning Path for Testers
+Phase 1
+Variables
+Loops
+Arrays
+Methods
+Phase 2
+-----------------------------------
+OOP Concepts
+Exception Handling
+Collections
+-----------------------------------
+Phase 3
+Selenium with Java
+TestNG/JUnit
+Maven
+Git
+-----------------------------------
+Phase 4
+Framework Design
+API Automation
+Jenkins CI/CD
+Advanced Java
+-----------------------------------
+
+27. Best Tools for Java Testers
+Eclipse IDE
+IntelliJ IDEA
+Apache Maven
+Git
+Jenkins
+Postman
+
+-----------------------------------
+
+28. Practice Exercises
+Find duplicate characters in string
+Count vowels in string
+Swap two numbers
+Sort array
+Find largest number
+Read data from file
+Write Selenium login test
+Create TestNG test suite
+
+-----------------------------------
+
+29. Final Advice
+
+For automation testers:
+
+Focus more on:
+OOP
+Collections
+Exception Handling
+File Handling
+Selenium integration
+Practice writing reusable methods
+Learn framework structure early
+Use Git regularly
 -----------------------------------
