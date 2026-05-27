@@ -1,0 +1,408 @@
+==================================================
+API TESTING IMPORTANT INTERVIEW POINTS
+FOR AUTOMATION TEST ENGINEER
+==================================================
+
+1. WHAT IS API TESTING?
+--------------------------------------------------
+- API Testing validates backend functionality.
+- It checks request-response communication.
+- It validates business logic and data accuracy.
+- It is faster than UI testing.
+
+==================================================
+
+2. WHY API TESTING IS IMPORTANT
+--------------------------------------------------
+- Faster execution.
+- Stable automation.
+- Early defect detection.
+- Better backend validation.
+- Supports microservices testing.
+
+==================================================
+
+3. TYPES OF APIs
+--------------------------------------------------
+- REST API → Lightweight and commonly used.
+- SOAP API → XML-based protocol.
+- GraphQL → Flexible query structure.
+
+==================================================
+
+4. HTTP METHODS
+--------------------------------------------------
+GET    → Retrieve data
+POST   → Create data
+PUT    → Update complete resource
+PATCH  → Partial update
+DELETE → Remove resource
+
+==================================================
+
+5. HTTP STATUS CODES
+--------------------------------------------------
+200 → OK
+201 → Created
+204 → No Content
+
+400 → Bad Request
+401 → Unauthorized
+403 → Forbidden
+404 → Not Found
+
+500 → Internal Server Error
+502 → Bad Gateway
+503 → Service Unavailable
+
+==================================================
+
+6. API REQUEST COMPONENTS
+--------------------------------------------------
+- URL
+- Method
+- Headers
+- Parameters
+- Request Body
+- Authentication
+
+==================================================
+
+7. API RESPONSE COMPONENTS
+--------------------------------------------------
+- Status Code
+- Response Body
+- Headers
+- Response Time
+
+==================================================
+
+8. IMPORTANT HEADERS
+--------------------------------------------------
+Content-Type → Payload format
+Authorization → Authentication token
+Accept → Expected response format
+
+==================================================
+
+9. CONTENT TYPES
+--------------------------------------------------
+application/json
+application/xml
+multipart/form-data
+
+==================================================
+
+10. QUERY PARAMETER
+--------------------------------------------------
+GET /users?id=101
+
+- Used for filtering/searching data.
+
+==================================================
+
+11. PATH PARAMETER
+--------------------------------------------------
+GET /users/101
+
+- Used for accessing specific resource.
+
+==================================================
+
+12. AUTHENTICATION TYPES
+--------------------------------------------------
+- Basic Authentication
+- Bearer Token
+- OAuth 2.0
+- API Key
+
+==================================================
+
+13. JSON BASICS
+--------------------------------------------------
+{
+  "id": 101,
+  "name": "John",
+  "email": "john@test.com"
+}
+
+==================================================
+
+14. COMMON API VALIDATIONS
+--------------------------------------------------
+- Status code validation
+- Response body validation
+- Header validation
+- Schema validation
+- Response time validation
+
+==================================================
+
+15. TYPES OF API TESTING
+--------------------------------------------------
+- Functional Testing
+- Integration Testing
+- Regression Testing
+- Security Testing
+- Performance Testing
+
+==================================================
+
+16. CRUD OPERATIONS
+--------------------------------------------------
+CREATE → POST
+READ   → GET
+UPDATE → PUT/PATCH
+DELETE → DELETE
+
+==================================================
+
+17. POSTMAN IMPORTANT CONCEPTS
+--------------------------------------------------
+- Collections
+- Environment Variables
+- Authorization
+- Assertions
+- Pre-request Scripts
+
+==================================================
+
+18. POSTMAN ASSERTION
+--------------------------------------------------
+pm.test("Status code is 200", function () {
+    pm.response.to.have.status(200);
+});
+
+==================================================
+
+19. REST ASSURED BASICS
+--------------------------------------------------
+given()
+.when()
+    .get("/users")
+.then()
+    .statusCode(200);
+
+==================================================
+
+20. REST ASSURED FEATURES
+--------------------------------------------------
+- Java library for API automation
+- BDD style syntax
+- Easy integration with TestNG/JUnit
+
+==================================================
+
+21. SERIALIZATION & DESERIALIZATION
+--------------------------------------------------
+Serialization   → Java Object to JSON
+Deserialization → JSON to Java Object
+
+==================================================
+
+22. API CHAINING
+--------------------------------------------------
+- Use response from one API in another API.
+- Example:
+  Create User → Get User Details
+
+==================================================
+
+23. SCHEMA VALIDATION
+--------------------------------------------------
+.then()
+.body(matchesJsonSchemaInClasspath("schema.json"));
+
+==================================================
+
+24. RESPONSE TIME VALIDATION
+--------------------------------------------------
+.then()
+.time(lessThan(3000L));
+
+==================================================
+
+25. REAL-TIME API SCENARIOS
+--------------------------------------------------
+LOGIN API
+- Validate token generation
+- Validate invalid login
+- Validate expired token
+
+USER REGISTRATION API
+- Validate duplicate email
+- Validate mandatory fields
+- Validate DB entry
+
+PAYMENT API
+- Validate successful transaction
+- Validate rollback
+- Validate duplicate prevention
+
+==================================================
+
+26. API + DATABASE VALIDATION
+--------------------------------------------------
+- Execute API
+- Capture response
+- Run SQL query
+- Compare DB data with API data
+
+==================================================
+
+27. CONTRACT TESTING
+--------------------------------------------------
+- Validates consumer-provider communication.
+- Popular Tool → Pact
+
+==================================================
+
+28. MOCKING APIs
+--------------------------------------------------
+- Used when backend unavailable.
+- Popular Tools:
+  - WireMock
+  - MockServer
+
+==================================================
+
+29. API SECURITY TESTING
+--------------------------------------------------
+- Unauthorized access validation
+- Token expiration validation
+- SQL Injection validation
+- Sensitive data exposure validation
+
+==================================================
+
+30. SOAP API BASICS
+--------------------------------------------------
+- XML-based API
+- Uses WSDL
+- Protocol-driven architecture
+
+==================================================
+
+31. REST vs SOAP
+--------------------------------------------------
+REST  → Lightweight and fast
+SOAP  → Heavy and XML-based
+
+REST  → Easy implementation
+SOAP  → Complex implementation
+
+==================================================
+
+32. COMMON INTERVIEW QUESTIONS
+--------------------------------------------------
+- What is API Testing?
+- Difference between PUT and PATCH?
+- What are status codes?
+- What is serialization?
+- What is API chaining?
+- What is schema validation?
+
+==================================================
+
+33. FRAMEWORK IMPORTANT TOPICS
+--------------------------------------------------
+- REST Assured
+- TestNG/JUnit
+- Maven
+- Logging
+- Reporting
+- Jenkins
+- CI/CD Integration
+
+==================================================
+
+34. COMMON API DEFECTS
+--------------------------------------------------
+- Incorrect status code
+- Missing fields
+- Wrong response structure
+- Slow response
+- Unauthorized access issue
+- Data mismatch
+
+==================================================
+
+35. BEST PRACTICES
+--------------------------------------------------
+- Use reusable methods
+- Externalize test data
+- Implement logging
+- Use proper assertions
+- Validate schema
+- Use environment configurations
+
+==================================================
+
+36. IMPORTANT TOOLS
+--------------------------------------------------
+- Postman
+- REST Assured
+- Swagger/OpenAPI
+- SoapUI
+- JMeter
+- Jenkins
+
+==================================================
+
+37. API TESTING LIFECYCLE
+--------------------------------------------------
+1. Understand API docs
+2. Create scenarios
+3. Prepare test data
+4. Execute APIs
+5. Validate response
+6. Report defects
+
+==================================================
+
+38. SWAGGER / OPENAPI
+--------------------------------------------------
+- API documentation tool
+- Shows endpoints
+- Shows request/response structure
+
+==================================================
+
+39. CURL COMMAND
+--------------------------------------------------
+curl -X GET "https://api.test.com/users"
+
+==================================================
+
+40. IDEMPOTENT METHODS
+--------------------------------------------------
+GET    → Idempotent
+PUT    → Idempotent
+DELETE → Idempotent
+POST   → Non-idempotent
+
+==================================================
+
+41. ADVANCED CONCEPTS
+--------------------------------------------------
+- Rate Limiting
+- Pagination
+- Retry Mechanism
+- Circuit Breaker
+
+==================================================
+
+42. MOST IMPORTANT INTERVIEW TOPICS
+--------------------------------------------------
+- HTTP Methods
+- Status Codes
+- REST Assured
+- Authentication
+- JSON Validation
+- API Chaining
+- Schema Validation
+- DB Validation
+- Framework Design
+- Real-time Scenarios
+
+==================================================

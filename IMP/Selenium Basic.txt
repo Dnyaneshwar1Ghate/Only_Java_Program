@@ -1,0 +1,580 @@
+==================================================
+SELENIUM WITH JAVA
+BASIC TO ADVANCED IMPORTANT POINTS
+==================================================
+
+1. WHAT IS SELENIUM?
+--------------------------------------------------
+- Selenium is an automation testing tool.
+- Used for automating web applications.
+- Supports multiple browsers.
+- Supports multiple programming languages.
+
+==================================================
+
+2. SELENIUM COMPONENTS
+--------------------------------------------------
+- Selenium IDE
+- Selenium RC (Deprecated)
+- Selenium WebDriver
+- Selenium Grid
+
+==================================================
+
+3. WHAT IS SELENIUM WEBDRIVER?
+--------------------------------------------------
+- WebDriver automates browser actions.
+- Directly communicates with browser.
+- Faster than Selenium RC.
+- Supports real browser testing.
+
+==================================================
+
+4. ADVANTAGES OF SELENIUM
+--------------------------------------------------
+- Open-source tool.
+- Supports cross-browser testing.
+- Supports parallel execution.
+- Integrates with TestNG/JUnit/Maven/Jenkins.
+
+==================================================
+
+5. LIMITATIONS OF SELENIUM
+--------------------------------------------------
+- Cannot automate desktop applications.
+- No built-in reporting.
+- No built-in object repository.
+- CAPTCHA automation not supported.
+
+==================================================
+
+6. JAVA BASICS FOR SELENIUM
+--------------------------------------------------
+- Classes and Objects
+- Methods
+- Constructors
+- Inheritance
+- Polymorphism
+- Abstraction
+- Encapsulation
+- Collections
+- Exception Handling
+
+==================================================
+
+7. SETUP SELENIUM PROJECT
+--------------------------------------------------
+1. Install Java
+2. Install Eclipse/IntelliJ
+3. Configure Maven
+4. Add Selenium dependency
+5. Create Test Class
+
+==================================================
+
+8. MAVEN DEPENDENCY
+--------------------------------------------------
+<dependency>
+   <groupId>org.seleniumhq.selenium</groupId>
+   <artifactId>selenium-java</artifactId>
+   <version>4.x.x</version>
+</dependency>
+
+==================================================
+
+9. LAUNCH CHROME BROWSER
+--------------------------------------------------
+WebDriver driver = new ChromeDriver();
+
+==================================================
+
+10. OPEN APPLICATION
+--------------------------------------------------
+driver.get("https://google.com");
+
+==================================================
+
+11. MAXIMIZE WINDOW
+--------------------------------------------------
+driver.manage().window().maximize();
+
+==================================================
+
+12. CLOSE vs QUIT
+--------------------------------------------------
+close() → Closes current browser window
+quit()  → Closes all browser sessions
+
+==================================================
+
+13. LOCATORS IN SELENIUM
+--------------------------------------------------
+- id
+- name
+- className
+- tagName
+- linkText
+- partialLinkText
+- cssSelector
+- xpath
+
+==================================================
+
+14. ID LOCATOR
+--------------------------------------------------
+driver.findElement(By.id("email"));
+
+==================================================
+
+15. NAME LOCATOR
+--------------------------------------------------
+driver.findElement(By.name("username"));
+
+==================================================
+
+16. XPATH
+--------------------------------------------------
+XPath is used to identify web elements.
+
+==================================================
+
+17. TYPES OF XPATH
+--------------------------------------------------
+- Absolute XPath
+- Relative XPath
+
+==================================================
+
+18. RELATIVE XPATH EXAMPLE
+--------------------------------------------------
+//input[@id='email']
+
+==================================================
+
+19. CSS SELECTOR
+--------------------------------------------------
+input[id='email']
+
+==================================================
+
+20. WEBELEMENT METHODS
+--------------------------------------------------
+sendKeys() → Enter text
+click()    → Click element
+clear()    → Clear field
+getText()  → Get text
+isDisplayed() → Check visibility
+isEnabled() → Check enabled state
+isSelected() → Check selected state
+
+==================================================
+
+21. SENDKEYS EXAMPLE
+--------------------------------------------------
+driver.findElement(By.id("email"))
+      .sendKeys("test@gmail.com");
+
+==================================================
+
+22. CLICK EXAMPLE
+--------------------------------------------------
+driver.findElement(By.id("login"))
+      .click();
+
+==================================================
+
+23. GETTEXT EXAMPLE
+--------------------------------------------------
+String text = driver.findElement(By.id("msg"))
+                    .getText();
+
+==================================================
+
+24. NAVIGATION COMMANDS
+--------------------------------------------------
+driver.navigate().back();
+driver.navigate().forward();
+driver.navigate().refresh();
+
+==================================================
+
+25. WAITS IN SELENIUM
+--------------------------------------------------
+- Implicit Wait
+- Explicit Wait
+- Fluent Wait
+
+==================================================
+
+26. IMPLICIT WAIT
+--------------------------------------------------
+driver.manage().timeouts()
+      .implicitlyWait(Duration.ofSeconds(10));
+
+==================================================
+
+27. EXPLICIT WAIT
+--------------------------------------------------
+WebDriverWait wait = new WebDriverWait(driver,
+Duration.ofSeconds(10));
+
+==================================================
+
+28. FLUENT WAIT
+--------------------------------------------------
+- Defines polling frequency.
+- Ignores exceptions.
+- Dynamic wait mechanism.
+
+==================================================
+
+29. HANDLING DROPDOWNS
+--------------------------------------------------
+Select select = new Select(element);
+
+==================================================
+
+30. DROPDOWN METHODS
+--------------------------------------------------
+selectByVisibleText()
+selectByValue()
+selectByIndex()
+
+==================================================
+
+31. HANDLING CHECKBOX
+--------------------------------------------------
+driver.findElement(By.id("chk"))
+      .click();
+
+==================================================
+
+32. HANDLING RADIO BUTTON
+--------------------------------------------------
+driver.findElement(By.id("male"))
+      .click();
+
+==================================================
+
+33. ALERT HANDLING
+--------------------------------------------------
+Alert alert = driver.switchTo().alert();
+
+==================================================
+
+34. ALERT METHODS
+--------------------------------------------------
+accept()
+dismiss()
+getText()
+sendKeys()
+
+==================================================
+
+35. WINDOW HANDLING
+--------------------------------------------------
+driver.getWindowHandles();
+
+==================================================
+
+36. FRAME HANDLING
+--------------------------------------------------
+driver.switchTo().frame(0);
+
+==================================================
+
+37. MOUSE ACTIONS
+--------------------------------------------------
+Actions act = new Actions(driver);
+
+==================================================
+
+38. IMPORTANT MOUSE ACTIONS
+--------------------------------------------------
+moveToElement()
+dragAndDrop()
+doubleClick()
+contextClick()
+
+==================================================
+
+39. KEYBOARD ACTIONS
+--------------------------------------------------
+keyDown()
+keyUp()
+sendKeys()
+
+==================================================
+
+40. JAVASCRIPT EXECUTOR
+--------------------------------------------------
+JavascriptExecutor js =
+(JavascriptExecutor)driver;
+
+==================================================
+
+41. SCROLL USING JS
+--------------------------------------------------
+js.executeScript("window.scrollBy(0,500)");
+
+==================================================
+
+42. TAKE SCREENSHOT
+--------------------------------------------------
+TakesScreenshot ts =
+(TakesScreenshot)driver;
+
+==================================================
+
+43. FILE UPLOAD
+--------------------------------------------------
+sendKeys("filePath");
+
+==================================================
+
+44. DYNAMIC WEB TABLES
+--------------------------------------------------
+- Handle rows and columns dynamically.
+- Use XPath indexing.
+
+==================================================
+
+45. SYNCHRONIZATION ISSUES
+--------------------------------------------------
+- Element not visible.
+- Element not clickable.
+- Page loading delay.
+
+==================================================
+
+46. EXCEPTIONS IN SELENIUM
+--------------------------------------------------
+- NoSuchElementException
+- TimeoutException
+- StaleElementReferenceException
+- ElementNotInteractableException
+
+==================================================
+
+47. TESTNG IMPORTANT CONCEPTS
+--------------------------------------------------
+- Annotations
+- Assertions
+- Parallel execution
+- Grouping
+- DataProvider
+
+==================================================
+
+48. TESTNG ANNOTATIONS
+--------------------------------------------------
+@BeforeSuite
+@BeforeTest
+@BeforeMethod
+@Test
+@AfterMethod
+@AfterTest
+
+==================================================
+
+49. ASSERTIONS
+--------------------------------------------------
+Assert.assertEquals()
+Assert.assertTrue()
+Assert.assertFalse()
+
+==================================================
+
+50. DATAPROVIDER
+--------------------------------------------------
+Used for data-driven testing.
+
+==================================================
+
+51. PAGE OBJECT MODEL (POM)
+--------------------------------------------------
+- Design pattern in Selenium.
+- Separates locators and test scripts.
+- Improves maintainability.
+
+==================================================
+
+52. PAGE FACTORY
+--------------------------------------------------
+- Uses @FindBy annotation.
+- Initializes elements automatically.
+
+==================================================
+
+53. HYBRID FRAMEWORK
+--------------------------------------------------
+Combination of:
+- POM
+- TestNG
+- Maven
+- Data-driven
+- Keyword-driven
+
+==================================================
+
+54. MAVEN IMPORTANT COMMANDS
+--------------------------------------------------
+mvn clean
+mvn test
+mvn install
+
+==================================================
+
+55. JENKINS INTEGRATION
+--------------------------------------------------
+- Schedule test execution.
+- Generate reports.
+- CI/CD integration.
+
+==================================================
+
+56. SELENIUM GRID
+--------------------------------------------------
+- Parallel execution.
+- Cross-browser execution.
+- Distributed testing.
+
+==================================================
+
+57. HEADLESS TESTING
+--------------------------------------------------
+ChromeOptions options =
+new ChromeOptions();
+
+options.addArguments("--headless");
+
+==================================================
+
+58. CROSS-BROWSER TESTING
+--------------------------------------------------
+- Chrome
+- Firefox
+- Edge
+- Safari
+
+==================================================
+
+59. DATA-DRIVEN TESTING
+--------------------------------------------------
+- Read data from Excel/CSV/JSON.
+- Execute tests using multiple datasets.
+
+==================================================
+
+60. APACHE POI
+--------------------------------------------------
+Used for Excel handling in Selenium.
+
+==================================================
+
+61. LOGGING
+--------------------------------------------------
+- Log4j
+- SLF4J
+
+==================================================
+
+62. REPORTING TOOLS
+--------------------------------------------------
+- Extent Reports
+- Allure Reports
+
+==================================================
+
+63. CI/CD TOOLS
+--------------------------------------------------
+- Jenkins
+- GitHub Actions
+- GitLab CI
+
+==================================================
+
+64. GIT IMPORTANT COMMANDS
+--------------------------------------------------
+git clone
+git pull
+git push
+git commit
+
+==================================================
+
+65. COMMON SELENIUM INTERVIEW QUESTIONS
+--------------------------------------------------
+- Difference between close() and quit()
+- Difference between XPath and CSS
+- What is POM?
+- What is StaleElementException?
+- Difference between implicit and explicit wait?
+
+==================================================
+
+66. REAL-TIME SCENARIOS
+--------------------------------------------------
+LOGIN PAGE
+- Validate login functionality.
+- Validate invalid credentials.
+- Validate error messages.
+
+E-COMMERCE
+- Add to cart
+- Payment validation
+- Order placement
+
+BANKING
+- Fund transfer
+- OTP validation
+- Transaction history
+
+==================================================
+
+67. COMMON DEFECTS IN AUTOMATION
+--------------------------------------------------
+- Synchronization issues
+- Dynamic element failures
+- Incorrect locator strategy
+- Environment issues
+
+==================================================
+
+68. BEST PRACTICES
+--------------------------------------------------
+- Use reusable methods.
+- Avoid Thread.sleep().
+- Use explicit waits.
+- Use proper framework design.
+- Maintain reusable locators.
+- Capture screenshots on failure.
+
+==================================================
+
+69. ADVANCED SELENIUM CONCEPTS
+--------------------------------------------------
+- Docker with Selenium
+- Selenium Grid 4
+- Parallel execution
+- Cloud execution
+- Dynamic XPath handling
+
+==================================================
+
+70. MOST IMPORTANT INTERVIEW TOPICS
+--------------------------------------------------
+- Locators
+- XPath
+- Waits
+- Actions Class
+- Frames/Windows
+- TestNG
+- POM Framework
+- Maven
+- Jenkins
+- Selenium Grid
+- Exception Handling
+- Real-time Scenarios
+
+==================================================
