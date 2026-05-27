@@ -1,0 +1,401 @@
+==================================================
+PENETRATION TESTING (PEN TESTING)
+BASIC TO ADVANCED IMPORTANT POINTS
+==================================================
+
+1. WHAT IS PENETRATION TESTING?
+--------------------------------------------------
+- Penetration Testing is security testing.
+- Simulates cyber attacks on application/system.
+- Identifies vulnerabilities and security weaknesses.
+- Also called Ethical Hacking.
+
+==================================================
+
+2. OBJECTIVE OF PEN TESTING
+--------------------------------------------------
+- Find security vulnerabilities.
+- Prevent cyber attacks.
+- Protect sensitive data.
+- Improve application security.
+
+==================================================
+
+3. TYPES OF PENETRATION TESTING
+--------------------------------------------------
+- Network Pen Testing
+- Web Application Pen Testing
+- Mobile Application Pen Testing
+- Cloud Pen Testing
+- API Pen Testing
+- Wireless Pen Testing
+
+==================================================
+
+4. WEB APPLICATION PEN TESTING
+--------------------------------------------------
+- Tests website security.
+- Identifies vulnerabilities in web apps.
+- Commonly used in banking/e-commerce apps.
+
+==================================================
+
+5. API PEN TESTING
+--------------------------------------------------
+- Tests API security.
+- Validates authentication and authorization.
+- Detects API vulnerabilities.
+
+==================================================
+
+6. MOBILE APPLICATION PEN TESTING
+--------------------------------------------------
+- Tests Android/iOS app security.
+- Detects insecure storage and API flaws.
+
+==================================================
+
+7. NETWORK PEN TESTING
+--------------------------------------------------
+- Tests servers, routers, firewalls.
+- Detects open ports and weak configurations.
+
+==================================================
+
+8. CLOUD PEN TESTING
+--------------------------------------------------
+- Tests AWS/Azure/GCP environments.
+- Detects cloud misconfigurations.
+
+==================================================
+
+9. TYPES OF ATTACKERS
+--------------------------------------------------
+- White Hat Hacker
+- Black Hat Hacker
+- Grey Hat Hacker
+
+==================================================
+
+10. WHITE HAT HACKER
+--------------------------------------------------
+- Ethical hacker.
+- Performs authorized testing.
+- Helps improve security.
+
+==================================================
+
+11. BLACK HAT HACKER
+--------------------------------------------------
+- Unauthorized attacker.
+- Performs illegal activities.
+
+==================================================
+
+12. GREY HAT HACKER
+--------------------------------------------------
+- Works between ethical and unethical boundaries.
+
+==================================================
+
+13. PEN TESTING PHASES
+--------------------------------------------------
+1. Reconnaissance
+2. Scanning
+3. Exploitation
+4. Post Exploitation
+5. Reporting
+
+==================================================
+
+14. RECONNAISSANCE
+--------------------------------------------------
+- Information gathering phase.
+- Collects target details.
+
+==================================================
+
+15. SCANNING
+--------------------------------------------------
+- Identifies open ports/services.
+- Detects vulnerabilities.
+
+==================================================
+
+16. EXPLOITATION
+--------------------------------------------------
+- Attempts to exploit vulnerabilities.
+- Validates security weakness.
+
+==================================================
+
+17. POST EXPLOITATION
+--------------------------------------------------
+- Determines impact of attack.
+- Checks data access possibilities.
+
+==================================================
+
+18. REPORTING
+--------------------------------------------------
+- Documents vulnerabilities.
+- Provides remediation suggestions.
+
+==================================================
+
+19. COMMON PEN TESTING TOOLS
+--------------------------------------------------
+- Kali Linux
+- Burp Suite
+- OWASP ZAP
+- Nmap
+- Metasploit
+- Wireshark
+- Nessus
+
+==================================================
+
+20. KALI LINUX
+--------------------------------------------------
+- Popular penetration testing OS.
+- Contains multiple security tools.
+
+==================================================
+
+21. BURP SUITE
+--------------------------------------------------
+- Web application security testing tool.
+- Intercepts requests and responses.
+
+==================================================
+
+22. OWASP ZAP
+--------------------------------------------------
+- Open-source security testing tool.
+- Detects web vulnerabilities.
+
+==================================================
+
+23. NMAP
+--------------------------------------------------
+- Network scanning tool.
+- Detects open ports/services.
+
+==================================================
+
+24. METASPLOIT
+--------------------------------------------------
+- Exploitation framework.
+- Used to validate vulnerabilities.
+
+==================================================
+
+25. WIRESHARK
+--------------------------------------------------
+- Network packet analyzer.
+- Captures network traffic.
+
+==================================================
+
+26. NESSUS
+--------------------------------------------------
+- Vulnerability scanner.
+- Detects security weaknesses.
+
+==================================================
+
+27. OWASP TOP 10
+--------------------------------------------------
+- Most critical web vulnerabilities.
+- Important for interviews.
+
+==================================================
+
+28. OWASP TOP 10 VULNERABILITIES
+--------------------------------------------------
+- Broken Access Control
+- Cryptographic Failures
+- Injection
+- Insecure Design
+- Security Misconfiguration
+- XSS
+- Authentication Failures
+
+==================================================
+
+29. SQL INJECTION
+--------------------------------------------------
+- Malicious SQL query execution.
+- Accesses unauthorized database data.
+
+==================================================
+
+30. SQL INJECTION EXAMPLE
+--------------------------------------------------
+' OR '1'='1
+
+==================================================
+
+31. CROSS SITE SCRIPTING (XSS)
+--------------------------------------------------
+- Injects malicious scripts into website.
+- Steals session/cookie data.
+
+==================================================
+
+32. XSS TYPES
+--------------------------------------------------
+- Stored XSS
+- Reflected XSS
+- DOM-based XSS
+
+==================================================
+
+33. CSRF (CROSS SITE REQUEST FORGERY)
+--------------------------------------------------
+- Tricks user into unwanted action.
+- Exploits authenticated sessions.
+
+==================================================
+
+34. BROKEN AUTHENTICATION
+--------------------------------------------------
+- Weak login/session security.
+- Allows unauthorized access.
+
+==================================================
+
+35. SECURITY MISCONFIGURATION
+--------------------------------------------------
+- Default credentials.
+- Open ports.
+- Weak server configuration.
+
+==================================================
+
+36. INSECURE DIRECT OBJECT REFERENCE (IDOR)
+--------------------------------------------------
+- Unauthorized access to objects/resources.
+
+==================================================
+
+37. API SECURITY TESTING
+--------------------------------------------------
+- Validate authentication.
+- Validate authorization.
+- Validate rate limiting.
+
+==================================================
+
+38. API AUTHENTICATION TYPES
+--------------------------------------------------
+- Basic Auth
+- Bearer Token
+- OAuth 2.0
+- API Key
+
+==================================================
+
+39. COMMON API VULNERABILITIES
+--------------------------------------------------
+- Broken Authentication
+- Token leakage
+- Missing authorization
+- Sensitive data exposure
+
+==================================================
+
+40. RATE LIMITING
+--------------------------------------------------
+- Restricts number of requests.
+- Prevents abuse and DDoS attacks.
+
+==================================================
+
+41. DDOS ATTACK
+--------------------------------------------------
+- Distributed Denial of Service attack.
+- Floods server with huge traffic.
+
+==================================================
+
+42. PASSWORD SECURITY
+--------------------------------------------------
+- Use strong passwords.
+- Use MFA authentication.
+- Avoid hardcoded passwords.
+
+==================================================
+
+43. MULTI-FACTOR AUTHENTICATION (MFA)
+--------------------------------------------------
+- Additional security layer.
+- Example:
+  OTP + Password
+
+==================================================
+
+44. SECURE CODING PRACTICES
+--------------------------------------------------
+- Input validation.
+- Parameterized queries.
+- Encrypt sensitive data.
+
+==================================================
+
+45. ENCRYPTION
+--------------------------------------------------
+- Protects sensitive data.
+- Converts readable data into unreadable format.
+
+==================================================
+
+46. HTTPS
+--------------------------------------------------
+- Secure communication protocol.
+- Uses SSL/TLS encryption.
+
+==================================================
+
+47. REAL-TIME PEN TESTING SCENARIOS
+--------------------------------------------------
+- Login bypass testing.
+- API token manipulation.
+- SQL Injection validation.
+- XSS validation.
+- Payment security testing.
+
+==================================================
+
+48. COMMON INTERVIEW QUESTIONS
+--------------------------------------------------
+- What is Pen Testing?
+- Explain OWASP Top 10.
+- Explain SQL Injection.
+- Explain XSS.
+- Explain Burp Suite.
+
+==================================================
+
+49. ADVANCED INTERVIEW QUESTIONS
+--------------------------------------------------
+- Explain API security testing.
+- Explain IDOR vulnerability.
+- Explain Broken Authentication.
+- Explain penetration testing phases.
+
+==================================================
+
+50. MOST IMPORTANT TOPICS FOR INTERVIEW
+--------------------------------------------------
+- OWASP Top 10
+- SQL Injection
+- XSS
+- API Security
+- Burp Suite
+- Kali Linux
+- Nmap
+- Authentication & Authorization
+- Security Testing Lifecycle
+
+==================================================
