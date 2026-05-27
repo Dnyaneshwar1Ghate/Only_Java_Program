@@ -1,0 +1,419 @@
+SQL Important Interview Points for Automation Test Engineer
+
+-----------------------------------
+
+1. Why SQL is Important for Test Engineers
+
+SQL helps testers:
+
+Validate backend data
+Verify UI vs Database data
+Test APIs and transactions
+Check data integrity
+Validate business logic
+
+-----------------------------------
+2. Basic SQL Commands
+DDL (Data Definition Language)
+
+Used to define database structure.
+
+Command	           	     Purpose
+CREATE	           	    Create table/database
+ALTER	          	     Modify table
+DROP	           	   Delete table
+TRUNCATE	    	  Remove all data
+
+DML (Data Manipulation Language)
+
+Command			Purpose
+INSERT			Add data
+UPDATE			Modify data
+DELETE			Remove data
+
+DQL (Data Query Language)
+Command	Purpose
+SELECT	Retrieve data
+
+-----------------------------------
+
+3. Important SQL Queries
+
+SELECT Query
+
+SELECT * FROM employees;
+---
+WHERE Clause
+
+SELECT * FROM employees
+WHERE department = 'QA';
+---
+AND / OR Conditions
+
+SELECT * FROM employees
+WHERE salary > 50000
+AND department = 'QA';
+---
+ORDER BY
+
+SELECT * FROM employees
+ORDER BY salary DESC;
+---
+DISTINCT
+
+SELECT DISTINCT department
+FROM employees;
+
+-----------------------------------
+
+4. Aggregate Functions
+
+Function	 Purpose
+COUNT()	Count records
+SUM()	Total
+AVG()	Average
+MAX()	Maximum
+MIN()	Minimum
+---
+Example
+
+SELECT COUNT(*) FROM employees;
+
+-----------------------------------
+
+5. GROUP BY and HAVING
+
+GROUP BY
+
+SELECT department, COUNT(*)
+FROM employees
+GROUP BY department;
+---
+HAVING
+SELECT department, COUNT(*)
+FROM employees
+GROUP BY department
+HAVING COUNT(*) > 5;
+
+-----------------------------------
+
+6. JOINS (Very Important)
+
+- INNER JOIN
+
+Returns matching records.
+
+SELECT e.name, d.department_name
+FROM employees e
+INNER JOIN departments d
+ON e.department_id = d.id;
+---
+-LEFT JOIN
+
+Returns all left table records.
+
+SELECT *
+FROM employees e
+LEFT JOIN departments d
+ON e.department_id = d.id;
+---
+-RIGHT JOIN
+
+Returns all right table records.
+
+SELECT *
+FROM employees e
+RIGHT JOIN departments d
+ON e.department_id = d.id;
+---
+-FULL JOIN
+
+Returns all records from both tables.
+
+SELECT *
+FROM employees e
+FULL OUTER JOIN departments d
+ON e.department_id = d.id;
+
+-----------------------------------
+
+7. Primary Key vs Foreign Key
+Primary Key	   	Foreign Key
+Unique identifier	Reference to primary key
+No duplicates		Duplicates allowed
+Cannot be NULL	Can be NULL
+
+-----------------------------------
+
+8. Constraints
+Constraint		Purpose
+NOT NULL		Prevent null values
+UNIQUE			No duplicate values
+PRIMARY KEY		Unique row identifier
+FOREIGN KEY		Relationship
+CHECK		Validate condition
+DEFAULT		Default value
+
+-----------------------------------
+
+9. NULL 	Handling
+
+-IS NULL
+
+SELECT * FROM employees
+WHERE manager_id IS NULL;
+
+-IS NOT NULL
+SELECT * FROM employees
+WHERE email IS NOT NULL;
+
+-----------------------------------
+10. LIKE Operator
+Wildcards
+% → Multiple characters
+_ → Single character
+SELECT * FROM employees
+WHERE name LIKE 'A%';
+
+-----------------------------------
+
+11. IN Operator
+SELECT * FROM employees
+WHERE department IN ('QA', 'DEV');
+
+-----------------------------------
+
+12. BETWEEN Operator
+SELECT * FROM employees
+WHERE salary BETWEEN 50000 AND 100000;
+
+-----------------------------------
+
+13. Subqueries
+Single Row Subquery
+SELECT name
+FROM employees
+WHERE salary = (
+    SELECT MAX(salary)
+    FROM employees
+);
+
+-----------------------------------
+
+14. EXISTS Operator
+SELECT name
+FROM employees e
+WHERE EXISTS (
+    SELECT 1
+    FROM departments d
+    WHERE e.department_id = d.id
+);
+
+-----------------------------------
+
+15. UNION vs UNION ALL
+UNION	UNION ALL
+Removes duplicates	Keeps duplicates
+Slower	Faster
+
+-----------------------------------
+
+16. DELETE vs TRUNCATE vs DROP
+DELETE			TRUNCATE			DROP
+Removes rows		Removes all rows		Removes table
+Can rollback		Usually cannot rollback	Removes structure
+WHERE allowed	WHERE not allowed		Table deleted
+
+-----------------------------------
+
+17. Views
+
+Virtual table based on query.
+
+CREATE VIEW qa_employees AS
+SELECT * FROM employees
+WHERE department = 'QA';
+
+-----------------------------------
+
+18. Indexes
+
+Improve query performance.
+
+CREATE INDEX idx_name
+ON employees(name);
+
+-----------------------------------
+
+19. Normalization
+Purpose
+
+Reduce data redundancy.
+
+Types
+1NF
+2NF
+3NF
+
+-----------------------------------
+
+20. ACID Properties (Important)
+Property		Meaning
+Atomicity		All or nothing
+Consistency	Valid state
+Isolation		Independent transactions
+Durability		Permanent changes
+
+-----------------------------------
+
+21. Transactions
+BEGIN TRANSACTION;
+
+UPDATE accounts
+SET balance = balance - 1000
+WHERE id = 1;
+
+UPDATE accounts
+SET balance = balance + 1000
+WHERE id = 2;
+
+COMMIT;
+ROLLBACK
+ROLLBACK;
+
+-----------------------------------
+
+22. Common Database Testing Scenarios
+Data Validation
+UI data vs DB data
+API response vs DB
+Data Integrity
+Duplicate records
+Missing records
+Null values
+Backend Validation
+Stored procedure validation
+Trigger validation
+23. Important Real-Time Queries for Testers
+Duplicate Records
+SELECT email, COUNT(*)
+FROM users
+GROUP BY email
+HAVING COUNT(*) > 1;
+Find Second Highest Salary
+SELECT MAX(salary)
+FROM employees
+WHERE salary < (
+    SELECT MAX(salary)
+    FROM employees
+);
+Count Employees by Department
+SELECT department, COUNT(*)
+FROM employees
+GROUP BY department;
+24. SQL in Automation Testing
+Selenium + SQL Usage
+Validate DB after UI actions
+Verify inserted records
+Check transactions
+API + SQL Usage
+Verify API-created data
+Validate response persistence
+25. JDBC Basics for Automation Testers
+Steps
+Load Driver
+Create Connection
+Create Statement
+Execute Query
+Process Result
+Close Connection
+JDBC Example
+Connection con = DriverManager.getConnection(
+    "jdbc:mysql://localhost:3306/testdb",
+    "root",
+    "password"
+);
+
+Statement stmt = con.createStatement();
+
+ResultSet rs = stmt.executeQuery(
+    "SELECT * FROM users"
+);
+
+while(rs.next()) {
+    System.out.println(rs.getString("name"));
+}
+
+con.close();
+26. Common SQL Interview Questions
+Basic
+Difference between DELETE and TRUNCATE?
+What is JOIN?
+What is PRIMARY KEY?
+Intermediate
+Explain normalization.
+Difference between WHERE and HAVING?
+Difference between UNION and UNION ALL?
+Advanced
+Explain ACID properties.
+What are indexes?
+How do you validate DB in automation?
+27. Frequently Asked Scenario Questions
+Scenario 1
+
+How do you validate data inserted from UI?
+
+Answer
+Perform UI action
+Run SQL query
+Compare UI and DB data
+Scenario 2
+
+How do you handle duplicate records?
+
+Answer
+
+Use:
+
+GROUP BY + HAVING COUNT(*) > 1
+Scenario 3
+
+How do you validate API response with DB?
+
+Steps
+Trigger API
+Capture response ID
+Run DB query
+Compare values
+28. Most Important SQL Topics for Automation Engineers
+Must Prepare
+SELECT Queries
+JOINS
+GROUP BY
+Aggregate Functions
+Subqueries
+Constraints
+Transactions
+JDBC
+Real-time validation queries
+29. Best Practice Tips
+Learn JOINS thoroughly
+Practice real-time queries
+Understand backend validations
+Practice JDBC integration
+Learn DB validation in frameworks
+30. Mini Real-Time Example
+Scenario
+
+User registration validation.
+
+Steps
+Register user from UI
+Execute:
+SELECT * FROM users
+WHERE email = 'test@gmail.com';
+Validate:
+User created
+Correct data saved
+Timestamp generated
+Status active
