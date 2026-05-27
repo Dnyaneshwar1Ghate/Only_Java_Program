@@ -132,6 +132,940 @@ public void payment() {
 </groups>
 
 -----------------------------------
+12. Dependency Between Tests
+
+@Test
+public void login() {
+
+}
+
+@Test(dependsOnMethods = "login")
+public void dashboard() {
+
+}
+
+-----------------------------------
+13. dependsOnGroups
+
+@Test(groups = "smoke")
+public void login() {}
+
+@Test(dependsOnGroups = "smoke")
+public void payment() {}
+
+-----------------------------------
+14. Invocation Count
+
+@Test(invocationCount = 3)
+public void runMultipleTimes() {
+
+}
+
+-----------------------------------
+15. Timeout in TestNG
+
+@Test(timeOut = 5000)
+public void loadTest() {
+
+}
+
+-----------------------------------
+16. Expected Exception
+
+@Test(expectedExceptions = ArithmeticException.class)
+public void exceptionTest() {
+
+    int a = 10 / 0;
+}
+
+-----------------------------------
+17. Assertion Example
+
+Assert.assertEquals("Admin", "Admin");
+
+Assert.assertTrue(true);
+
+Assert.assertFalse(false);
+
+-----------------------------------
+18. Hard Assert
+
+Assert.assertEquals(actual, expected);
+
+System.out.println("Execution Stops if Failed");
+
+-----------------------------------
+19. Soft Assert
+
+SoftAssert soft = new SoftAssert();
+
+soft.assertEquals(actual, expected);
+
+System.out.println("Execution Continues");
+
+soft.assertAll();
+
+-----------------------------------
+20. DataProvider Example
+
+@DataProvider(name = "data")
+
+public Object[][] loginData() {
+
+    return new Object[][] {
+
+        {"admin", "admin123"},
+        {"user", "user123"}
+    };
+}
+
+@Test(dataProvider = "data")
+public void login(String user, String pass) {
+
+}
+
+-----------------------------------
+21. Parameters from testng.xml
+
+@Parameters({"browser"})
+
+@Test
+public void launch(String browser) {
+
+    System.out.println(browser);
+}
+
+-----------------------------------
+22. testng.xml Example
+
+<suite name="Suite">
+
+    <test name="ChromeTest">
+
+        <classes>
+            <class name="tests.LoginTest"/>
+        </classes>
+
+    </test>
+
+</suite>
+
+-----------------------------------
+23. Parallel Execution
+
+<suite name="Suite"
+parallel="tests"
+thread-count="2">
+
+-----------------------------------
+24. Parallel Methods
+
+<suite name="Suite"
+parallel="methods"
+thread-count="3">
+
+-----------------------------------
+25. Retry Failed Test
+
+public class Retry
+implements IRetryAnalyzer {
+
+    int count = 0;
+
+    public boolean retry(ITestResult result) {
+
+        if(count < 2) {
+            count++;
+            return true;
+        }
+        return false;
+    }
+}
+
+-----------------------------------
+26. Use Retry Analyzer
+
+@Test(retryAnalyzer = Retry.class)
+public void failedTest() {
+
+}
+
+-----------------------------------
+27. Skip Test using Exception
+
+@Test
+public void skipTest() {
+
+    throw new SkipException("Skipping Test");
+}
+
+-----------------------------------
+28. Listener Example
+
+public class Listener
+implements ITestListener {
+
+    public void onTestFailure(ITestResult result) {
+
+        System.out.println("Test Failed");
+    }
+}
+-----------------------------------
+29. Add Listener
+
+@Listeners(Listener.class)
+
+public class LoginTest {
+
+}
+
+-----------------------------------
+30. Generate HTML Reports
+
+<suite name="Suite"
+verbose="1">
+
+-----------------------------------
+31. Factory Annotation
+
+@Factory
+public Object[] createInstances() {
+
+    return new Object[] {
+        new LoginTest(),
+        new PaymentTest()
+    };
+}
+
+-----------------------------------
+32. Custom Listener
+
+public class CustomListener
+implements ISuiteListener {
+
+    public void onStart(ISuite suite) {
+
+        System.out.println("Suite Started");
+    }
+}
+
+-----------------------------------
+33. Method Interceptor
+
+public class Interceptor
+implements IMethodInterceptor {
+
+    public List<IMethodInstance> intercept(
+    List<IMethodInstance> methods,
+    ITestContext context) {
+
+        return methods;
+    }
+}
+
+-----------------------------------
+34. Test Execution Order
+
+@Test(priority = 1)
+
+@Test(priority = 2)
+	
+-----------------------------------
+35. Run Failed Tests Automatically
+
+<listeners>
+    <listener class-name=
+    "org.testng.reporters.FailedReporter"/>
+</listeners>
+
+-----------------------------------
+36. Custom Reporter
+
+public class Report
+implements IReporter {
+
+    public void generateReport(
+    List<XmlSuite> xmlSuites,
+    List<ISuite> suites,
+    String outputDirectory) {
+
+    }
+}
+
+-----------------------------------
+37. Capture Screenshot on Failure
+
+public void onTestFailure(
+ITestResult result) {
+
+    TakesScreenshot ts =
+    (TakesScreenshot) driver;
+}
+
+-----------------------------------
+38. Dynamic Test Creation
+
+@Test(dataProvider = "dynamic")
+
+public void dynamicTest(String value) {
+
+}
+-----------------------------------
+39. DataProvider Parallel Execution
+
+@DataProvider(parallel = true)
+
+public Object[][] data() {
+
+    return new Object[][] {
+        {"A"},
+        {"B"}
+    };
+}
+
+-----------------------------------
+40. Preserve Test Order
+
+<suite name="Suite"
+preserve-order="true">
+
+-----------------------------------
+41. Always Run Configuration
+
+@BeforeMethod(alwaysRun = true)
+
+public void setup() {
+
+}
+
+-----------------------------------
+42. Ignore Missing Dependency
+
+@Test(dependsOnMethods = "login",
+ignoreMissingDependencies = true)
+
+-----------------------------------
+43. ThreadPoolSize Example
+
+@Test(threadPoolSize = 3,
+invocationCount = 6)
+
+public void parallelTest() {
+
+}
+-----------------------------------
+44. Custom Annotation Transformer
+
+public class Transformer
+implements IAnnotationTransformer {
+
+}
+
+-----------------------------------
+45. Suite Listener
+
+public class SuiteListener
+implements ISuiteListener {
+
+}
+
+-----------------------------------
+46. Method Listener
+
+public class MethodListener
+implements IInvokedMethodListener {
+
+}
+
+-----------------------------------
+47. Execution with Maven
+
+mvn test
+
+-----------------------------------
+48. Run Specific XML
+
+mvn test -DsuiteXmlFile=testng.xml
+
+-----------------------------------
+49. TestNG Assertions
+
+Assert.assertNotNull(object);
+
+Assert.assertSame(a, b);
+
+Assert.fail();
+
+-----------------------------------
+50. Generate Extent Reports
+
+ExtentReports extent =
+new ExtentReports();
+-----------------------------------
+51. Dynamic Parameters using @Optional
+
+@Parameters({"browser"})
+
+@Test
+public void launch(
+@Optional("chrome") String browser) {
+
+    System.out.println(browser);
+}
+
+-----------------------------------
+52. DataProvider from Another Class
+
+public class DataClass {
+
+    @DataProvider(name = "loginData")
+    public Object[][] data() {
+
+        return new Object[][] {
+            {"admin", "admin123"}
+        };
+    }
+}
+
+----
+@Test(dataProvider = "loginData",
+dataProviderClass = DataClass.class)
+
+public void login(String user, String pass) {
+
+}
+
+-----------------------------------
+53. DataProvider using Iterator
+
+@DataProvider(name = "data")
+
+public Iterator<Object[]> getData() {
+
+    List<Object[]> list = new ArrayList<>();
+
+    list.add(new Object[]{"A"});
+    list.add(new Object[]{"B"});
+
+    return list.iterator();
+}
+
+-----------------------------------
+54. Conditional Test Execution
+
+@Test
+public void test() {
+
+    if(true) {
+        throw new SkipException("Condition Failed");
+    }
+}
+
+-----------------------------------
+55. TestNG Dependency Chain
+
+@Test
+public void startApp() {}
+
+@Test(dependsOnMethods = "startApp")
+public void login() {}
+
+@Test(dependsOnMethods = "login")
+public void logout() {}
+
+-----------------------------------
+56. Multiple Group Execution
+
+@Test(groups = {"smoke", "sanity"})
+public void dashboardTest() {
+
+}
+
+-----------------------------------
+57. Exclude Groups from XML
+
+<groups>
+    <run>
+        <exclude name="regression"/>
+    </run>
+</groups>
+
+-----------------------------------
+58. Include Multiple Groups
+
+<groups>
+    <run>
+        <include name="smoke"/>
+        <include name="sanity"/>
+    </run>
+</groups>
+
+-----------------------------------
+59. Method Level Timeout
+
+@Test(timeOut = 3000)
+public void verifyLoad() {
+
+}
+-----------------------------------
+60. Invocation Timeout
+
+@Test(invocationCount = 5,
+invocationTimeOut = 10000)
+
+public void multipleRun() {
+
+}
+-----------------------------------
+61. Success Percentage
+
+@Test(successPercentage = 80,
+invocationCount = 5)
+
+public void unstableTest() {
+
+}
+
+-----------------------------------
+62. Single Threaded Execution
+
+@Test(singleThreaded = true)
+public class TestClass {
+
+}
+-----------------------------------
+63. Custom Retry Logic
+
+public class RetryLogic
+implements IRetryAnalyzer {
+
+    int retryCount = 0;
+    int maxRetry = 3;
+
+    public boolean retry(ITestResult result) {
+
+        if(retryCount < maxRetry) {
+
+            retryCount++;
+            return true;
+        }
+
+        return false;
+    }
+}
+
+-----------------------------------
+64. Execute Failed Tests Only
+
+test-output/Failed suite [Suite].xml
+
+-----------------------------------
+65. Generate Emailable Report
+
+test-output/index.html
+
+-----------------------------------
+67. Read Test Data from JSON
+
+JSONParser parser = new JSONParser();
+
+JSONObject data =
+(JSONObject) parser.parse(
+new FileReader("data.json"));
+
+-----------------------------------
+68. Read Properties File
+
+Properties prop = new Properties();
+
+prop.load(new FileInputStream("config.properties"));
+
+String browser = prop.getProperty("browser");
+
+-----------------------------------
+69. Execute Tests based on Environment
+
+String env = System.getProperty("env");
+
+if(env.equals("qa")) {
+
+    System.out.println("QA Environment");
+}
+-----------------------------------
+70. TestNG XML with Parameters
+
+<parameter name="browser"
+value="chrome"/>
+
+-----------------------------------
+71. Run Same Test on Multiple Browsers
+
+<test name="Chrome">
+    <parameter name="browser"
+    value="chrome"/>
+</test>
+
+<test name="Firefox">
+    <parameter name="browser"
+    value="firefox"/>
+</test>
+	
+-----------------------------------
+72. Parallel Browser Execution
+
+<suite name="Suite"
+parallel="tests"
+thread-count="2">
+
+-----------------------------------
+73. Parallel Class Execution
+
+<suite parallel="classes"
+thread-count="3">
+
+-----------------------------------
+74. Parallel DataProvider
+
+@DataProvider(name="data",
+parallel=true)
+
+public Object[][] getData() {
+
+    return new Object[][] {
+        {"A"}, {"B"}
+    };
+}
+
+-----------------------------------
+75. Preserve Order in Parallel Execution
+
+<suite preserve-order="true"
+parallel="tests">
+
+-----------------------------------
+76. ThreadLocal WebDriver
+
+private static ThreadLocal<WebDriver>
+driver = new ThreadLocal<>();
+
+driver.set(new ChromeDriver());
+
+driver.get().get("https://google.com");
+
+-----------------------------------
+77. Listener for Passed Tests
+
+public void onTestSuccess(
+ITestResult result) {
+
+    System.out.println("Test Passed");
+}
+
+-----------------------------------
+78. Listener for Skipped Tests
+
+public void onTestSkipped(
+ITestResult result) {
+
+    System.out.println("Test Skipped");
+}
+
+-----------------------------------
+79. Capture Execution Time
+
+long start = System.currentTimeMillis();
+
+System.out.println(
+System.currentTimeMillis() - start);
+
+-----------------------------------
+80. Execute Methods Alphabetically
+
+@Test(priority = 0)
+
+-----------------------------------
+81. Custom Logging in TestNG
+
+Reporter.log("Execution Started", true);
+
+-----------------------------------
+82. Add Logs to HTML Report
+
+Reporter.log("Step Passed");
+
+-----------------------------------
+83. Dependency with Multiple Methods
+
+@Test(dependsOnMethods =
+{"login", "setup"})
+
+-----------------------------------
+84. Dependency with Groups
+
+@Test(dependsOnGroups =
+{"smoke"})
+
+-----------------------------------
+85. Create Suite Programmatically
+
+XmlSuite suite = new XmlSuite();
+
+suite.setName("DynamicSuite");
+
+-----------------------------------
+86. Execute TestNG Programmatically
+
+TestNG testng = new TestNG();
+
+testng.setTestSuites(
+Arrays.asList("testng.xml"));
+
+testng.run();
+
+-----------------------------------
+87. Skip Tests using Listener
+
+public void onStart(ITestContext context) {
+
+    throw new SkipException("Skipped");
+}
+
+-----------------------------------
+88. Annotation Transformer Example
+
+public void transform(
+ITestAnnotation annotation,
+Class testClass,
+Constructor testConstructor,
+Method testMethod) {
+
+    annotation.setRetryAnalyzer(
+RetryLogic.class);
+}
+
+-----------------------------------
+89. Execute Specific Methods from XML
+
+<methods>
+    <include name="login"/>
+</methods>
+
+-----------------------------------
+90. Exclude Methods from XML
+
+<methods>
+    <exclude name="payment"/>
+</methods>
+
+-----------------------------------
+91. Dynamic Group Assignment
+
+@Test(groups = System.getProperty("group"))
+
+-----------------------------------
+92. Generate Custom Test Name
+
+@Test(testName = "Login Test")
+	
+-----------------------------------
+93. Factory with Parameters
+
+@Factory
+public Object[] factoryMethod() {
+
+    return new Object[] {
+
+        new LoginTest("chrome"),
+        new LoginTest("firefox")
+    };
+}
+
+-----------------------------------
+94. Execute Tests Sequentially
+
+<suite parallel="false">
+
+-----------------------------------
+95. Handle Test Dependencies Failure
+
+@Test(dependsOnMethods = "login",
+alwaysRun = true)
+
+-----------------------------------
+96. Custom HTML Reporting
+
+public class HTMLReport
+implements IReporter {
+
+}
+
+-----------------------------------
+97. Generate PDF Report
+
+Document document =
+new Document();
+
+-----------------------------------
+98. Execute Tests from Command Line
+
+java org.testng.TestNG testng.xml
+
+-----------------------------------
+99. Integrate Jenkins with TestNG
+
+mvn clean test
+
+-----------------------------------
+100. CI/CD Execution Example
+
+- name: Run Tests
+  run: mvn test
+
+-----------------------------------
+101. TestNG Execution Flow
+
+@BeforeSuite
+@BeforeTest
+@BeforeClass
+@BeforeMethod
+@Test
+@AfterMethod
+@AfterClass
+@AfterTest
+@AfterSuite
+
+-----------------------------------
+102. Difference Between @BeforeMethod and @BeforeTest
+
+// @BeforeMethod
+// Runs before every @Test method
+
+// @BeforeTest
+// Runs once before <test> tag in XML
+
+-----------------------------------
+103. Global Test Setup using Base Class
+
+public class BaseTest {
+
+    WebDriver driver;
+
+    @BeforeMethod
+    public void setup() {
+
+        driver = new ChromeDriver();
+    }
+
+    @AfterMethod
+    public void teardown() {
+
+        driver.quit();
+    }
+}
+
+-----------------------------------
+104. Inheritance in TestNG
+
+public class LoginTest extends BaseTest {
+
+    @Test
+    public void login() {
+
+        driver.get("https://example.com");
+    }
+}
+
+-----------------------------------
+105. Cross Browser Testing
+
+@Parameters("browser")
+
+@BeforeMethod
+public void setup(String browser) {
+
+    if(browser.equals("chrome")) {
+
+        driver = new ChromeDriver();
+    }
+
+    else if(browser.equals("firefox")) {
+
+        driver = new FirefoxDriver();
+    }
+}
+
+-----------------------------------
+106. Browser Setup from XML
+
+<parameter name="browser"
+value="chrome"/>
+
+-----------------------------------
+107. Thread Safe Driver using ThreadLocal
+
+public class DriverFactory {
+
+    static ThreadLocal<WebDriver> driver =
+    new ThreadLocal<>();
+
+    public static WebDriver getDriver() {
+
+        return driver.get();
+    }
+}
+
+-----------------------------------
+108. Singleton Driver Pattern
+
+public class DriverManager {
+
+    private static WebDriver driver;
+
+    public static WebDriver getDriver() {
+
+        if(driver == null) {
+
+            driver = new ChromeDriver();
+        }
+
+        return driver;
+    }
+}
+
+-----------------------------------
+109. Page Object Model (POM)
+
+public class LoginPage {
+
+    By username = By.id("user");
+
+    public void enterUsername() {
+
+        driver.findElement(username)
+        .sendKeys("Admin");
+    }
+}
+
+-----------------------------------
+110. PageFactory Example
+
+@FindBy(id="username")
+WebElement username;
+
+-----------------------------------
+111. Initialize PageFactory
+
+PageFactory.initElements(driver, this);
+
+-----------------------------------
+112. Utility Class Example
+
+public class ScreenshotUtil {
+
+    public static void capture() {
+
+    }
+}
 
 -----------------------------------
 -----------------------------------
@@ -169,46 +1103,6 @@ public void payment() {
 -----------------------------------
 -----------------------------------
 -----------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
+
+
+
