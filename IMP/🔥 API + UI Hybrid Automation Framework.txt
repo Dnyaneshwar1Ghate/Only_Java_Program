@@ -50,92 +50,368 @@ HybridFramework/
 └── testng.xml
 
 -----------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
+🔄 2. REAL TIME FLOW
+
+API Create User
+        ↓
+Capture Response Data
+        ↓
+Store Token / UserId
+        ↓
+Launch UI
+        ↓
+Login with API Generated Data
+        ↓
+Validate UI + Backend
+
+-----------------------------------
+🌐 3. API Testing using REST Assured
+
+-Basic GET Request
+
+Response response =
+given()
+.when()
+.get("https://reqres.in/api/users/2");
+
+System.out.println(response.getStatusCode());
+
+-----------------------------------
+📮 4. POST Request Example
+
+String body = "{ \"name\": \"John\" }";
+
+Response response =
+given()
+.header("Content-Type", "application/json")
+.body(body)
+
+.when()
+.post("https://reqres.in/api/users");
+
+System.out.println(response.asString());
+
+-----------------------------------
+🔐 5. Authentication Token
+
+String token =
+response.jsonPath().getString("token");
+
+
+-----------------------------------
+📦 6. Store API Response Data
+
+String userId =
+response.jsonPath().getString("id");
+
+-----------------------------------
+🧠 7. Pass API Data to UI
+
+ScenarioContext.set("userId", userId);
+
+-----------------------------------
+🖥️ 8. Use API Data in Selenium UI
+
+String userId =
+ScenarioContext.get("userId");
+
+driver.findElement(By.id("user"))
+.sendKeys(userId);
+
+-----------------------------------
+🥒 9. Cucumber API Feature File
+
+Feature: User API
+
+Scenario: Create User
+
+Given User creates new API request
+When User sends POST request
+Then User should get 201 response
+
+-----------------------------------
+🧪 10. API Step Definition
+
+@When("User sends POST request")
+public void createUser() {
+
+    response =
+    UserEndpoints.createUser();
+}
+
+-----------------------------------
+🧱 11. API Endpoints Class
+
+public class UserEndpoints {
+
+    public static Response createUser() {
+
+        return given()
+
+        .header("Content-Type", "application/json")
+
+        .body(UserPayload.createUserPayload())
+
+        .when()
+
+        .post("/users");
+    }
+}
+
+-----------------------------------
+📄 12. Payload Builder Class
+
+public class UserPayload {
+
+    public static String createUserPayload() {
+
+        return "{ \"name\":\"John\" }";
+    }
+}
+
+-----------------------------------
+🔍 13. Response Validation
+
+Assert.assertEquals(
+response.getStatusCode(),
+201);
+
+-----------------------------------
+📘 14. JSONPath Validation
+
+String name =
+response.jsonPath().getString("name");
+
+-----------------------------------
+📑 15. Deserialize JSON Response
+
+User user =
+response.as(User.class);
+
+-----------------------------------
+📂 16. Read API Data from JSON File
+
+File file =
+new File("payload.json");
+
+given().body(file);
+
+-----------------------------------
+🔥 17. API Utility Class
+
+public class ApiUtils {
+
+    public static RequestSpecification request() {
+
+        return given()
+        .baseUri("https://reqres.in/api");
+    }
+}
+
+-----------------------------------
+🔁 18. Reusable Request Specification
+
+RequestSpecification req =
+ApiUtils.request();
+
+-----------------------------------
+🔄 19. Request & Response Logging
+
+given()
+.log().all()
+
+.when()
+
+.get("/users")
+
+.then()
+.log().all();
+
+-----------------------------------
+⚡ 20. API + UI End-to-End Scenario
+
+API creates order
+        ↓
+Capture Order ID
+        ↓
+Login to UI
+        ↓
+Search Order ID
+        ↓
+Validate Order Details
+
+-----------------------------------
+🧵 21. Parallel API + UI Execution
+
+<suite parallel="tests"
+thread-count="3">
+
+-----------------------------------
+📊 22. Extent Report Integration
+
+ExtentTest test =
+extent.createTest("API Test");
+
+-----------------------------------
+📸 23. Screenshot on UI Failure
+
+if(scenario.isFailed()) {
+
+    ScreenshotUtil.capture();
+}
+
+-----------------------------------
+📑 24. Attach API Response to Report
+
+test.info(response.asPrettyString());
+
+-----------------------------------
+⚙️ 25. Maven Dependencies
+
+<dependency>
+    <groupId>io.rest-assured</groupId>
+    <artifactId>rest-assured</artifactId>
+</dependency>
+
+<dependency>
+    <groupId>org.seleniumhq.selenium</groupId>
+    <artifactId>selenium-java</artifactId>
+</dependency>
+-----------------------------------
+🚀 26. Jenkins Pipeline
+
+stage('Run Automation') {
+
+    steps {
+
+        sh 'mvn clean test'
+    }
+}
+
+-----------------------------------
+🌍 27. Environment Handling
+
+String env =
+System.getProperty("env");
+
+-----------------------------------
+🔐 28. Authorization Header
+
+given()
+.header("Authorization",
+"Bearer " + token)
+
+-----------------------------------
+📡 29. Validate Response Time
+
+response.getTime();
+
+-----------------------------------
+📌 30. Common Assertions
+
+Assert.assertEquals(
+response.getStatusCode(), 200);
+
+Assert.assertTrue(
+response.asString().contains("John"));
+
+-----------------------------------
+🔥 31. API Schema Validation
+
+given()
+
+.when()
+
+.get("/users")
+
+.then()
+
+.body(matchesJsonSchemaInClasspath(
+"schema.json"));
+
+-----------------------------------
+🧠 32. POJO Serialization
+
+User user = new User();
+
+user.setName("John");
+
+given().body(user);
+
+-----------------------------------
+📦 33. POJO Deserialization
+
+User user =
+response.as(User.class);
+
+-----------------------------------
+🔁 34. Retry Failed API Tests
+
+@Test(retryAnalyzer = Retry.class)
+
+-----------------------------------
+🌐 35. Execute from Maven
+
+mvn clean test
+
+-----------------------------------
+📈 36. CI/CD Flow
+
+GitHub
+   ↓
+Jenkins
+   ↓
+Maven Build
+   ↓
+API + UI Tests
+   ↓
+Reports
+   ↓
+Email Notification
+
+-----------------------------------
+🧩 37. Real Enterprise Features
+
+✔ API + UI Validation
+✔ Token Handling
+✔ Dynamic Data Sharing
+✔ Parallel Execution
+✔ ThreadLocal Driver
+✔ Reusable Utilities
+✔ Schema Validation
+✔ Extent Reporting
+✔ Jenkins Integration
+✔ Maven Profiles
+✔ Cross Browser Testing
+
+-----------------------------------
+🎯 38. Real Interview One-Liner
+
+👉 “API + UI Hybrid Framework validates backend and frontend together using REST Assured, Selenium, TestNG, Cucumber, Maven, and Jenkins.”
+
+-----------------------------------
+🔥 39. Real-Time Example
+
+Amazon Order Flow
+
+1. Create order using API
+2. Get Order ID from response
+3. Open Amazon UI
+4. Search Order ID
+5. Validate order details
+
+-----------------------------------
+🏆 40. Most Important Interview Topics
+
+ThreadLocal Driver
+Hooks
+Scenario Context
+Token Handling
+Parallel Execution
+Data Sharing
+Retry Logic
+Schema Validation
+CI/CD Integration
+POM Design Pattern
+
 -----------------------------------
