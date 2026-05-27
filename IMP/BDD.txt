@@ -1,0 +1,338 @@
+BDD (Behavior Driven Development) Important Concepts with Examples
+What is BDD?
+
+BDD (Behavior Driven Development) is a software development approach where Developers, Testers, and Business Analysts collaborate using simple English language to describe application behavior.
+
+Popular tools:
+
+Cucumber
+TestNG
+JUnit
+Selenium
+1. Gherkin Language
+
+BDD scenarios are written in Gherkin syntax.
+
+Keywords
+Feature
+Scenario
+Given
+When
+Then
+And
+But
+Background
+Scenario Outline
+Examples
+Example: Login Feature
+Feature: Login Functionality
+
+Scenario: Successful Login
+Given user is on login page
+When user enters valid username and password
+Then user should navigate to home page
+2. Feature File
+
+A .feature file contains business requirements written in plain English.
+
+Example
+Feature: User Login
+
+Scenario: Valid Login
+Given User opens browser
+When User enters username and password
+Then Login should be successful
+3. Step Definitions
+
+Step definitions connect Gherkin steps with automation code.
+
+Example in Java
+@Given("User opens browser")
+public void openBrowser() {
+    driver = new ChromeDriver();
+}
+
+@When("User enters username and password")
+public void enterCredentials() {
+    driver.findElement(By.id("user")).sendKeys("admin");
+    driver.findElement(By.id("pass")).sendKeys("admin123");
+}
+
+@Then("Login should be successful")
+public void verifyLogin() {
+    System.out.println("Login Successful");
+}
+4. Feature → Step Definition Mapping
+Gherkin Step	Java Method
+Given user opens browser	openBrowser()
+When user enters credentials	enterCredentials()
+Then login successful	verifyLogin()
+5. Scenario
+
+A Scenario represents one test case.
+
+Example
+Scenario: Add product to cart
+Given user is logged in
+When user adds product to cart
+Then cart should contain selected product
+6. Scenario Outline
+
+Used for Data Driven Testing.
+
+Example
+Scenario Outline: Login with multiple users
+Given user is on login page
+When user enters "<username>" and "<password>"
+Then login should be "<status>"
+
+Examples:
+| username | password | status  |
+| admin    | admin123 | success |
+| user1    | wrong123 | failed  |
+7. Background Keyword
+
+Used for common preconditions.
+
+Example
+Background:
+Given user launches browser
+And user opens application
+
+Scenario: Search Product
+When user searches mobile
+Then product list should display
+8. Tags in BDD
+
+Used for grouping scenarios.
+
+Example
+@Smoke
+Scenario: Login Test
+
+@Regression
+Scenario: Payment Test
+Common Tags
+@Smoke
+@Regression
+@Sanity
+@EndToEnd
+9. Hooks in Cucumber
+
+Hooks execute before or after scenarios.
+
+Example
+@Before
+public void setup() {
+    System.out.println("Browser Launch");
+}
+
+@After
+public void teardown() {
+    System.out.println("Browser Close");
+}
+10. Data Tables
+
+Used to pass multiple data values.
+
+Example
+Scenario: Login Test
+When user enters credentials
+| username | password |
+| admin    | admin123 |
+Java Example
+@When("user enters credentials")
+public void enterCredentials(DataTable dataTable) {
+    List<Map<String, String>> data = dataTable.asMaps();
+}
+11. Parameterization
+
+Passing dynamic values.
+
+Example
+When user enters "admin" and "admin123"
+Step Definition
+@When("user enters {string} and {string}")
+public void login(String username, String password) {
+    System.out.println(username);
+}
+12. BDD Framework Structure
+
+Typical Hybrid Framework:
+
+Project
+│
+├── src/test/java
+│   ├── stepdefinitions
+│   ├── runners
+│   ├── pages
+│   └── utilities
+│
+├── src/test/resources
+│   └── features
+│
+├── pom.xml
+13. Runner File
+
+Executes feature files.
+
+Example
+@RunWith(Cucumber.class)
+@CucumberOptions(
+features="src/test/resources/features",
+glue="stepdefinitions",
+plugin={"pretty","html:target/cucumber-report.html"},
+tags="@Smoke"
+)
+
+public class TestRunner {
+}
+14. Page Object Model (POM) with BDD
+
+Separates page locators and methods.
+
+Login Page Example
+public class LoginPage {
+
+    WebDriver driver;
+
+    By username = By.id("user");
+    By password = By.id("pass");
+    By loginBtn = By.id("login");
+
+    public LoginPage(WebDriver driver) {
+        this.driver = driver;
+    }
+
+    public void login(String user, String pass) {
+        driver.findElement(username).sendKeys(user);
+        driver.findElement(password).sendKeys(pass);
+        driver.findElement(loginBtn).click();
+    }
+}
+15. Important Real-Time Interview Questions
+Q1. Difference between TDD and BDD
+TDD	BDD
+Focus on code	Focus on behavior
+Developer-centric	Business-centric
+Uses unit tests	Uses scenarios
+Q2. Why BDD?
+Better communication
+Easy understanding
+Reusable scenarios
+Business readable reports
+Collaboration between teams
+Q3. Advantages of Cucumber
+Easy syntax
+Supports multiple languages
+Generates reports
+Integrates with Selenium/TestNG/Jenkins
+16. Real-Time Example
+ATM Withdrawal Feature
+Feature: ATM Withdrawal
+
+Scenario: Successful Withdrawal
+Given account balance is 10000
+When user withdraws 2000
+Then remaining balance should be 8000
+17. Common Cucumber Plugins
+pretty
+html
+json
+junit
+Example
+plugin = {
+"pretty",
+"html:target/report.html",
+"json:target/report.json"
+}
+18. Maven Dependencies
+Example pom.xml
+<dependencies>
+
+<dependency>
+    <groupId>io.cucumber</groupId>
+    <artifactId>cucumber-java</artifactId>
+    <version>7.0.0</version>
+</dependency>
+
+<dependency>
+    <groupId>io.cucumber</groupId>
+    <artifactId>cucumber-testng</artifactId>
+    <version>7.0.0</version>
+</dependency>
+
+</dependencies>
+19. CI/CD Integration
+
+BDD frameworks commonly integrate with:
+
+Jenkins
+GitHub
+Maven
+20. Important Advanced Concepts
+Parallel Execution
+
+Run multiple scenarios simultaneously.
+
+Retry Failed Tests
+
+Re-run failed scenarios automatically.
+
+Extent Reports
+
+Advanced reporting integration.
+
+API Testing with BDD
+
+Use:
+
+REST Assured
+Database Validation
+
+Validate backend DB records.
+
+21. Best Practices
+Keep scenarios short
+Use meaningful names
+Avoid technical language in feature files
+Reuse steps
+Maintain separate test data
+Use POM design pattern
+22. Frequently Used Keywords Summary
+Keyword	Purpose
+Feature	High-level functionality
+Scenario	Test case
+Given	Precondition
+When	Action
+Then	Validation
+And	Additional step
+Background	Common setup
+Examples	Test data
+23. End-to-End Real-Time Example
+Feature: Ecommerce Order
+
+Background:
+Given user launches application
+
+@Smoke
+Scenario: Successful Order Placement
+When user logs in
+And user searches product
+And user adds product to cart
+And user completes payment
+Then order should be placed successfully
+24. Most Important Interview Topics
+BDD lifecycle
+Cucumber architecture
+Hooks
+Tags
+Scenario Outline
+DataTable
+POM framework
+TestNG integration
+Reporting
+Parallel execution
+CI/CD integration
+Maven lifecycle
+Jenkins execution
