@@ -1,6 +1,4 @@
-- Important Points of Selenium WebDriver
------------------------------------
-- Important Points of TestNG
+- Important Points of Manual Testing
 -----------------------------------
 -----------------------------------
 -----------------------------------
