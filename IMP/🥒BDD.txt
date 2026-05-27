@@ -9,6 +9,9 @@ Cucumber
 TestNG
 JUnit
 Selenium
+
+-----------------------------------
+
 1. Gherkin Language
 
 BDD scenarios are written in Gherkin syntax.
@@ -31,6 +34,9 @@ Scenario: Successful Login
 Given user is on login page
 When user enters valid username and password
 Then user should navigate to home page
+
+-----------------------------------
+
 2. Feature File
 
 A .feature file contains business requirements written in plain English.
@@ -42,6 +48,10 @@ Scenario: Valid Login
 Given User opens browser
 When User enters username and password
 Then Login should be successful
+
+
+-----------------------------------
+
 3. Step Definitions
 
 Step definitions connect Gherkin steps with automation code.
@@ -62,11 +72,19 @@ public void enterCredentials() {
 public void verifyLogin() {
     System.out.println("Login Successful");
 }
+
+
+-----------------------------------
+
 4. Feature → Step Definition Mapping
 Gherkin Step	Java Method
 Given user opens browser	openBrowser()
 When user enters credentials	enterCredentials()
 Then login successful	verifyLogin()
+
+
+-----------------------------------
+
 5. Scenario
 
 A Scenario represents one test case.
@@ -76,6 +94,9 @@ Scenario: Add product to cart
 Given user is logged in
 When user adds product to cart
 Then cart should contain selected product
+
+-----------------------------------
+
 6. Scenario Outline
 
 Used for Data Driven Testing.
@@ -90,6 +111,9 @@ Examples:
 | username | password | status  |
 | admin    | admin123 | success |
 | user1    | wrong123 | failed  |
+
+-----------------------------------
+
 7. Background Keyword
 
 Used for common preconditions.
@@ -102,6 +126,9 @@ And user opens application
 Scenario: Search Product
 When user searches mobile
 Then product list should display
+
+-----------------------------------
+
 8. Tags in BDD
 
 Used for grouping scenarios.
@@ -117,6 +144,9 @@ Common Tags
 @Regression
 @Sanity
 @EndToEnd
+
+-----------------------------------
+
 9. Hooks in Cucumber
 
 Hooks execute before or after scenarios.
@@ -131,6 +161,9 @@ public void setup() {
 public void teardown() {
     System.out.println("Browser Close");
 }
+
+-----------------------------------
+
 10. Data Tables
 
 Used to pass multiple data values.
@@ -145,6 +178,9 @@ Java Example
 public void enterCredentials(DataTable dataTable) {
     List<Map<String, String>> data = dataTable.asMaps();
 }
+
+-----------------------------------
+
 11. Parameterization
 
 Passing dynamic values.
@@ -156,6 +192,9 @@ Step Definition
 public void login(String username, String password) {
     System.out.println(username);
 }
+
+-----------------------------------
+
 12. BDD Framework Structure
 
 Typical Hybrid Framework:
@@ -172,6 +211,9 @@ Project
 │   └── features
 │
 ├── pom.xml
+
+-----------------------------------
+
 13. Runner File
 
 Executes feature files.
@@ -187,6 +229,9 @@ tags="@Smoke"
 
 public class TestRunner {
 }
+
+-----------------------------------
+
 14. Page Object Model (POM) with BDD
 
 Separates page locators and methods.
@@ -210,6 +255,9 @@ public class LoginPage {
         driver.findElement(loginBtn).click();
     }
 }
+
+-----------------------------------
+
 15. Important Real-Time Interview Questions
 Q1. Difference between TDD and BDD
 TDD	BDD
@@ -227,6 +275,9 @@ Easy syntax
 Supports multiple languages
 Generates reports
 Integrates with Selenium/TestNG/Jenkins
+
+-----------------------------------
+
 16. Real-Time Example
 ATM Withdrawal Feature
 Feature: ATM Withdrawal
@@ -235,6 +286,9 @@ Scenario: Successful Withdrawal
 Given account balance is 10000
 When user withdraws 2000
 Then remaining balance should be 8000
+
+-----------------------------------
+
 17. Common Cucumber Plugins
 pretty
 html
@@ -246,6 +300,9 @@ plugin = {
 "html:target/report.html",
 "json:target/report.json"
 }
+
+-----------------------------------
+
 18. Maven Dependencies
 Example pom.xml
 <dependencies>
@@ -263,6 +320,9 @@ Example pom.xml
 </dependency>
 
 </dependencies>
+
+-----------------------------------
+
 19. CI/CD Integration
 
 BDD frameworks commonly integrate with:
@@ -270,6 +330,9 @@ BDD frameworks commonly integrate with:
 Jenkins
 GitHub
 Maven
+
+-----------------------------------
+
 20. Important Advanced Concepts
 Parallel Execution
 
@@ -292,6 +355,8 @@ Database Validation
 
 Validate backend DB records.
 
+-----------------------------------
+
 21. Best Practices
 Keep scenarios short
 Use meaningful names
@@ -299,16 +364,22 @@ Avoid technical language in feature files
 Reuse steps
 Maintain separate test data
 Use POM design pattern
+
+-----------------------------------
+
 22. Frequently Used Keywords Summary
-Keyword	Purpose
-Feature	High-level functionality
-Scenario	Test case
-Given	Precondition
-When	Action
-Then	Validation
-And	Additional step
+Keyword	          Purpose
+Feature	          High-level functionality
+Scenario	         Test case
+Given	         Precondition
+When	         Action
+Then	                 Validation
+And	                 Additional step
 Background	Common setup
-Examples	Test data
+Examples	         Test data
+
+-----------------------------------
+
 23. End-to-End Real-Time Example
 Feature: Ecommerce Order
 
@@ -322,6 +393,9 @@ And user searches product
 And user adds product to cart
 And user completes payment
 Then order should be placed successfully
+
+-----------------------------------
+
 24. Most Important Interview Topics
 BDD lifecycle
 Cucumber architecture
@@ -336,3 +410,5 @@ Parallel execution
 CI/CD integration
 Maven lifecycle
 Jenkins execution
+
+-----------------------------------
