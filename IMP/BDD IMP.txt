@@ -1,54 +1,400 @@
 - Important Points of BDD 
 -----------------------------------
+1. Basic Feature File
+
+Feature: Login Functionality
+
+Scenario: Valid login
+  Given User is on login page
+  When User enters username and password
+  And User clicks login button
+  Then User should see homepage
+
 -----------------------------------
+2. Step Definition Example
+
+@Given("User is on login page")
+public void loginPage() {
+    System.out.println("Open login page");
+}
+
+
 -----------------------------------
+3. Runner Class
+
+@RunWith(Cucumber.class)
+@CucumberOptions(
+    features = "src/test/resources/features",
+    glue = "stepDefinitions"
+)
+public class TestRunner {
+}
+
 -----------------------------------
+4. Gherkin Keywords
+
+Feature
+Scenario
+Given
+When
+Then
+And
+But
+Background
+Scenario Outline
+Examples
+
 -----------------------------------
+5. Background in Feature File
+
+Background:
+  Given User launches browser
+
 -----------------------------------
+6. Scenario Outline (Data Driven)
+
+Scenario Outline: Login Test
+
+Given User enters "<username>" and "<password>"
+When User clicks login
+Then Login should be successful
+
+Examples:
+| username | password |
+| admin    | admin123 |
+| user     | user123  |
+
 -----------------------------------
+7. Parameterization in Steps
+
+@When("User enters {string} and {string}")
+public void enterCred(String user, String pass) {
+    System.out.println(user + pass);
+}
+
 -----------------------------------
+8. DataTable Handling
+
+@When("User enters credentials")
+public void dataTable(DataTable table) {
+
+    List<List<String>> data = table.asLists();
+
+    System.out.println(data.get(0).get(0));
+}
+
 -----------------------------------
+9. Tags in Feature File
+
+@Smoke
+Scenario: Valid login
+
 -----------------------------------
+10. Tag Execution in Runner
+
+@CucumberOptions(
+    tags = "@Smoke"
+)
+
 -----------------------------------
+11. Multiple Tag Execution
+
+tags = "@Smoke and @Regression"
+tags = "@Smoke or @Regression"
+tags = "not @Smoke"
+
 -----------------------------------
+12. Hooks (@Before and @After)
+
+@Before
+public void setup() {
+    System.out.println("Launch browser");
+}
+
+@After
+public void teardown() {
+    System.out.println("Close browser");
+}
+
 -----------------------------------
+13. Hooks with Order
+
+@Before(order = 1)
+@Before(order = 2)
+
 -----------------------------------
+14. Scenario Hooks
+
+@Before("@Smoke")
+public void beforeSmoke() {
+}
+
 -----------------------------------
+15. Cucumber Expressions
+
+@When("User adds {int} items")
+public void addItems(int count) {
+}
+
 -----------------------------------
+16. Regular Expression Steps
+
+@When("^User enters \"(.*)\"$")
+
 -----------------------------------
+17. Step Reuse (Common Steps)
+
+@Given("User is logged in")
+
 -----------------------------------
+18. Page Object Model with Cucumber
+
+public class LoginPage {
+
+    WebDriver driver;
+
+    public void enterUser() {
+        driver.findElement(By.id("user")).sendKeys("admin");
+    }
+}
+
 -----------------------------------
+19. Step Definition Calling Page Object
+
+LoginPage lp = new LoginPage();
+
+@When("User logs in")
+public void login() {
+    lp.enterUser();
+}
+
 -----------------------------------
+20. Cucumber Runner with Plugins
+
+@CucumberOptions(
+    plugin = {
+        "pretty",
+        "html:target/report.html",
+        "json:target/report.json"
+    }
+)
+
 -----------------------------------
+🔥 Advanced Cucumber Concepts
 -----------------------------------
+21. Parallel Execution in Cucumber
+
+@CucumberOptions(
+    plugin = "junit:target/cucumber.xml"
+)
+
 -----------------------------------
+22. Maven Surefire Execution
+
+mvn test
+
 -----------------------------------
+23. Cucumber with TestNG Runner
+
+@CucumberOptions(features="features")
+
+public class Runner extends AbstractTestNGCucumberTests {
+}
+
 -----------------------------------
+24. Parallel Execution in TestNG + Cucumber
+
+@DataProvider(parallel = true)
+public Object[][] scenarios() {
+    return super.scenarios();
+}
 -----------------------------------
+25. Extent Report Integration
+
+ExtentReports extent = new ExtentReports();
+ExtentTest test = extent.createTest("Login Test");
+
 -----------------------------------
+26. Screenshot on Failure (Hook)
+
+@After
+public void tearDown(Scenario scenario) {
+
+    if(scenario.isFailed()) {
+        byte[] src = ((TakesScreenshot)driver)
+            .getScreenshotAs(OutputType.BYTES);
+
+        scenario.attach(src, "image/png", "failed");
+    }
+}
+
 -----------------------------------
+27. Scenario Context (Data Sharing)
+
+public class ScenarioContext {
+
+    private Map<String, Object> data =
+    new HashMap<>();
+}
+
 -----------------------------------
+28. Dependency Injection (PicoContainer)
+
+public class StepDef {
+
+    public StepDef(ScenarioContext context) {
+    }
+}
+
 -----------------------------------
+29. Retry Failed Scenarios
+
+@CucumberOptions(
+    plugin = {"rerun:target/rerun.txt"}
+)
+
 -----------------------------------
+30. Rerun Failed Tests
+
+mvn test -Dcucumber.options="@rerun.txt"
+
 -----------------------------------
+31. Hooks vs Background Difference
+
+Background → runs before each scenario in feature
+
+Hooks → runs globally or conditionally
+
 -----------------------------------
+32. Dry Run Mode
+
+@CucumberOptions(dryRun = true)
+
+
 -----------------------------------
+33. Strict Mode (older Cucumber)
+
+strict = true
+
 -----------------------------------
+34. Glue Code
+
+glue = {"stepDefinitions", "hooks"}
+
 -----------------------------------
+35. Step Definition File Structure
+
+stepDefinitions/
+  LoginSteps.java
+  HomeSteps.java
+  CommonSteps.java
+
 -----------------------------------
+36. Feature File Structure
+
+features/
+  login.feature
+  checkout.feature
+
 -----------------------------------
+37. Cucumber Options Full Example
+
+@CucumberOptions(
+    features = "src/test/resources/features",
+    glue = "stepDefinitions",
+    tags = "@Smoke",
+    plugin = {
+        "pretty",
+        "html:target/report.html"
+    }
+)
+
 -----------------------------------
+38. Run Specific Feature File
+
+features = "features/login.feature"
+
 -----------------------------------
+39. Run Specific Scenario
+
+@Login
+Scenario: Valid login
+
 -----------------------------------
+40. Scenario Fail Handling
+
+Assert.fail("Test Failed");
+
 -----------------------------------
+41. Logging in Cucumber
+
+System.out.println("Step executed");
+
 -----------------------------------
+42. Cucumber with Jenkins
+
+mvn clean test
+
 -----------------------------------
+43. Cucumber with GitHub Actions
+
+- run: mvn test
+
 -----------------------------------
+44. Cucumber Folder Best Practice
+
+src/test/java
+  stepDefinitions
+  hooks
+  runners
+  pages
+
+src/test/resources
+  features
+
 -----------------------------------
+45. Custom Reporting JSON
+
+plugin = "json:target/report.json"
+
 -----------------------------------
+46. HTML Report Generation
+
+plugin = "html:target/cucumber-report.html"
+
 -----------------------------------
+47. JVM Options for Cucumber
+
+-Dcucumber.filter.tags="@Smoke"
+
 -----------------------------------
+48. Common Interview Concept
+
+Cucumber = BDD Framework
+Gherkin = Language
+Step Definitions = Java Methods
+Runner = Execution Class
+
 -----------------------------------
+49. Real Framework Flow
+
+Feature → Step Definition → Page Object → Selenium → Report
+
+-----------------------------------
+50. Final Real-Time Framework Architecture
+
+TestRunner (Cucumber + TestNG)
+        ↓
+Step Definitions
+        ↓
+Page Object Model
+        ↓
+Base Class (Driver)
+        ↓
+Utilities (Wait, Excel, Config)
+        ↓
+Reports (Extent / HTML / JSON)
+
 -----------------------------------
 -----------------------------------
 -----------------------------------

@@ -1,0 +1,325 @@
+🧩 HYBRID FRAMEWORK (POM + CUCUMBER + TESTNG + MAVEN + JENKINS)
+-----------------------------------
+🏗️ 1. Project Architecture (REAL STRUCTURE)
+
+HybridFramework/
+│
+├── src/test/java
+│   ├── runners
+│   │     └── TestRunner.java
+│   │
+│   ├── stepDefinitions
+│   │     ├── LoginSteps.java
+│   │     └── CommonSteps.java
+│   │
+│   ├── pages
+│   │     ├── LoginPage.java
+│   │     └── HomePage.java
+│   │
+│   ├── hooks
+│   │     └── Hooks.java
+│   │
+│   ├── utils
+│   │     ├── DriverFactory.java
+│   │     ├── ConfigReader.java
+│   │     ├── ScreenshotUtil.java
+│   │     └── WaitUtils.java
+│   │
+│   └── testdata
+│         └── data.xlsx / data.json
+│
+├── src/test/resources
+│   ├── features
+│   │     ├── login.feature
+│   │     └── checkout.feature
+│   │
+│   └── config.properties
+│
+├── pom.xml
+└── testng.xml
+
+-----------------------------------
+🔥 2. FLOW OF HYBRID FRAMEWORK
+
+Feature File (BDD)
+        ↓
+Step Definition (Glue Code)
+        ↓
+Page Object (POM Layer)
+        ↓
+DriverFactory (WebDriver management)
+        ↓
+Utilities (Wait, Config, Screenshot)
+        ↓
+Test Execution (TestNG + Cucumber Runner)
+        ↓
+Reports (Extent / HTML / Cucumber Report)
+        ↓
+CI/CD (Jenkins / Maven)
+
+-----------------------------------
+🥒 3. FEATURE FILE
+
+Feature: Login Feature
+
+Scenario: Valid Login
+  Given User is on login page
+  When User enters "admin" and "admin123"
+  And User clicks login button
+  Then User should see home page
+
+-----------------------------------
+🧠 4. STEP DEFINITION (GLUE CODE)
+
+public class LoginSteps {
+
+    LoginPage login = new LoginPage();
+
+    @When("User enters {string} and {string}")
+    public void enterCred(String user, String pass) {
+
+        login.enterUsername(user);
+        login.enterPassword(pass);
+    }
+
+    @And("User clicks login button")
+    public void clickLogin() {
+
+        login.clickLogin();
+    }
+}
+
+-----------------------------------
+🧱 5. PAGE OBJECT MODEL (POM)
+
+public class LoginPage {
+
+    WebDriver driver;
+
+    By username = By.id("user");
+    By password = By.id("pass");
+    By loginBtn = By.id("login");
+
+    public void enterUsername(String user) {
+        driver.findElement(username).sendKeys(user);
+    }
+
+    public void enterPassword(String pass) {
+        driver.findElement(password).sendKeys(pass);
+    }
+
+    public void clickLogin() {
+        driver.findElement(loginBtn).click();
+    }
+}
+
+-----------------------------------
+⚙️ 6. DRIVER FACTORY (THREAD SAFE)
+
+public class DriverFactory {
+
+    private static ThreadLocal<WebDriver> driver =
+        new ThreadLocal<>();
+
+    public static void initDriver() {
+
+        WebDriver driverInstance = new ChromeDriver();
+        driver.set(driverInstance);
+    }
+
+    public static WebDriver getDriver() {
+        return driver.get();
+    }
+}
+
+-----------------------------------
+🪝 7. HOOKS (SETUP + TEARDOWN)
+
+public class Hooks {
+
+    @Before
+    public void setup() {
+
+        DriverFactory.initDriver();
+    }
+
+    @After
+    public void teardown(Scenario scenario) {
+
+        if(scenario.isFailed()) {
+            ScreenshotUtil.capture();
+        }
+
+        DriverFactory.getDriver().quit();
+    }
+}
+
+-----------------------------------
+🧪 8. TEST RUNNER (CUCUMBER + TESTNG)
+
+@CucumberOptions(
+    features = "src/test/resources/features",
+    glue = {"stepDefinitions", "hooks"},
+    plugin = {
+        "pretty",
+        "html:target/cucumber-report.html",
+        "json:target/report.json"
+    },
+    tags = "@Smoke"
+)
+public class TestRunner extends AbstractTestNGCucumberTests {
+}
+
+-----------------------------------
+📊 9. TESTNG INTEGRATION (PARALLEL EXECUTION)
+
+@DataProvider(parallel = true)
+public Object[][] scenarios() {
+    return super.scenarios();
+}
+	
+-----------------------------------
+🧰 10. CONFIG READER
+
+public class ConfigReader {
+
+    Properties prop;
+
+    public ConfigReader() throws IOException {
+
+        prop = new Properties();
+        prop.load(new FileInputStream("config.properties"));
+    }
+
+    public String getBrowser() {
+        return prop.getProperty("browser");
+    }
+}
+
+-----------------------------------
+📸 11. SCREENSHOT UTILITY
+
+public class ScreenshotUtil {
+
+    public static void capture() {
+
+        File src = ((TakesScreenshot)
+        DriverFactory.getDriver())
+        .getScreenshotAs(OutputType.FILE);
+    }
+}
+
+-----------------------------------
+📦 12. MAVEN POM.XML
+
+<dependencies>
+
+    <dependency>
+        <groupId>org.seleniumhq.selenium</groupId>
+        <artifactId>selenium-java</artifactId>
+    </dependency>
+
+    <dependency>
+        <groupId>io.cucumber</groupId>
+        <artifactId>cucumber-java</artifactId>
+    </dependency>
+
+    <dependency>
+        <groupId>io.cucumber</groupId>
+        <artifactId>cucumber-testng</artifactId>
+    </dependency>
+
+</dependencies>
+
+-----------------------------------
+🚀 13. MAVEN RUN COMMAND
+
+mvn clean test
+
+mvn test -Dcucumber.filter.tags="@Smoke"
+
+-----------------------------------
+🔁 14. PARALLEL EXECUTION (CUCUMBER + TESTNG)
+
+@DataProvider(parallel = true)
+public Object[][] scenarios() {
+    return super.scenarios();
+}
+-----------------------------------
+
+-----------------------------------
+-----------------------------------
+-----------------------------------
+-----------------------------------
+-----------------------------------
+-----------------------------------
+-----------------------------------
+-----------------------------------
+-----------------------------------
+-----------------------------------
+-----------------------------------
+-----------------------------------
+-----------------------------------
+-----------------------------------
+-----------------------------------
+-----------------------------------
+-----------------------------------
+-----------------------------------
+-----------------------------------
+-----------------------------------
+-----------------------------------
+-----------------------------------
+-----------------------------------
+-----------------------------------
+-----------------------------------
+-----------------------------------
+-----------------------------------
+-----------------------------------
+-----------------------------------
+-----------------------------------
+-----------------------------------
+-----------------------------------
+-----------------------------------
+-----------------------------------
+-----------------------------------
+-----------------------------------
+-----------------------------------
+-----------------------------------
+-----------------------------------
+-----------------------------------
+-----------------------------------
+-----------------------------------
+-----------------------------------
+-----------------------------------
+-----------------------------------
+-----------------------------------
+-----------------------------------
+-----------------------------------
+-----------------------------------
+-----------------------------------
+-----------------------------------
+-----------------------------------
+-----------------------------------
+-----------------------------------
+-----------------------------------
+-----------------------------------
+-----------------------------------
+-----------------------------------
+-----------------------------------
+-----------------------------------
+-----------------------------------
+-----------------------------------
+-----------------------------------
+-----------------------------------
+-----------------------------------
+-----------------------------------
+-----------------------------------
+-----------------------------------
+-----------------------------------
+-----------------------------------
+-----------------------------------
+-----------------------------------
+-----------------------------------
+-----------------------------------
+-----------------------------------
+-----------------------------------
