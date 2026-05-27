@@ -1,0 +1,482 @@
+==================================================
+HYBRID AUTOMATION FRAMEWORK WITH API
+SELENIUM + REST ASSURED + TESTNG + MAVEN
+BASIC TO ADVANCED IMPORTANT POINTS
+==================================================
+
+1. WHAT IS HYBRID AUTOMATION FRAMEWORK?
+--------------------------------------------------
+- Combination of multiple frameworks.
+- Combines advantages of different designs.
+- Commonly uses:
+  POM + Data-Driven + Keyword-Driven
+
+==================================================
+
+2. WHAT IS API INTEGRATION IN FRAMEWORK?
+--------------------------------------------------
+- API testing integrated with UI automation.
+- Uses REST Assured for backend validation.
+- Supports end-to-end testing.
+
+==================================================
+
+3. TECHNOLOGIES USED
+--------------------------------------------------
+- Java
+- Selenium WebDriver
+- REST Assured
+- TestNG
+- Maven
+- Jenkins
+- Git
+- Extent Reports
+
+==================================================
+
+4. BENEFITS OF HYBRID FRAMEWORK
+--------------------------------------------------
+- Reusable code
+- Easy maintenance
+- Better scalability
+- Faster execution
+- Supports UI + API testing
+
+==================================================
+
+5. FRAMEWORK COMPONENTS
+--------------------------------------------------
+- Page Objects
+- API Utilities
+- Base Classes
+- Test Classes
+- Utilities
+- Reports
+- Config Files
+
+==================================================
+
+6. FRAMEWORK ARCHITECTURE
+--------------------------------------------------
+TestNG XML
+      ↓
+Test Classes
+      ↓
+Page Objects / API Methods
+      ↓
+Utilities
+      ↓
+Reports & Logs
+
+==================================================
+
+7. PROJECT STRUCTURE
+--------------------------------------------------
+src/test/java
+
+|-- base
+|-- pages
+|-- api
+|-- tests
+|-- utilities
+|-- listeners
+|-- reports
+
+==================================================
+
+8. MAVEN DEPENDENCIES
+--------------------------------------------------
+- Selenium Java
+- TestNG
+- REST Assured
+- WebDriverManager
+- Extent Reports
+
+==================================================
+
+9. SELENIUM DEPENDENCY
+--------------------------------------------------
+<dependency>
+  <groupId>org.seleniumhq.selenium</groupId>
+  <artifactId>selenium-java</artifactId>
+</dependency>
+
+==================================================
+
+10. TESTNG DEPENDENCY
+--------------------------------------------------
+<dependency>
+  <groupId>org.testng</groupId>
+  <artifactId>testng</artifactId>
+</dependency>
+
+==================================================
+
+11. REST ASSURED DEPENDENCY
+--------------------------------------------------
+<dependency>
+  <groupId>io.rest-assured</groupId>
+  <artifactId>rest-assured</artifactId>
+</dependency>
+
+==================================================
+
+12. WEBDRIVERMANAGER DEPENDENCY
+--------------------------------------------------
+<dependency>
+  <groupId>io.github.bonigarcia</groupId>
+  <artifactId>webdrivermanager</artifactId>
+</dependency>
+
+==================================================
+
+13. EXTENT REPORT DEPENDENCY
+--------------------------------------------------
+<dependency>
+  <groupId>com.aventstack</groupId>
+  <artifactId>extentreports</artifactId>
+</dependency>
+
+==================================================
+
+14. BASE CLASS
+--------------------------------------------------
+- Browser initialization.
+- Driver setup.
+- Common reusable methods.
+
+==================================================
+
+15. BASE CLASS EXAMPLE
+--------------------------------------------------
+WebDriver driver;
+
+@BeforeMethod
+public void setup() {
+
+    WebDriverManager.chromedriver()
+    .setup();
+
+    driver = new ChromeDriver();
+}
+
+==================================================
+
+16. PAGE OBJECT MODEL (POM)
+--------------------------------------------------
+- Each page represented as class.
+- Improves maintainability.
+- Reduces duplicate code.
+
+==================================================
+
+17. PAGE CLASS EXAMPLE
+--------------------------------------------------
+@FindBy(id="username")
+WebElement username;
+
+==================================================
+
+18. LOGIN PAGE METHOD
+--------------------------------------------------
+public void login(String user,
+String pass) {
+
+    username.sendKeys(user);
+    password.sendKeys(pass);
+}
+
+==================================================
+
+19. API UTILITY CLASS
+--------------------------------------------------
+- Handles API requests.
+- Reusable API methods.
+- Common response validations.
+
+==================================================
+
+20. SIMPLE GET API
+--------------------------------------------------
+Response response =
+given()
+.when()
+.get("/users");
+
+==================================================
+
+21. SIMPLE POST API
+--------------------------------------------------
+given()
+.body(payload)
+.when()
+.post("/users");
+
+==================================================
+
+22. API RESPONSE VALIDATION
+--------------------------------------------------
+response.then()
+.statusCode(200);
+
+==================================================
+
+23. API + UI FLOW
+--------------------------------------------------
+API Creates Data
+        ↓
+UI Validates Data
+        ↓
+Database Validation
+
+==================================================
+
+24. REAL-TIME API + UI SCENARIO
+--------------------------------------------------
+- Create user using API.
+- Login through UI.
+- Validate user in database.
+
+==================================================
+
+25. TESTNG ANNOTATIONS
+--------------------------------------------------
+@BeforeSuite
+@BeforeClass
+@BeforeMethod
+@Test
+@AfterMethod
+@AfterClass
+
+==================================================
+
+26. TESTNG XML
+--------------------------------------------------
+- Controls test execution.
+- Supports parallel execution.
+- Supports grouping.
+
+==================================================
+
+27. TESTNG XML EXAMPLE
+--------------------------------------------------
+<suite name="AutomationSuite">
+
+<test name="Regression">
+
+<classes>
+<class name="tests.LoginTest"/>
+</classes>
+
+</test>
+
+</suite>
+
+==================================================
+
+28. DATA-DRIVEN TESTING
+--------------------------------------------------
+- Reads data from Excel/CSV.
+- Supports multiple test data.
+
+==================================================
+
+29. APACHE POI
+--------------------------------------------------
+- Used for Excel handling.
+- Reads and writes Excel data.
+
+==================================================
+
+30. KEYWORD-DRIVEN TESTING
+--------------------------------------------------
+- Actions stored as keywords.
+- Example:
+  click, type, select
+
+==================================================
+
+31. COMMON UTILITIES
+--------------------------------------------------
+- Screenshot utility
+- Wait utility
+- Excel utility
+- Config utility
+
+==================================================
+
+32. EXPLICIT WAIT
+--------------------------------------------------
+WebDriverWait wait =
+new WebDriverWait(driver,
+Duration.ofSeconds(10));
+
+==================================================
+
+33. CONFIG.PROPERTIES
+--------------------------------------------------
+url=https://test.com
+
+browser=chrome
+
+==================================================
+
+34. REPORTING
+--------------------------------------------------
+- Extent Reports
+- Allure Reports
+- TestNG Reports
+
+==================================================
+
+35. EXTENT REPORT FEATURES
+--------------------------------------------------
+- Screenshots
+- Logs
+- Pass/Fail status
+- Detailed execution report
+
+==================================================
+
+36. LISTENERS
+--------------------------------------------------
+- Captures test events.
+- Generates logs and screenshots.
+
+==================================================
+
+37. TAKE SCREENSHOT METHOD
+--------------------------------------------------
+TakesScreenshot ts =
+(TakesScreenshot)driver;
+
+==================================================
+
+38. LOGGING
+--------------------------------------------------
+- Log4j
+- SLF4J
+
+==================================================
+
+39. JENKINS INTEGRATION
+--------------------------------------------------
+- Executes tests automatically.
+- Supports scheduled execution.
+- Generates reports automatically.
+
+==================================================
+
+40. JENKINS PIPELINE
+--------------------------------------------------
+pipeline {
+
+    agent any
+
+    stages {
+
+        stage('Test') {
+
+            steps {
+
+                bat 'mvn test'
+            }
+        }
+    }
+}
+
+==================================================
+
+41. GIT INTEGRATION
+--------------------------------------------------
+- Source code management.
+- Supports team collaboration.
+- Tracks code changes.
+
+==================================================
+
+42. CI/CD FLOW
+--------------------------------------------------
+Git Push
+    ↓
+Jenkins Build
+    ↓
+Execute Tests
+    ↓
+Generate Reports
+
+==================================================
+
+43. DATABASE VALIDATION
+--------------------------------------------------
+- Validate backend data.
+- Compare UI/API with DB data.
+
+==================================================
+
+44. JDBC CONNECTION
+--------------------------------------------------
+Connection con =
+DriverManager.getConnection(
+"url","user","pass");
+
+==================================================
+
+45. PARALLEL EXECUTION
+--------------------------------------------------
+- Executes tests simultaneously.
+- Reduces execution time.
+
+==================================================
+
+46. CROSS-BROWSER TESTING
+--------------------------------------------------
+- Chrome
+- Firefox
+- Edge
+
+==================================================
+
+47. FRAMEWORK BEST PRACTICES
+--------------------------------------------------
+- Use reusable methods.
+- Follow coding standards.
+- Use proper waits.
+- Avoid hardcoded values.
+- Maintain clean architecture.
+
+==================================================
+
+48. COMMON INTERVIEW QUESTIONS
+--------------------------------------------------
+- What is Hybrid Framework?
+- Explain API integration.
+- Explain POM.
+- Explain TestNG annotations.
+- Explain REST Assured usage.
+
+==================================================
+
+49. ADVANCED INTERVIEW QUESTIONS
+--------------------------------------------------
+- Explain framework architecture.
+- Explain API + UI integration.
+- Explain Jenkins integration.
+- Explain Data-Driven framework.
+
+==================================================
+
+50. MOST IMPORTANT TOPICS FOR INTERVIEW
+--------------------------------------------------
+- Hybrid Framework Architecture
+- Selenium + REST Assured
+- TestNG
+- Maven
+- POM
+- API Validation
+- Jenkins
+- Extent Reports
+- Data-Driven Testing
+- Real-time Scenarios
+
+==================================================

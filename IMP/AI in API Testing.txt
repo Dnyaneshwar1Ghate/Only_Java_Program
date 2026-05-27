@@ -1,0 +1,436 @@
+==================================================
+AI IN API TESTING
+BASIC TO ADVANCED IMPORTANT POINTS
+==================================================
+
+1. WHAT IS AI IN API TESTING?
+--------------------------------------------------
+- AI improves API testing efficiency.
+- AI automates API test generation.
+- AI helps validate request and response.
+- AI reduces manual testing effort.
+
+==================================================
+
+2. WHY AI IS USED IN API TESTING?
+--------------------------------------------------
+- Faster test creation.
+- Better test coverage.
+- Automatic payload generation.
+- Smart defect detection.
+- Faster debugging.
+
+==================================================
+
+3. AI USE CASES IN API TESTING
+--------------------------------------------------
+- API test case generation
+- JSON payload generation
+- Response validation
+- Schema validation
+- Defect prediction
+- Performance analysis
+
+==================================================
+
+4. AI GENERATED API TEST CASE
+--------------------------------------------------
+LOGIN API
+- Validate valid login.
+- Validate invalid login.
+- Validate empty credentials.
+- Validate token generation.
+
+==================================================
+
+5. AI GENERATED JSON PAYLOAD
+--------------------------------------------------
+{
+  "username":"testuser",
+  "password":"test123"
+}
+
+==================================================
+
+6. AI GENERATED NEGATIVE PAYLOAD
+--------------------------------------------------
+{
+  "username":"",
+  "password":""
+}
+
+==================================================
+
+7. AI GENERATED CURL COMMAND
+--------------------------------------------------
+curl -X GET
+"https://api.test.com/users"
+
+==================================================
+
+8. AI GENERATED REST ASSURED SCRIPT
+--------------------------------------------------
+given()
+.when()
+.get("/users")
+.then()
+.statusCode(200);
+
+==================================================
+
+9. AI IN REQUEST VALIDATION
+--------------------------------------------------
+- Validates request body.
+- Validates headers.
+- Validates parameters.
+- Detects invalid payloads.
+
+==================================================
+
+10. AI IN RESPONSE VALIDATION
+--------------------------------------------------
+- Validates status code.
+- Validates response body.
+- Detects missing fields.
+- Detects incorrect values.
+
+==================================================
+
+11. AI IN STATUS CODE VALIDATION
+--------------------------------------------------
+200 → Success
+201 → Created
+400 → Bad Request
+401 → Unauthorized
+404 → Not Found
+500 → Server Error
+
+==================================================
+
+12. AI IN SCHEMA VALIDATION
+--------------------------------------------------
+- Validates response structure.
+- Detects missing keys.
+- Detects datatype mismatch.
+
+==================================================
+
+13. AI GENERATED SCHEMA VALIDATION
+--------------------------------------------------
+.then()
+.body(matchesJsonSchemaInClasspath(
+"schema.json"));
+
+==================================================
+
+14. AI IN AUTHENTICATION TESTING
+--------------------------------------------------
+- Validates token generation.
+- Validates expired tokens.
+- Detects unauthorized access.
+
+==================================================
+
+15. AUTHENTICATION TYPES
+--------------------------------------------------
+- Basic Authentication
+- Bearer Token
+- OAuth 2.0
+- API Key
+
+==================================================
+
+16. AI IN API CHAINING
+--------------------------------------------------
+- Uses response from one API
+  into another API.
+- Automates end-to-end flow.
+
+==================================================
+
+17. API CHAINING EXAMPLE
+--------------------------------------------------
+Create User API
+        ↓
+Get User API
+        ↓
+Delete User API
+
+==================================================
+
+18. AI IN TEST DATA GENERATION
+--------------------------------------------------
+- Generates random data.
+- Generates bulk test data.
+- Generates edge-case values.
+
+==================================================
+
+19. AI IN EDGE CASE TESTING
+--------------------------------------------------
+- Large payload validation.
+- Empty payload validation.
+- Invalid datatype validation.
+
+==================================================
+
+20. AI IN PERFORMANCE TESTING
+--------------------------------------------------
+- Detects slow APIs.
+- Predicts bottlenecks.
+- Generates load scenarios.
+
+==================================================
+
+21. AI IN SECURITY TESTING
+--------------------------------------------------
+- Detects vulnerabilities.
+- Detects unauthorized access.
+- Detects token issues.
+- Detects SQL injection risks.
+
+==================================================
+
+22. AI GENERATED SECURITY TEST CASES
+--------------------------------------------------
+- Validate invalid token.
+- Validate SQL injection.
+- Validate unauthorized API access.
+
+==================================================
+
+23. AI IN API MONITORING
+--------------------------------------------------
+- Monitors API health.
+- Detects downtime.
+- Predicts API failures.
+
+==================================================
+
+24. AI IN LOG ANALYSIS
+--------------------------------------------------
+- Analyzes API logs.
+- Identifies failure reasons.
+- Detects recurring issues.
+
+==================================================
+
+25. AI IN ROOT CAUSE ANALYSIS
+--------------------------------------------------
+- Detects failed components.
+- Suggests possible fixes.
+- Improves debugging speed.
+
+==================================================
+
+26. AI IN MOCK API TESTING
+--------------------------------------------------
+- Generates mock responses.
+- Helps testing without backend.
+- Supports isolated testing.
+
+==================================================
+
+27. MOCK API TOOLS
+--------------------------------------------------
+- WireMock
+- MockServer
+- Postman Mock Server
+
+==================================================
+
+28. AI IN API DOCUMENTATION
+--------------------------------------------------
+- Generates API documentation.
+- Generates request-response examples.
+- Generates endpoint summaries.
+
+==================================================
+
+29. SWAGGER / OPENAPI
+--------------------------------------------------
+- API documentation tools.
+- Displays endpoints.
+- Displays request-response structure.
+
+==================================================
+
+30. AI IN CONTRACT TESTING
+--------------------------------------------------
+- Validates consumer-provider contracts.
+- Detects schema mismatches.
+- Prevents integration issues.
+
+==================================================
+
+31. CONTRACT TESTING TOOL
+--------------------------------------------------
+- Pact
+
+==================================================
+
+32. AI IN CI/CD PIPELINE
+--------------------------------------------------
+- Executes API tests automatically.
+- Detects flaky APIs.
+- Predicts build failures.
+
+==================================================
+
+33. AI IN REPORTING
+--------------------------------------------------
+- Generates intelligent reports.
+- Highlights failed APIs.
+- Predicts unstable services.
+
+==================================================
+
+34. AI IN DEFECT PREDICTION
+--------------------------------------------------
+- Identifies high-risk APIs.
+- Predicts failure-prone modules.
+- Improves testing focus.
+
+==================================================
+
+35. AI GENERATED POSTMAN TEST
+--------------------------------------------------
+pm.test("Status code is 200",
+function () {
+
+pm.response.to.have.status(200);
+
+});
+
+==================================================
+
+36. AI GENERATED HEADER VALIDATION
+--------------------------------------------------
+pm.response.to.have.header(
+"Content-Type");
+
+==================================================
+
+37. AI GENERATED RESPONSE TIME VALIDATION
+--------------------------------------------------
+.then()
+.time(lessThan(3000L));
+
+==================================================
+
+38. AI IN MICROSERVICES TESTING
+--------------------------------------------------
+- Validates service communication.
+- Detects dependency failures.
+- Supports distributed testing.
+
+==================================================
+
+39. AI IN GRAPHQL TESTING
+--------------------------------------------------
+- Generates GraphQL queries.
+- Validates schema response.
+- Detects missing fields.
+
+==================================================
+
+40. AI TOOLS FOR API TESTING
+--------------------------------------------------
+- ChatGPT
+- GitHub Copilot
+- Postman AI
+- Swagger
+- SoapUI
+
+==================================================
+
+41. CHATGPT USE CASES IN API TESTING
+--------------------------------------------------
+- Generate API test cases.
+- Generate payloads.
+- Generate REST Assured scripts.
+- Explain API errors.
+
+==================================================
+
+42. GITHUB COPILOT USE CASES
+--------------------------------------------------
+- Auto-generate API code.
+- Generate assertions.
+- Generate Java methods.
+
+==================================================
+
+43. PROMPT ENGINEERING FOR API TESTING
+--------------------------------------------------
+- Clear prompts improve API outputs.
+- Context-aware prompts improve accuracy.
+
+==================================================
+
+44. GOOD PROMPT EXAMPLE
+--------------------------------------------------
+"Generate REST Assured automation
+for login API using TestNG."
+
+==================================================
+
+45. BAD PROMPT EXAMPLE
+--------------------------------------------------
+"Generate API code."
+
+- Too generic.
+- Missing context.
+
+==================================================
+
+46. REAL-TIME API TESTING SCENARIOS
+--------------------------------------------------
+- Payment API validation.
+- OTP API validation.
+- Login token validation.
+- Order management APIs.
+- User registration APIs.
+
+==================================================
+
+47. COMMON INTERVIEW QUESTIONS
+--------------------------------------------------
+- What is AI in API Testing?
+- How AI helps API testers?
+- Explain AI-generated payloads.
+- Explain AI in schema validation.
+
+==================================================
+
+48. ADVANCED INTERVIEW QUESTIONS
+--------------------------------------------------
+- Explain AI in contract testing.
+- Explain AI in microservices testing.
+- Explain AI in API security testing.
+- Explain AI in API monitoring.
+
+==================================================
+
+49. BEST PRACTICES
+--------------------------------------------------
+- Validate AI-generated scripts.
+- Use reusable API utilities.
+- Secure sensitive data.
+- Validate schema properly.
+- Use proper assertions.
+
+==================================================
+
+50. MOST IMPORTANT TOPICS FOR INTERVIEW
+--------------------------------------------------
+- AI Generated API Scripts
+- AI Generated Payloads
+- Schema Validation
+- API Chaining
+- AI in Security Testing
+- AI in Performance Testing
+- AI in CI/CD
+- AI in Monitoring
+
+==================================================

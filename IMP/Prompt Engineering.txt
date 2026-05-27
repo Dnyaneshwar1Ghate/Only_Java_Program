@@ -1,0 +1,420 @@
+==================================================
+PROMPT ENGINEERING
+FOR TESTERS & AUTOMATION ENGINEERS
+BASIC TO ADVANCED IMPORTANT POINTS
+==================================================
+
+1. WHAT IS PROMPT ENGINEERING?
+--------------------------------------------------
+- Prompt Engineering means writing effective prompts for AI.
+- Helps AI generate accurate responses.
+- Important skill for testers and automation engineers.
+- Improves productivity using AI tools.
+
+==================================================
+
+2. WHY PROMPT ENGINEERING IS IMPORTANT?
+--------------------------------------------------
+- Improves AI response quality.
+- Generates better automation scripts.
+- Reduces incorrect outputs.
+- Saves manual effort.
+- Improves testing efficiency.
+
+==================================================
+
+3. WHAT IS A PROMPT?
+--------------------------------------------------
+- A prompt is an instruction given to AI.
+- AI response depends on prompt quality.
+- Clear prompts produce better results.
+
+==================================================
+
+4. GOOD PROMPT CHARACTERISTICS
+--------------------------------------------------
+- Clear
+- Specific
+- Structured
+- Context-aware
+- Goal-oriented
+
+==================================================
+
+5. BAD PROMPT CHARACTERISTICS
+--------------------------------------------------
+- Too generic
+- Unclear requirements
+- Missing context
+- Ambiguous instructions
+
+==================================================
+
+6. GOOD PROMPT EXAMPLE
+--------------------------------------------------
+"Generate Selenium Java framework
+using TestNG, Maven, and POM
+for login functionality."
+
+==================================================
+
+7. BAD PROMPT EXAMPLE
+--------------------------------------------------
+"Generate automation code."
+
+- Too generic.
+- No framework details.
+- No context provided.
+
+==================================================
+
+8. TYPES OF PROMPTS
+--------------------------------------------------
+- Zero-shot Prompt
+- One-shot Prompt
+- Few-shot Prompt
+- Chain-of-thought Prompt
+
+==================================================
+
+9. ZERO-SHOT PROMPT
+--------------------------------------------------
+- No example provided.
+- AI generates output directly.
+
+EXAMPLE:
+"Generate API test cases for login API."
+
+==================================================
+
+10. ONE-SHOT PROMPT
+--------------------------------------------------
+- One example provided.
+- Helps AI understand format.
+
+==================================================
+
+11. FEW-SHOT PROMPT
+--------------------------------------------------
+- Multiple examples provided.
+- Produces more accurate output.
+
+==================================================
+
+12. CHAIN-OF-THOUGHT PROMPT
+--------------------------------------------------
+- AI explains step-by-step reasoning.
+- Useful for debugging and analysis.
+
+EXAMPLE:
+"Explain step-by-step how login API fails."
+
+==================================================
+
+13. ROLE-BASED PROMPTING
+--------------------------------------------------
+- Assign role to AI.
+
+EXAMPLE:
+"Act as Senior Automation Test Engineer."
+
+==================================================
+
+14. CONTEXT-BASED PROMPTING
+--------------------------------------------------
+- Provide project details/context.
+- Improves output accuracy.
+
+EXAMPLE:
+"Generate Selenium framework
+for banking application."
+
+==================================================
+
+15. STRUCTURED PROMPTING
+--------------------------------------------------
+- Use step-by-step instructions.
+- Easier for AI to understand.
+
+==================================================
+
+16. STRUCTURED PROMPT EXAMPLE
+--------------------------------------------------
+1. Use Java
+2. Use Selenium
+3. Use TestNG
+4. Use Maven
+5. Create POM Framework
+
+==================================================
+
+17. PROMPT ENGINEERING IN TESTING
+--------------------------------------------------
+- Generate test cases.
+- Generate automation scripts.
+- Generate SQL queries.
+- Generate API test scenarios.
+- Generate defect reports.
+
+==================================================
+
+18. PROMPT FOR TEST CASE GENERATION
+--------------------------------------------------
+"Generate positive and negative
+test cases for login page."
+
+==================================================
+
+19. PROMPT FOR API TESTING
+--------------------------------------------------
+"Generate REST Assured test scripts
+for user registration API."
+
+==================================================
+
+20. PROMPT FOR SELENIUM
+--------------------------------------------------
+"Generate Selenium Java script
+using XPath locator and TestNG."
+
+==================================================
+
+21. PROMPT FOR SQL QUERY
+--------------------------------------------------
+"Generate SQL query to find
+duplicate email records."
+
+==================================================
+
+22. PROMPT FOR BUG ANALYSIS
+--------------------------------------------------
+"Analyze Selenium failure log
+and identify root cause."
+
+==================================================
+
+23. PROMPT FOR FRAMEWORK GENERATION
+--------------------------------------------------
+"Generate Hybrid Framework
+using Selenium, TestNG,
+Maven, Jenkins, and POM."
+
+==================================================
+
+24. PROMPT FOR DYNAMIC XPATH
+--------------------------------------------------
+"Generate dynamic XPath for login button."
+
+==================================================
+
+25. PROMPT FOR TEST DATA
+--------------------------------------------------
+"Generate random test data
+for registration form."
+
+==================================================
+
+26. PROMPT FOR INTERVIEW QUESTIONS
+--------------------------------------------------
+"Generate Selenium interview questions
+for 5 years experienced tester."
+
+==================================================
+
+27. PROMPT FOR EMAIL GENERATION
+--------------------------------------------------
+"Generate professional defect report email."
+
+==================================================
+
+28. PROMPT FOR DOCUMENTATION
+--------------------------------------------------
+"Generate API testing documentation
+for payment module."
+
+==================================================
+
+29. PROMPT FOR CI/CD
+--------------------------------------------------
+"Generate Jenkins pipeline
+for Selenium automation."
+
+==================================================
+
+30. PROMPT FOR JAVA PROGRAMS
+--------------------------------------------------
+"Generate Java program
+for palindrome string."
+
+==================================================
+
+31. PROMPT FOR DEBUGGING
+--------------------------------------------------
+"Explain NoSuchElementException
+with possible solutions."
+
+==================================================
+
+32. PROMPT FOR CODE OPTIMIZATION
+--------------------------------------------------
+"Optimize Selenium script
+using reusable methods."
+
+==================================================
+
+33. PROMPT FOR EDGE CASES
+--------------------------------------------------
+"Generate edge-case test scenarios
+for payment gateway."
+
+==================================================
+
+34. PROMPT FOR SECURITY TESTING
+--------------------------------------------------
+"Generate security test cases
+for login API."
+
+==================================================
+
+35. PROMPT FOR PERFORMANCE TESTING
+--------------------------------------------------
+"Generate JMeter test plan
+for 1000 concurrent users."
+
+==================================================
+
+36. COMMON AI TOOLS FOR PROMPT ENGINEERING
+--------------------------------------------------
+- ChatGPT
+- Gemini
+- Claude
+- GitHub Copilot
+- Microsoft Copilot
+
+==================================================
+
+37. CHATGPT USE CASES FOR TESTERS
+--------------------------------------------------
+- Generate automation scripts.
+- Generate test cases.
+- Explain errors.
+- Generate SQL queries.
+- Generate interview preparation content.
+
+==================================================
+
+38. GITHUB COPILOT USE CASES
+--------------------------------------------------
+- Auto code completion.
+- Generate methods.
+- Suggest automation code.
+
+==================================================
+
+39. PROMPT ENGINEERING BEST PRACTICES
+--------------------------------------------------
+- Be specific.
+- Provide context.
+- Mention expected output.
+- Use structured instructions.
+- Validate AI-generated output.
+
+==================================================
+
+40. COMMON PROMPT ENGINEERING MISTAKES
+--------------------------------------------------
+- Using vague prompts.
+- Missing context.
+- Too many instructions together.
+- Blindly trusting AI output.
+
+==================================================
+
+41. ADVANCED PROMPT TECHNIQUES
+--------------------------------------------------
+- Multi-step prompting
+- Context chaining
+- Role prompting
+- Iterative prompting
+
+==================================================
+
+42. ITERATIVE PROMPTING
+--------------------------------------------------
+- Improve prompts gradually.
+- Refine AI responses step-by-step.
+
+==================================================
+
+43. MULTI-STEP PROMPTING
+--------------------------------------------------
+- Break task into smaller steps.
+- Produces more accurate results.
+
+==================================================
+
+44. AI LIMITATIONS
+--------------------------------------------------
+- AI may generate incorrect code.
+- AI may miss business logic.
+- AI requires human validation.
+
+==================================================
+
+45. AI ETHICS
+--------------------------------------------------
+- Avoid sharing sensitive data.
+- Protect credentials.
+- Validate AI-generated output.
+
+==================================================
+
+46. REAL-TIME TESTING SCENARIOS
+--------------------------------------------------
+- Generate automation from requirements.
+- Generate API payloads.
+- Generate defect reports.
+- Generate SQL validation queries.
+
+==================================================
+
+47. COMMON INTERVIEW QUESTIONS
+--------------------------------------------------
+- What is Prompt Engineering?
+- Why Prompt Engineering is important?
+- Explain few-shot prompting.
+- Explain chain-of-thought prompting.
+- Explain role-based prompting.
+
+==================================================
+
+48. ADVANCED INTERVIEW QUESTIONS
+--------------------------------------------------
+- How Prompt Engineering helps testers?
+- Explain prompt optimization.
+- Explain AI limitations in automation.
+- Explain context-aware prompting.
+
+==================================================
+
+49. MOST IMPORTANT TOPICS FOR INTERVIEW
+--------------------------------------------------
+- Prompt Basics
+- Prompt Types
+- Role Prompting
+- Chain-of-thought Prompting
+- AI in Selenium
+- AI in API Testing
+- AI Script Generation
+- AI Limitations
+
+==================================================
+
+50. FUTURE OF PROMPT ENGINEERING
+--------------------------------------------------
+- AI-assisted automation development.
+- Faster framework generation.
+- Intelligent debugging support.
+- Self-healing automation systems.
+
+==================================================

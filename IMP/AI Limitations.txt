@@ -1,0 +1,401 @@
+==================================================
+AI LIMITATIONS
+FOR TESTERS & AUTOMATION ENGINEERS
+BASIC TO ADVANCED IMPORTANT POINTS
+==================================================
+
+1. WHAT ARE AI LIMITATIONS?
+--------------------------------------------------
+- AI has capabilities but also limitations.
+- AI cannot fully replace human intelligence.
+- AI-generated output may be incorrect.
+- Human validation is always required.
+
+==================================================
+
+2. WHY TESTERS SHOULD KNOW AI LIMITATIONS?
+--------------------------------------------------
+- Prevent blind dependency on AI.
+- Improve validation process.
+- Avoid production risks.
+- Improve testing quality.
+
+==================================================
+
+3. AI CANNOT UNDERSTAND BUSINESS COMPLETELY
+--------------------------------------------------
+- AI may miss business rules.
+- AI lacks domain understanding.
+- Human knowledge is still important.
+
+==================================================
+
+4. AI MAY GENERATE INCORRECT OUTPUT
+--------------------------------------------------
+- Wrong automation scripts.
+- Incorrect SQL queries.
+- Incorrect API validations.
+- Incorrect logic implementation.
+
+==================================================
+
+5. AI HALLUCINATION
+--------------------------------------------------
+- AI generates false or imaginary information.
+- Output may look correct but be wrong.
+- Common issue in Generative AI.
+
+==================================================
+
+6. EXAMPLE OF AI HALLUCINATION
+--------------------------------------------------
+- AI generates invalid Selenium method.
+- AI creates non-existing API endpoint.
+- AI generates incorrect Java syntax.
+
+==================================================
+
+7. AI CANNOT REPLACE HUMAN TESTING
+--------------------------------------------------
+- Human creativity still required.
+- Exploratory testing requires humans.
+- Business validation requires humans.
+
+==================================================
+
+8. AI DEPENDS ON PROMPT QUALITY
+--------------------------------------------------
+- Poor prompt → Poor response.
+- Clear prompt → Better response.
+
+==================================================
+
+9. BAD PROMPT EXAMPLE
+--------------------------------------------------
+"Generate automation."
+
+- Too generic.
+- Missing context.
+
+==================================================
+
+10. GOOD PROMPT EXAMPLE
+--------------------------------------------------
+"Generate Selenium Java framework
+using TestNG and Maven
+for login functionality."
+
+==================================================
+
+11. AI LACKS REAL HUMAN THINKING
+--------------------------------------------------
+- AI predicts patterns.
+- AI does not truly think.
+- AI lacks emotional intelligence.
+
+==================================================
+
+12. AI CANNOT UNDERSTAND COMPLETE CONTEXT
+--------------------------------------------------
+- Missing project context.
+- Missing business flow understanding.
+- Missing real customer behavior.
+
+==================================================
+
+13. AI MAY MISS EDGE CASES
+--------------------------------------------------
+- Rare scenarios may be skipped.
+- Business-specific validations may be missed.
+
+==================================================
+
+14. AI CANNOT HANDLE ALL DYNAMIC UI CHANGES
+--------------------------------------------------
+- Complex DOM changes may fail.
+- Dynamic frameworks create challenges.
+
+==================================================
+
+15. AI SELF-HEALING LIMITATIONS
+--------------------------------------------------
+- Wrong locator healing possible.
+- False-positive healing possible.
+- Incorrect element identification possible.
+
+==================================================
+
+16. AI CANNOT GUARANTEE 100% ACCURACY
+--------------------------------------------------
+- AI predictions are probabilistic.
+- Output accuracy varies.
+- Validation is mandatory.
+
+==================================================
+
+17. AI SECURITY RISKS
+--------------------------------------------------
+- Sensitive data exposure.
+- Credential leakage.
+- Data privacy concerns.
+
+==================================================
+
+18. NEVER SHARE WITH AI
+--------------------------------------------------
+- Passwords
+- API keys
+- Bank details
+- Confidential company data
+
+==================================================
+
+19. AI PRIVACY CONCERNS
+--------------------------------------------------
+- Data may be stored.
+- Sensitive information risk.
+- Compliance issues possible.
+
+==================================================
+
+20. AI MAY GENERATE INSECURE CODE
+--------------------------------------------------
+- Hardcoded passwords.
+- Weak authentication logic.
+- SQL injection vulnerabilities.
+
+==================================================
+
+21. AI CANNOT UNDERSTAND ORGANIZATION POLICIES
+--------------------------------------------------
+- Security policies may be ignored.
+- Coding standards may be missed.
+
+==================================================
+
+22. AI MAY GENERATE DUPLICATE CODE
+--------------------------------------------------
+- Repeated methods possible.
+- Unoptimized framework possible.
+
+==================================================
+
+23. AI PERFORMANCE LIMITATIONS
+--------------------------------------------------
+- Large prompts may slow response.
+- Complex tasks may reduce accuracy.
+
+==================================================
+
+24. AI DEPENDENCY RISK
+--------------------------------------------------
+- Over-dependency reduces learning.
+- Reduced problem-solving ability.
+- Reduced manual analysis skills.
+
+==================================================
+
+25. AI CANNOT FULLY AUTOMATE TESTING
+--------------------------------------------------
+- Human validation always required.
+- Manual exploratory testing still needed.
+
+==================================================
+
+26. AI MAY FAIL IN COMPLEX BUSINESS FLOWS
+--------------------------------------------------
+- Banking workflows
+- Insurance workflows
+- Multi-system integrations
+
+==================================================
+
+27. AI IN SELENIUM LIMITATIONS
+--------------------------------------------------
+- Incorrect XPath generation.
+- Unstable locator suggestions.
+- Incorrect waits handling.
+
+==================================================
+
+28. AI IN API TESTING LIMITATIONS
+--------------------------------------------------
+- Incorrect payload generation.
+- Missing negative scenarios.
+- Incorrect schema validation.
+
+==================================================
+
+29. AI IN SQL TESTING LIMITATIONS
+--------------------------------------------------
+- Incorrect joins.
+- Missing business conditions.
+- Wrong optimization suggestions.
+
+==================================================
+
+30. AI IN PERFORMANCE TESTING LIMITATIONS
+--------------------------------------------------
+- Inaccurate bottleneck prediction.
+- Incorrect load estimation.
+
+==================================================
+
+31. AI IN SECURITY TESTING LIMITATIONS
+--------------------------------------------------
+- May miss hidden vulnerabilities.
+- Cannot replace penetration testing experts.
+
+==================================================
+
+32. AI CANNOT HANDLE UNEXPECTED USER BEHAVIOR
+--------------------------------------------------
+- Human users behave unpredictably.
+- AI cannot fully predict all patterns.
+
+==================================================
+
+33. AI MAY GENERATE OUTDATED INFORMATION
+--------------------------------------------------
+- Old framework syntax possible.
+- Deprecated API usage possible.
+
+==================================================
+
+34. AI REQUIRES INTERNET/DATA
+--------------------------------------------------
+- AI depends on training data.
+- Limited without updated information.
+
+==================================================
+
+35. AI BIAS
+--------------------------------------------------
+- AI may produce biased results.
+- Bias depends on training data.
+
+==================================================
+
+36. AI ETHICAL CHALLENGES
+--------------------------------------------------
+- Responsible AI usage required.
+- Ethical testing practices important.
+
+==================================================
+
+37. AI LICENSING COST
+--------------------------------------------------
+- Enterprise AI tools may be expensive.
+- Advanced AI platforms require subscriptions.
+
+==================================================
+
+38. AI TOOL INTEGRATION CHALLENGES
+--------------------------------------------------
+- Compatibility issues possible.
+- Integration setup complexity.
+
+==================================================
+
+39. AI LEARNING CURVE
+--------------------------------------------------
+- Prompt Engineering skill required.
+- AI validation knowledge required.
+
+==================================================
+
+40. AI CANNOT REPLACE EXPERIENCE
+--------------------------------------------------
+- Experienced testers identify hidden risks.
+- AI lacks real project experience.
+
+==================================================
+
+41. COMMON MISTAKES USING AI
+--------------------------------------------------
+- Blindly trusting AI output.
+- Using vague prompts.
+- Ignoring validation.
+
+==================================================
+
+42. BEST PRACTICES TO OVERCOME AI LIMITATIONS
+--------------------------------------------------
+- Validate AI-generated output.
+- Use clear prompts.
+- Combine AI with manual testing.
+- Protect sensitive information.
+
+==================================================
+
+43. HUMAN + AI APPROACH
+--------------------------------------------------
+Human Intelligence
+        +
+AI Productivity
+        =
+Better Testing Quality
+
+==================================================
+
+44. AI LIMITATIONS IN REAL-TIME PROJECTS
+--------------------------------------------------
+- Dynamic UI changes.
+- Complex workflows.
+- Production data restrictions.
+- Security compliance requirements.
+
+==================================================
+
+45. REAL-TIME SCENARIOS
+--------------------------------------------------
+- AI generated incorrect XPath.
+- AI generated wrong SQL query.
+- AI missed negative API scenario.
+
+==================================================
+
+46. COMMON INTERVIEW QUESTIONS
+--------------------------------------------------
+- What are AI limitations?
+- Why human validation is required?
+- Explain AI hallucination.
+- Explain AI dependency risks.
+
+==================================================
+
+47. ADVANCED INTERVIEW QUESTIONS
+--------------------------------------------------
+- Explain AI security risks.
+- Explain AI ethical challenges.
+- Explain AI limitations in automation testing.
+
+==================================================
+
+48. MOST IMPORTANT TOPICS FOR INTERVIEW
+--------------------------------------------------
+- AI Hallucination
+- AI Security Risks
+- AI Dependency Risk
+- AI Validation
+- AI Bias
+- Human + AI Approach
+
+==================================================
+
+49. FUTURE OF AI LIMITATIONS
+--------------------------------------------------
+- AI accuracy will improve.
+- Human validation still important.
+- Hybrid AI-human testing will continue.
+
+==================================================
+
+50. FINAL CONCLUSION
+--------------------------------------------------
+- AI is a powerful assistant.
+- AI improves productivity.
+- AI cannot fully replace testers.
+- Human intelligence remains critical.
+
+==================================================
