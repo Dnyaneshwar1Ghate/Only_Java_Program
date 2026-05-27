@@ -1,92 +1,541 @@
-🔥Important Points of Manual Testing
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
------------------------------------
+==================================================
+MANUAL TESTING IMPORTANT POINTS
+BASIC TO ADVANCED
+==================================================
+
+1. WHAT IS MANUAL TESTING?
+--------------------------------------------------
+- Manual testing validates application manually.
+- No automation tool is used.
+- Tester executes test cases manually.
+- Used to identify defects and validate requirements.
+
+==================================================
+
+2. OBJECTIVES OF TESTING
+--------------------------------------------------
+- Find defects.
+- Ensure application quality.
+- Validate business requirements.
+- Improve user experience.
+
+==================================================
+
+3. SOFTWARE DEVELOPMENT LIFE CYCLE (SDLC)
+--------------------------------------------------
+1. Requirement Gathering
+2. Planning
+3. Design
+4. Development
+5. Testing
+6. Deployment
+7. Maintenance
+
+==================================================
+
+4. SDLC MODELS
+--------------------------------------------------
+- Waterfall Model
+- V-Model
+- Agile Model
+- Spiral Model
+- Incremental Model
+
+==================================================
+
+5. SOFTWARE TESTING LIFE CYCLE (STLC)
+--------------------------------------------------
+1. Requirement Analysis
+2. Test Planning
+3. Test Case Development
+4. Environment Setup
+5. Test Execution
+6. Defect Reporting
+7. Test Closure
+
+==================================================
+
+6. TYPES OF TESTING
+--------------------------------------------------
+- Functional Testing
+- Non-Functional Testing
+- Regression Testing
+- Smoke Testing
+- Sanity Testing
+- UAT Testing
+
+==================================================
+
+7. FUNCTIONAL TESTING
+--------------------------------------------------
+- Validates application functionality.
+- Ensures features work as expected.
+- Based on business requirements.
+
+==================================================
+
+8. NON-FUNCTIONAL TESTING
+--------------------------------------------------
+- Validates performance and usability.
+- Checks security and compatibility.
+- Focuses on user experience.
+
+==================================================
+
+9. SMOKE TESTING
+--------------------------------------------------
+- Checks major functionalities.
+- Performed on new build.
+- Ensures build stability.
+
+==================================================
+
+10. SANITY TESTING
+--------------------------------------------------
+- Validates specific functionality.
+- Performed after minor changes.
+- Narrow and focused testing.
+
+==================================================
+
+11. REGRESSION TESTING
+--------------------------------------------------
+- Ensures existing features work properly.
+- Performed after code changes.
+- Validates impacted modules.
+
+==================================================
+
+12. RETESTING
+--------------------------------------------------
+- Re-executes failed test cases.
+- Validates fixed defects.
+- Focused on specific bug.
+
+==================================================
+
+13. UAT (USER ACCEPTANCE TESTING)
+--------------------------------------------------
+- Performed by business users.
+- Validates business requirements.
+- Final testing before release.
+
+==================================================
+
+14. TEST LEVELS
+--------------------------------------------------
+- Unit Testing
+- Integration Testing
+- System Testing
+- Acceptance Testing
+
+==================================================
+
+15. BLACK BOX TESTING
+--------------------------------------------------
+- Testing without code knowledge.
+- Focuses on inputs and outputs.
+- Commonly used by testers.
+
+==================================================
+
+16. WHITE BOX TESTING
+--------------------------------------------------
+- Testing with code knowledge.
+- Mostly performed by developers.
+- Focuses on code structure.
+
+==================================================
+
+17. TEST CASE
+--------------------------------------------------
+- Detailed validation document.
+- Contains steps and expected result.
+- Used for execution tracking.
+
+==================================================
+
+18. TEST CASE FORMAT
+--------------------------------------------------
+- Test Case ID
+- Scenario
+- Preconditions
+- Test Steps
+- Test Data
+- Expected Result
+- Actual Result
+- Status
+
+==================================================
+
+19. TEST SCENARIO
+--------------------------------------------------
+- High-level functionality validation.
+- Covers feature flow.
+- Derived from requirements.
+
+==================================================
+
+20. TEST SCENARIO vs TEST CASE
+--------------------------------------------------
+Scenario  → High-level validation
+Test Case → Detailed validation
+
+==================================================
+
+21. BUG / DEFECT
+--------------------------------------------------
+- Difference between expected and actual result.
+- Reported by tester.
+- Fixed by developer.
+
+==================================================
+
+22. DEFECT LIFE CYCLE
+--------------------------------------------------
+- New
+- Assigned
+- Open
+- Fixed
+- Retest
+- Verified
+- Closed
+- Reopened
+
+==================================================
+
+23. SEVERITY vs PRIORITY
+--------------------------------------------------
+Severity → Impact on application
+Priority → Urgency to fix issue
+
+==================================================
+
+24. HIGH SEVERITY EXAMPLE
+--------------------------------------------------
+- Application crash.
+- Payment failure.
+- Login failure.
+
+==================================================
+
+25. LOW SEVERITY EXAMPLE
+--------------------------------------------------
+- Spelling mistake.
+- UI alignment issue.
+- Color mismatch.
+
+==================================================
+
+26. TEST PLAN
+--------------------------------------------------
+- Overall testing strategy document.
+- Created by Test Lead/Manager.
+- Defines scope and objectives.
+
+==================================================
+
+27. TEST PLAN CONTENTS
+--------------------------------------------------
+- Scope
+- Objectives
+- Resources
+- Schedule
+- Risks
+- Entry Criteria
+- Exit Criteria
+
+==================================================
+
+28. ENTRY CRITERIA
+--------------------------------------------------
+- Conditions before testing starts.
+- Example:
+  Build deployed successfully.
+
+==================================================
+
+29. EXIT CRITERIA
+--------------------------------------------------
+- Conditions before testing ends.
+- Example:
+  All critical defects closed.
+
+==================================================
+
+30. RTM (REQUIREMENT TRACEABILITY MATRIX)
+--------------------------------------------------
+- Maps requirements with test cases.
+- Ensures complete test coverage.
+- Tracks missing requirements.
+
+==================================================
+
+31. AGILE METHODOLOGY
+--------------------------------------------------
+- Iterative development model.
+- Faster delivery.
+- Continuous feedback process.
+
+==================================================
+
+32. SCRUM ROLES
+--------------------------------------------------
+- Product Owner
+- Scrum Master
+- Development Team
+
+==================================================
+
+33. AGILE CEREMONIES
+--------------------------------------------------
+- Sprint Planning
+- Daily Standup
+- Sprint Review
+- Retrospective
+
+==================================================
+
+34. BUG REPORT FORMAT
+--------------------------------------------------
+- Defect ID
+- Summary
+- Steps to Reproduce
+- Expected Result
+- Actual Result
+- Severity
+- Priority
+- Screenshot
+
+==================================================
+
+35. STATIC TESTING
+--------------------------------------------------
+- No code execution.
+- Includes reviews and walkthroughs.
+- Performed before execution.
+
+==================================================
+
+36. DYNAMIC TESTING
+--------------------------------------------------
+- Code execution required.
+- Validates application behavior.
+- Performed during execution.
+
+==================================================
+
+37. VERIFICATION vs VALIDATION
+--------------------------------------------------
+Verification → Are we building product right?
+Validation   → Are we building right product?
+
+==================================================
+
+38. EXPLORATORY TESTING
+--------------------------------------------------
+- No predefined test cases.
+- Tester learns and tests simultaneously.
+- Experience-based testing.
+
+==================================================
+
+39. ADHOC TESTING
+--------------------------------------------------
+- Informal testing approach.
+- Random defect finding.
+- No documentation required.
+
+==================================================
+
+40. BOUNDARY VALUE ANALYSIS
+--------------------------------------------------
+- Tests minimum and maximum values.
+- Focuses on edge cases.
+- Common black-box technique.
+
+==================================================
+
+41. EQUIVALENCE PARTITIONING
+--------------------------------------------------
+- Divides data into valid/invalid classes.
+- Reduces test cases.
+- Improves coverage.
+
+==================================================
+
+42. DECISION TABLE TESTING
+--------------------------------------------------
+- Used for business rules validation.
+- Handles multiple conditions.
+- Common in banking/insurance.
+
+==================================================
+
+43. STATE TRANSITION TESTING
+--------------------------------------------------
+- Validates system state changes.
+- Example:
+  Login → Logout → Session Expire
+
+==================================================
+
+44. API TESTING BASICS
+--------------------------------------------------
+- Validates backend APIs.
+- Checks request-response.
+- Common methods:
+  GET, POST, PUT, DELETE
+
+==================================================
+
+45. DATABASE TESTING BASICS
+--------------------------------------------------
+- Validates backend data.
+- Uses SQL queries.
+- Checks data integrity.
+
+==================================================
+
+46. IMPORTANT SQL COMMANDS
+--------------------------------------------------
+SELECT → Fetch data
+INSERT → Add data
+UPDATE → Modify data
+DELETE → Remove data
+
+==================================================
+
+47. BROWSER COMPATIBILITY TESTING
+--------------------------------------------------
+- Validate on multiple browsers.
+- Chrome
+- Firefox
+- Edge
+- Safari
+
+==================================================
+
+48. MOBILE TESTING BASICS
+--------------------------------------------------
+- Validate mobile applications.
+- Check screen resolution.
+- Check orientation.
+- Check notifications.
+
+==================================================
+
+49. COMMON DEFECTS
+--------------------------------------------------
+- Broken links
+- Validation issues
+- Session expiry
+- UI alignment issue
+- Performance issue
+
+==================================================
+
+50. REAL-TIME LOGIN TEST SCENARIOS
+--------------------------------------------------
+- Empty username/password
+- Invalid credentials
+- Password masking
+- Session timeout
+- SQL injection validation
+
+==================================================
+
+51. E-COMMERCE TEST SCENARIOS
+--------------------------------------------------
+- Add to cart
+- Payment gateway
+- Coupon validation
+- Order cancellation
+- Order history
+
+==================================================
+
+52. BANKING DOMAIN TEST SCENARIOS
+--------------------------------------------------
+- Fund transfer
+- OTP validation
+- Transaction rollback
+- Balance update
+- Session security
+
+==================================================
+
+53. IMPORTANT TESTING TOOLS
+--------------------------------------------------
+- Jira
+- Azure DevOps
+- TestRail
+- Postman
+- MySQL
+
+==================================================
+
+54. JIRA IMPORTANT POINTS
+--------------------------------------------------
+- Defect tracking tool.
+- Sprint management.
+- Story and task tracking.
+
+==================================================
+
+55. TEST SUMMARY REPORT
+--------------------------------------------------
+- Final testing report.
+- Contains execution summary.
+- Includes defect metrics.
+
+==================================================
+
+56. RISK-BASED TESTING
+--------------------------------------------------
+- Prioritize high-risk modules.
+- Focus on critical functionality.
+- Reduces testing effort.
+
+==================================================
+
+57. SHIFT LEFT TESTING
+--------------------------------------------------
+- Testing starts early in SDLC.
+- Early defect detection.
+- Reduces project cost.
+
+==================================================
+
+58. SHIFT RIGHT TESTING
+--------------------------------------------------
+- Testing after deployment.
+- Production monitoring validation.
+- Improves real-time quality.
+
+==================================================
+
+59. BEST PRACTICES FOR TESTERS
+--------------------------------------------------
+- Understand requirements clearly.
+- Write reusable test cases.
+- Report clear defects.
+- Think from user perspective.
+- Learn domain knowledge.
+
+==================================================
+
+60. MOST IMPORTANT INTERVIEW TOPICS
+--------------------------------------------------
+- SDLC & STLC
+- Severity vs Priority
+- Smoke vs Sanity
+- Regression Testing
+- Bug Life Cycle
+- Agile Methodology
+- Test Case Writing
+- RTM
+- SQL Basics
+- API Basics
+
+==================================================

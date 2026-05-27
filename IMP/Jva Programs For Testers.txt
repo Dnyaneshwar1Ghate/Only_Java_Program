@@ -1,0 +1,661 @@
+==================================================
+JAVA IMPORTANT INTERVIEW PROGRAMS
+FOR AUTOMATION TEST ENGINEER
+==================================================
+
+1. HELLO WORLD PROGRAM
+--------------------------------------------------
+public class HelloWorld {
+
+    public static void main(String[] args) {
+
+        System.out.println("Hello World");
+
+    }
+}
+
+==================================================
+
+2. SWAP TWO NUMBERS
+--------------------------------------------------
+int a = 10;
+int b = 20;
+
+a = a + b;
+b = a - b;
+a = a - b;
+
+System.out.println(a);
+System.out.println(b);
+
+==================================================
+
+3. EVEN OR ODD NUMBER
+--------------------------------------------------
+int num = 10;
+
+if(num % 2 == 0) {
+    System.out.println("Even");
+} else {
+    System.out.println("Odd");
+}
+
+==================================================
+
+4. POSITIVE OR NEGATIVE NUMBER
+--------------------------------------------------
+int num = -5;
+
+if(num > 0) {
+    System.out.println("Positive");
+} else if(num < 0) {
+    System.out.println("Negative");
+} else {
+    System.out.println("Zero");
+}
+
+==================================================
+
+5. LARGEST OF THREE NUMBERS
+--------------------------------------------------
+int a = 10, b = 20, c = 30;
+
+if(a > b && a > c) {
+    System.out.println(a);
+} else if(b > c) {
+    System.out.println(b);
+} else {
+    System.out.println(c);
+}
+
+==================================================
+
+6. FACTORIAL PROGRAM
+--------------------------------------------------
+int num = 5;
+int fact = 1;
+
+for(int i = 1; i <= num; i++) {
+    fact = fact * i;
+}
+
+System.out.println(fact);
+
+==================================================
+
+7. FIBONACCI SERIES
+--------------------------------------------------
+int a = 0, b = 1;
+
+for(int i = 1; i <= 10; i++) {
+
+    System.out.print(a + " ");
+
+    int c = a + b;
+    a = b;
+    b = c;
+}
+
+==================================================
+
+8. PRIME NUMBER
+--------------------------------------------------
+int num = 7;
+boolean flag = true;
+
+for(int i = 2; i < num; i++) {
+
+    if(num % i == 0) {
+        flag = false;
+        break;
+    }
+}
+
+if(flag) {
+    System.out.println("Prime");
+} else {
+    System.out.println("Not Prime");
+}
+
+==================================================
+
+9. PALINDROME NUMBER
+--------------------------------------------------
+int num = 121;
+int temp = num;
+int rev = 0;
+
+while(num > 0) {
+
+    int rem = num % 10;
+    rev = rev * 10 + rem;
+    num = num / 10;
+}
+
+if(temp == rev) {
+    System.out.println("Palindrome");
+}
+
+==================================================
+
+10. REVERSE A NUMBER
+--------------------------------------------------
+int num = 1234;
+int rev = 0;
+
+while(num > 0) {
+
+    int rem = num % 10;
+    rev = rev * 10 + rem;
+    num = num / 10;
+}
+
+System.out.println(rev);
+
+==================================================
+
+11. REVERSE A STRING
+--------------------------------------------------
+String str = "Selenium";
+String rev = "";
+
+for(int i = str.length()-1; i >= 0; i--) {
+
+    rev = rev + str.charAt(i);
+}
+
+System.out.println(rev);
+
+==================================================
+
+12. PALINDROME STRING
+--------------------------------------------------
+String str = "madam";
+String rev = "";
+
+for(int i = str.length()-1; i >= 0; i--) {
+
+    rev = rev + str.charAt(i);
+}
+
+if(str.equals(rev)) {
+    System.out.println("Palindrome");
+}
+
+==================================================
+
+13. COUNT CHARACTERS IN STRING
+--------------------------------------------------
+String str = "Automation";
+
+System.out.println(str.length());
+
+==================================================
+
+14. REMOVE WHITE SPACES
+--------------------------------------------------
+String str = "Java Selenium";
+
+str = str.replaceAll("\\s", "");
+
+System.out.println(str);
+
+==================================================
+
+15. COUNT VOWELS IN STRING
+--------------------------------------------------
+String str = "Automation";
+int count = 0;
+
+for(int i = 0; i < str.length(); i++) {
+
+    char ch = str.charAt(i);
+
+    if(ch=='a'||ch=='e'||ch=='i'||ch=='o'||ch=='u') {
+        count++;
+    }
+}
+
+System.out.println(count);
+
+==================================================
+
+16. FIND DUPLICATE CHARACTERS
+--------------------------------------------------
+String str = "programming";
+
+for(int i = 0; i < str.length(); i++) {
+
+    for(int j = i+1; j < str.length(); j++) {
+
+        if(str.charAt(i) == str.charAt(j)) {
+            System.out.println(str.charAt(i));
+            break;
+        }
+    }
+}
+
+==================================================
+
+17. REMOVE DUPLICATES FROM STRING
+--------------------------------------------------
+String str = "programming";
+String result = "";
+
+for(int i = 0; i < str.length(); i++) {
+
+    char ch = str.charAt(i);
+
+    if(result.indexOf(ch) == -1) {
+        result = result + ch;
+    }
+}
+
+System.out.println(result);
+
+==================================================
+
+18. ANAGRAM PROGRAM
+--------------------------------------------------
+String str1 = "listen";
+String str2 = "silent";
+
+char[] a = str1.toCharArray();
+char[] b = str2.toCharArray();
+
+Arrays.sort(a);
+Arrays.sort(b);
+
+System.out.println(Arrays.equals(a,b));
+
+==================================================
+
+19. SORT ARRAY ASCENDING
+--------------------------------------------------
+int arr[] = {5,2,8,1};
+
+Arrays.sort(arr);
+
+for(int num : arr) {
+    System.out.println(num);
+}
+
+==================================================
+
+20. SORT ARRAY DESCENDING
+--------------------------------------------------
+Integer arr[] = {5,2,8,1};
+
+Arrays.sort(arr, Collections.reverseOrder());
+
+for(int num : arr) {
+    System.out.println(num);
+}
+
+==================================================
+
+21. FIND MAXIMUM NUMBER IN ARRAY
+--------------------------------------------------
+int arr[] = {10,20,30,5};
+
+int max = arr[0];
+
+for(int num : arr) {
+
+    if(num > max) {
+        max = num;
+    }
+}
+
+System.out.println(max);
+
+==================================================
+
+22. FIND MINIMUM NUMBER IN ARRAY
+--------------------------------------------------
+int arr[] = {10,20,30,5};
+
+int min = arr[0];
+
+for(int num : arr) {
+
+    if(num < min) {
+        min = num;
+    }
+}
+
+System.out.println(min);
+
+==================================================
+
+23. SUM OF ARRAY ELEMENTS
+--------------------------------------------------
+int arr[] = {1,2,3,4};
+
+int sum = 0;
+
+for(int num : arr) {
+
+    sum = sum + num;
+}
+
+System.out.println(sum);
+
+==================================================
+
+24. FIND DUPLICATE ELEMENTS IN ARRAY
+--------------------------------------------------
+int arr[] = {1,2,3,2,4,1};
+
+for(int i = 0; i < arr.length; i++) {
+
+    for(int j = i+1; j < arr.length; j++) {
+
+        if(arr[i] == arr[j]) {
+            System.out.println(arr[i]);
+        }
+    }
+}
+
+==================================================
+
+25. LINEAR SEARCH
+--------------------------------------------------
+int arr[] = {10,20,30,40};
+int search = 30;
+
+boolean found = false;
+
+for(int num : arr) {
+
+    if(num == search) {
+        found = true;
+        break;
+    }
+}
+
+System.out.println(found);
+
+==================================================
+
+26. BINARY SEARCH
+--------------------------------------------------
+int arr[] = {10,20,30,40};
+
+int result = Arrays.binarySearch(arr,30);
+
+System.out.println(result);
+
+==================================================
+
+27. HASHMAP EXAMPLE
+--------------------------------------------------
+HashMap<Integer,String> map =
+new HashMap<>();
+
+map.put(1,"Java");
+map.put(2,"Selenium");
+
+System.out.println(map);
+
+==================================================
+
+28. ARRAYLIST EXAMPLE
+--------------------------------------------------
+ArrayList<String> list =
+new ArrayList<>();
+
+list.add("Java");
+list.add("Selenium");
+
+System.out.println(list);
+
+==================================================
+
+29. HASHSET EXAMPLE
+--------------------------------------------------
+HashSet<String> set =
+new HashSet<>();
+
+set.add("Java");
+set.add("Java");
+
+System.out.println(set);
+
+==================================================
+
+30. EXCEPTION HANDLING
+--------------------------------------------------
+try {
+
+    int a = 10/0;
+
+} catch(Exception e) {
+
+    System.out.println(e);
+}
+
+==================================================
+
+31. THROW KEYWORD
+--------------------------------------------------
+throw new Exception("Custom Exception");
+
+==================================================
+
+32. MULTITHREADING
+--------------------------------------------------
+class Test extends Thread {
+
+    public void run() {
+
+        System.out.println("Thread Running");
+    }
+}
+
+==================================================
+
+33. STRING IMMUTABLE EXAMPLE
+--------------------------------------------------
+String str = "Java";
+
+str.concat("Selenium");
+
+System.out.println(str);
+
+==================================================
+
+34. STRINGBUFFER EXAMPLE
+--------------------------------------------------
+StringBuffer sb =
+new StringBuffer("Java");
+
+sb.append(" Selenium");
+
+System.out.println(sb);
+
+==================================================
+
+35. STRINGBUILDER EXAMPLE
+--------------------------------------------------
+StringBuilder sb =
+new StringBuilder("Java");
+
+sb.append(" Selenium");
+
+System.out.println(sb);
+
+==================================================
+
+36. READ DATA FROM FILE
+--------------------------------------------------
+File file = new File("test.txt");
+
+Scanner sc = new Scanner(file);
+
+while(sc.hasNextLine()) {
+
+    System.out.println(sc.nextLine());
+}
+
+==================================================
+
+37. WRITE DATA TO FILE
+--------------------------------------------------
+FileWriter fw =
+new FileWriter("test.txt");
+
+fw.write("Hello");
+
+fw.close();
+
+==================================================
+
+38. DATE FORMAT
+--------------------------------------------------
+LocalDate date =
+LocalDate.now();
+
+System.out.println(date);
+
+==================================================
+
+39. CURRENT TIMESTAMP
+--------------------------------------------------
+LocalDateTime time =
+LocalDateTime.now();
+
+System.out.println(time);
+
+==================================================
+
+40. JAVA STREAM EXAMPLE
+--------------------------------------------------
+List<Integer> list =
+Arrays.asList(1,2,3,4);
+
+list.stream()
+    .filter(x -> x % 2 == 0)
+    .forEach(System.out::println);
+
+==================================================
+
+41. REMOVE DUPLICATES USING STREAM
+--------------------------------------------------
+List<Integer> list =
+Arrays.asList(1,2,2,3,4);
+
+list.stream()
+    .distinct()
+    .forEach(System.out::println);
+
+==================================================
+
+42. COUNT OCCURRENCES OF CHARACTERS
+--------------------------------------------------
+String str = "selenium";
+
+HashMap<Character,Integer> map =
+new HashMap<>();
+
+for(char ch : str.toCharArray()) {
+
+    map.put(ch,
+    map.getOrDefault(ch,0)+1);
+}
+
+System.out.println(map);
+
+==================================================
+
+43. FIND FIRST NON-REPEATED CHARACTER
+--------------------------------------------------
+String str = "automation";
+
+for(char ch : str.toCharArray()) {
+
+    if(str.indexOf(ch) ==
+       str.lastIndexOf(ch)) {
+
+        System.out.println(ch);
+        break;
+    }
+}
+
+==================================================
+
+44. FIND SECOND LARGEST NUMBER
+--------------------------------------------------
+int arr[] = {10,20,30,40};
+
+Arrays.sort(arr);
+
+System.out.println(
+arr[arr.length-2]);
+
+==================================================
+
+45. INTERVIEW IMPORTANT OOPS CONCEPTS
+--------------------------------------------------
+- Inheritance
+- Polymorphism
+- Abstraction
+- Encapsulation
+
+==================================================
+
+46. INTERVIEW IMPORTANT COLLECTIONS
+--------------------------------------------------
+- ArrayList
+- LinkedList
+- HashMap
+- HashSet
+- TreeSet
+
+==================================================
+
+47. IMPORTANT STRING METHODS
+--------------------------------------------------
+length()
+charAt()
+substring()
+equals()
+contains()
+replace()
+
+==================================================
+
+48. IMPORTANT ARRAY PROGRAMS
+--------------------------------------------------
+- Reverse array
+- Sort array
+- Find duplicates
+- Find max/min
+- Sum of array
+
+==================================================
+
+49. IMPORTANT AUTOMATION INTERVIEW TOPICS
+--------------------------------------------------
+- OOPS Concepts
+- Collections
+- String Programs
+- Exception Handling
+- File Handling
+- Java Streams
+- Multithreading
+
+==================================================
+
+50. MOST ASKED PROGRAMS IN INTERVIEW
+--------------------------------------------------
+- Palindrome
+- Prime Number
+- Fibonacci
+- Reverse String
+- Duplicate Characters
+- Anagram
+- Array Sorting
+- HashMap Programs
+
+==================================================
