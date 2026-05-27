@@ -1,8 +1,45 @@
 - Important Points of TestNG
 -----------------------------------
+1. Basic TestNG Test
+
+import org.testng.annotations.Test;
+
+public class LoginTest {
+
+    @Test
+    public void login() {
+
+        System.out.println("Login Test");
+    }
+}
+-----------------------------------
+2. Multiple Test Methods
+
+@Test
+public void test1() {
+    System.out.println("Test 1");
+}
+
+@Test
+public void test2() {
+    System.out.println("Test 2");
+}
 
 -----------------------------------
------------------------------------
+3. @BeforeMethod and @AfterMethod
+
+@BeforeMethod
+public void setup() {
+
+    System.out.println("Open Browser");
+}
+
+@AfterMethod
+public void teardown() {
+
+    System.out.println("Close Browser");
+}
+
 -----------------------------------
 -----------------------------------
 -----------------------------------
