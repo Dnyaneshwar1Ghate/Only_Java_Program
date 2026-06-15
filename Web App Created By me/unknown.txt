@@ -1,0 +1,9 @@
+{
+    "domains": [
+        "example-startup.io",
+        "my-new-blog.net",
+        "test-portal.xyz",
+        "local-business-site.com",
+        "unverified-shop.org"
+    ]
+}

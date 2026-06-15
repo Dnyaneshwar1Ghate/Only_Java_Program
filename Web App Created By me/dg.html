@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DG Stock Intraday Scanner</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:
+    linear-gradient(rgba(0,0,0,.75),rgba(0,0,0,.85)),
+    url('https://images.unsplash.com/photo-1642790551116-18e150f248d6?auto=format&fit=crop&w=1920&q=80');
+    background-size:cover;
+    background-position:center;
+    min-height:100vh;
+    color:white;
+}
+
+/* HEADER */
+
+.header{
+    background:rgba(0,0,0,0.65);
+    backdrop-filter:blur(10px);
+    padding:15px 40px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-bottom:1px solid rgba(255,255,255,0.1);
+}
+
+.logo{
+    font-size:28px;
+    font-weight:700;
+    color:#00ff95;
+}
+
+.logo span{
+    color:#fff;
+}
+
+/* MARKET INDEX */
+
+.market-bar{
+    display:flex;
+    gap:15px;
+}
+
+.index-card{
+    background:#111827;
+    padding:10px 15px;
+    border-radius:10px;
+    min-width:120px;
+    text-align:center;
+    box-shadow:0 0 15px rgba(0,255,149,.2);
+}
+
+.index-name{
+    font-size:13px;
+    color:#ccc;
+}
+
+.index-value{
+    font-size:18px;
+    font-weight:600;
+}
+
+.green{
+    color:#00ff95;
+}
+
+.red{
+    color:#ff5252;
+}
+
+/* HERO */
+
+.hero{
+    text-align:center;
+    padding:60px 20px 30px;
+}
+
+.hero h1{
+    font-size:55px;
+    font-weight:700;
+    margin-bottom:15px;
+}
+
+.hero p{
+    color:#ddd;
+    font-size:18px;
+}
+
+/* SCANNER */
+
+.scanner-box{
+    max-width:800px;
+    margin:30px auto;
+    background:rgba(17,24,39,0.85);
+    backdrop-filter:blur(12px);
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 0 25px rgba(0,255,149,.15);
+}
+
+.search-area{
+    display:flex;
+    gap:15px;
+}
+
+.search-area input{
+    flex:1;
+    padding:15px;
+    border:none;
+    border-radius:12px;
+    background:#0f172a;
+    color:white;
+    font-size:16px;
+}
+
+.search-area button{
+    background:#00ff95;
+    color:black;
+    border:none;
+    padding:15px 30px;
+    border-radius:12px;
+    font-weight:600;
+    cursor:pointer;
+}
+
+/* STOCK CARD */
+
+.stock-card{
+    margin-top:30px;
+    background:#0f172a;
+    padding:25px;
+    border-radius:15px;
+}
+
+.stock-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.stock-name{
+    font-size:28px;
+    font-weight:700;
+}
+
+.stock-price{
+    font-size:30px;
+    color:#00ff95;
+}
+
+.stock-grid{
+    margin-top:20px;
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:15px;
+}
+
+.info-box{
+    background:#111827;
+    padding:15px;
+    border-radius:12px;
+}
+
+.info-title{
+    color:#aaa;
+    font-size:13px;
+}
+
+.info-value{
+    margin-top:5px;
+    font-size:18px;
+    font-weight:600;
+}
+
+/* SIGNAL */
+
+.signal{
+    margin-top:25px;
+    text-align:center;
+    padding:20px;
+    border-radius:15px;
+}
+
+.buy{
+    background:rgba(0,255,149,.15);
+    border:1px solid #00ff95;
+}
+
+.sell{
+    background:rgba(255,82,82,.15);
+    border:1px solid #ff5252;
+}
+
+.signal h2{
+    font-size:34px;
+}
+
+/* TICKER */
+
+.ticker{
+    position:fixed;
+    bottom:0;
+    width:100%;
+    background:black;
+    overflow:hidden;
+    padding:10px;
+}
+
+.ticker-content{
+    display:inline-block;
+    white-space:nowrap;
+    animation:move 25s linear infinite;
+}
+
+@keyframes move{
+    from{transform:translateX(100%);}
+    to{transform:translateX(-100%);}
+}
+
+.ticker span{
+    margin-right:50px;
+    color:#00ff95;
+    font-weight:600;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px){
+
+.stock-grid{
+grid-template-columns:repeat(2,1fr);
+}
+
+.market-bar{
+flex-wrap:wrap;
+}
+
+.hero h1{
+font-size:38px;
+}
+
+.search-area{
+flex-direction:column;
+}
+
+}
+
+</style>
+</head>
+<body>
+
+<header class="header">
+
+<div class="logo">
+DG <span>Stock Intraday Scanner</span>
+</div>
+
+<div class="market-bar">
+
+<div class="index-card">
+<div class="index-name">NIFTY 50</div>
+<div class="index-value green">24,850 ▲</div>
+</div>
+
+<div class="index-card">
+<div class="index-name">BANK NIFTY</div>
+<div class="index-value green">53,420 ▲</div>
+</div>
+
+<div class="index-card">
+<div class="index-name">SENSEX</div>
+<div class="index-value green">81,720 ▲</div>
+</div>
+
+<div class="index-card">
+<div class="index-name">FINNIFTY</div>
+<div class="index-value red">24,580 ▼</div>
+</div>
+
+</div>
+
+</header>
+
+<section class="hero">
+
+<h1>DG Stock Intraday Scanner</h1>
+
+<p>
+Advanced Intraday Stock Scanner with Momentum, Volume & Breakout Detection
+</p>
+
+</section>
+
+<div class="scanner-box">
+
+<div class="search-area">
+
+<input
+type="text"
+placeholder="Enter Stock Symbol (e.g. RELIANCE, TCS, HDFCBANK)"
+>
+
+<button>
+Scan Stock
+</button>
+
+</div>
+
+<div class="stock-card">
+
+<div class="stock-header">
+<div class="stock-name">RELIANCE</div>
+<div class="stock-price">₹ 2,985.60</div>
+</div>
+
+<div class="stock-grid">
+
+<div class="info-box">
+<div class="info-title">Open</div>
+<div class="info-value">₹ 2,950</div>
+</div>
+
+<div class="info-box">
+<div class="info-title">High</div>
+<div class="info-value">₹ 3,005</div>
+</div>
+
+<div class="info-box">
+<div class="info-title">Low</div>
+<div class="info-value">₹ 2,940</div>
+</div>
+
+<div class="info-box">
+<div class="info-title">Volume</div>
+<div class="info-value">12.4M</div>
+</div>
+
+<div class="info-box">
+<div class="info-title">VWAP</div>
+<div class="info-value">₹ 2,972</div>
+</div>
+
+<div class="info-box">
+<div class="info-title">RSI</div>
+<div class="info-value">67.8</div>
+</div>
+
+<div class="info-box">
+<div class="info-title">Resistance</div>
+<div class="info-value">₹ 3,020</div>
+</div>
+
+<div class="info-box">
+<div class="info-title">Support</div>
+<div class="info-value">₹ 2,940</div>
+</div>
+
+</div>
+
+<div class="signal buy">
+
+<h2>BUY SIGNAL</h2>
+
+<p>
+Volume Breakout + Price Above VWAP + RSI Strength
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="ticker">
+<div class="ticker-content">
+
+<span>NIFTY +1.25%</span>
+<span>BANKNIFTY +0.95%</span>
+<span>RELIANCE +2.14%</span>
+<span>TCS +1.12%</span>
+<span>INFY +0.82%</span>
+<span>HDFCBANK +1.40%</span>
+<span>SBIN +2.05%</span>
+
+</div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+    "domains": [
+        "fake-bank-login.com",
+        "phishing-site.net",
+        "malware-download.xyz",
+        "virus-site.com",
+        "npav.net",
+        "free-iphone-giveaway.xyz",
+        "login-secure-bank.net",
+        "paypal-security-check.com",
+        "amazon-prize-winner.xyz",
+        "update-your-account.net",
+        "secure-login-verify.com",
+        "account-suspended-alert.net",
+        "win-free-gift.xyz",
+        "click-here-now.biz"
+    ]
+}

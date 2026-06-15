@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kirti CS - AI Security Assistant</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: "Segoe UI", sans-serif;
+}
+
+body{
+    background:#eef3f8;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    padding:20px;
+}
+
+.container{
+    width:100%;
+    max-width:1400px;
+    background:#fff;
+    border-radius:30px;
+    overflow:hidden;
+    display:flex;
+    position:relative;
+    box-shadow:0 10px 30px rgba(0,0,0,0.12);
+}
+
+.close-btn{
+    position:absolute;
+    top:25px;
+    right:30px;
+    font-size:32px;
+    color:#10234d;
+    cursor:pointer;
+}
+
+.left-panel{
+    width:40%;
+    background:linear-gradient(180deg,#0c56c8,#032b74);
+    position:relative;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    padding:40px;
+}
+
+.circle-bg{
+    width:420px;
+    height:420px;
+    border-radius:50%;
+    background:rgba(255,255,255,0.08);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    border:2px solid rgba(255,255,255,.15);
+}
+
+.circle-bg img{
+    width:90%;
+    max-height:100%;
+    object-fit:contain;
+}
+
+.assistant-card{
+    width:100%;
+    max-width:430px;
+    margin-top:-20px;
+    background:linear-gradient(90deg,#07388e,#00256a);
+    color:#fff;
+    padding:30px;
+    border-radius:0 0 40px 40px;
+    text-align:left;
+}
+
+.assistant-card h2{
+    font-size:60px;
+    line-height:1;
+}
+
+.assistant-card p{
+    font-size:24px;
+    margin-top:10px;
+}
+
+.right-panel{
+    flex:1;
+    padding:60px 70px;
+}
+
+.heading h1{
+    font-size:52px;
+    font-weight:700;
+    color:#111;
+}
+
+.heading h1 span{
+    color:#1856c9;
+}
+
+.heading p{
+    margin-top:10px;
+    font-size:20px;
+    color:#444;
+    line-height:1.5;
+}
+
+.form-section{
+    margin-top:40px;
+}
+
+.form-row{
+    display:grid;
+    grid-template-columns:60px 250px 1fr;
+    gap:18px;
+    align-items:center;
+    margin-bottom:20px;
+}
+
+.icon-box{
+    width:60px;
+    height:60px;
+    border-radius:12px;
+    border:1px solid #dce3ee;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#0f58c8;
+    font-size:24px;
+}
+
+.label{
+    font-size:18px;
+    font-weight:600;
+    color:#1c2b52;
+}
+
+input,
+select{
+    width:100%;
+    height:62px;
+    border:1px solid #d6dce6;
+    border-radius:12px;
+    padding:0 20px;
+    font-size:18px;
+    color:#444;
+    background:#fff;
+}
+
+.language-note{
+    margin-top:-10px;
+    margin-bottom:15px;
+    margin-left:78px;
+    color:#6a7486;
+    font-size:16px;
+}
+
+.chat-btn{
+    margin-top:35px;
+    width:520px;
+    max-width:100%;
+    height:80px;
+    border:none;
+    border-radius:16px;
+    background:linear-gradient(90deg,#0c4cb6,#003b9c);
+    color:#fff;
+    font-size:22px;
+    font-weight:600;
+    cursor:pointer;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:15px;
+}
+
+.chat-btn i{
+    font-size:28px;
+}
+
+@media(max-width:1024px){
+
+    .container{
+        flex-direction:column;
+    }
+
+    .left-panel{
+        width:100%;
+    }
+
+    .right-panel{
+        padding:40px 25px;
+    }
+
+    .form-row{
+        grid-template-columns:60px 1fr;
+    }
+
+    .label{
+        grid-column:2;
+    }
+
+    .form-row input,
+    .form-row select{
+        grid-column:2;
+    }
+
+    .heading h1{
+        font-size:38px;
+    }
+
+    .assistant-card h2{
+        font-size:42px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="close-btn">
+        <i class="fa-solid fa-xmark"></i>
+    </div>
+
+    <!-- LEFT SIDE -->
+    <div class="left-panel">
+
+        <div class="circle-bg">
+            <img src=""" alt="AI Assistant">
+        </div>
+
+        <div class="assistant-card">
+            <h2>Kirti CS</h2>
+            <p>AI Security Assistant</p>
+        </div>
+
+    </div>
+
+    <!-- RIGHT SIDE -->
+    <div class="right-panel">
+
+        <div class="heading">
+            <h1>Hi, I am <span>Kirti CS,</span></h1>
+            <p>
+                a cybersecurity specialist to assist you with
+                your Cyber Security queries.
+            </p>
+        </div>
+
+        <div class="form-section">
+
+            <div class="form-row">
+                <div class="icon-box">
+                    <i class="fa-solid fa-globe"></i>
+                </div>
+                <div class="label">Language</div>
+                <select>
+                    <option>English</option>
+                    <option>Hindi</option>
+                    <option>Marathi</option>
+                    <option>Gujarati</option>
+                </select>
+            </div>
+
+            <div class="language-note">
+                Hindi / English / Marathi / Gujarati
+            </div>
+
+            <div class="form-row">
+                <div class="icon-box">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+                <div class="label">Name:</div>
+                <input type="text" placeholder="Enter your name">
+            </div>
+
+            <div class="form-row">
+                <div class="icon-box">
+                    <i class="fa-solid fa-map"></i>
+                </div>
+                <div class="label">State:</div>
+                <select>
+                    <option>Select State</option>
+                </select>
+            </div>
+
+            <div class="form-row">
+                <div class="icon-box">
+                    <i class="fa-solid fa-location-dot"></i>
+                </div>
+                <div class="label">Dist:</div>
+                <select>
+                    <option>Select District</option>
+                </select>
+            </div>
+
+            <div class="form-row">
+                <div class="icon-box">
+                    <i class="fa-solid fa-city"></i>
+                </div>
+                <div class="label">City:</div>
+                <select>
+                    <option>Select City</option>
+                </select>
+            </div>
+
+            <div class="form-row">
+                <div class="icon-box">
+                    <i class="fa-solid fa-house"></i>
+                </div>
+                <div class="label">Home / Office:</div>
+                <select>
+                    <option>Select Home / Office</option>
+                </select>
+            </div>
+
+            <button class="chat-btn">
+                <i class="fa-solid fa-shield-halved"></i>
+                Proceed to Chat
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

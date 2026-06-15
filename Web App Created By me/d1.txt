@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DG URL Scanner</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',system-ui,sans-serif;min-height:100vh;background:#0f0c29;background:linear-gradient(135deg,#0f0c29,#1a1a4e,#0f172a);color:#f1f5f9;overflow-x:hidden}
+
+/* Animated BG */
+.bg-orbs{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:.25;animation:orbFloat 18s ease-in-out infinite alternate}
+.orb:nth-child(1){width:420px;height:420px;background:#6366f1;top:-80px;left:-80px;animation-delay:0s}
+.orb:nth-child(2){width:350px;height:350px;background:#0ea5e9;bottom:-60px;right:-60px;animation-delay:-6s}
+.orb:nth-child(3){width:250px;height:250px;background:#8b5cf6;top:50%;left:55%;animation-delay:-12s}
+@keyframes orbFloat{from{transform:translateY(0) scale(1)}to{transform:translateY(-40px) scale(1.08)}}
+
+.bg-grid{position:fixed;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(rgba(99,102,241,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(99,102,241,.07) 1px,transparent 1px);background-size:40px 40px}
+
+.wrapper{position:relative;z-index:1;max-width:820px;margin:0 auto;padding:2rem 1.25rem 3rem}
+
+/* Hero */
+.hero{text-align:center;padding:3rem 1.5rem 2.5rem;margin-bottom:1.75rem;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:20px;backdrop-filter:blur(20px);position:relative;overflow:hidden}
+.hero::after{content:'';position:absolute;inset:-1px;border-radius:20px;background:linear-gradient(135deg,rgba(99,102,241,.3),transparent 50%,rgba(14,165,233,.2));z-index:-1}
+.live-badge{display:inline-flex;align-items:center;gap:7px;background:rgba(99,102,241,.15);border:1px solid rgba(99,102,241,.35);border-radius:999px;padding:5px 16px;font-size:12px;color:#a5b4fc;margin-bottom:1.25rem;font-weight:600;letter-spacing:.5px;text-transform:uppercase}
+.pulse{display:inline-block;width:7px;height:7px;border-radius:50%;background:#4ade80;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(74,222,128,.5)}50%{opacity:.5;box-shadow:0 0 0 6px rgba(74,222,128,0)}}
+.hero h1{font-size:2.8rem;font-weight:800;letter-spacing:-1px;margin-bottom:.6rem;line-height:1.1}
+.hero h1 .dg{color:#fff}
+.hero h1 .url{background:linear-gradient(90deg,#818cf8,#38bdf8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero h1 .scan{color:#e2e8f0}
+.hero p{font-size:15px;color:#94a3b8;max-width:460px;margin:0 auto;line-height:1.65}
+
+/* DB Status */
+.db-status{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:1.1rem;font-size:13px;color:#64748b}
+.db-dot{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 6px #4ade80;flex-shrink:0}
+.db-dot.loading{background:#f59e0b;box-shadow:0 0 6px #f59e0b;animation:pulse 1s infinite}
+.db-dot.error{background:#ef4444;box-shadow:0 0 6px #ef4444}
+
+/* Stats */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:1.5rem}
+.stat{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:1rem;text-align:center;transition:border-color .3s}
+.stat:hover{border-color:rgba(99,102,241,.4)}
+.stat i{font-size:24px;display:block;margin-bottom:.4rem}
+.stat .val{font-size:1.5rem;font-weight:800;color:#f1f5f9;transition:all .4s}
+.stat .lbl{font-size:11px;color:#64748b;margin-top:2px;font-weight:500;text-transform:uppercase;letter-spacing:.5px}
+
+/* Scanner Card */
+.scan-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:1.75rem;margin-bottom:1.5rem;backdrop-filter:blur(12px)}
+.scan-label{font-size:13px;font-weight:600;color:#94a3b8;margin-bottom:.75rem;display:flex;align-items:center;gap:7px;text-transform:uppercase;letter-spacing:.5px}
+.input-row{display:flex;gap:10px}
+.url-input{flex:1;padding:13px 16px;border:1px solid rgba(255,255,255,.12);border-radius:12px;background:rgba(15,23,42,.6);color:#f1f5f9;font-size:15px;font-family:monospace;outline:none;transition:border-color .2s,box-shadow .2s}
+.url-input:focus{border-color:#6366f1;box-shadow:0 0 0 3px rgba(99,102,241,.18)}
+.url-input::placeholder{color:#475569;font-family:'Segoe UI',sans-serif}
+.scan-btn{padding:13px 24px;background:linear-gradient(135deg,#4f46e5,#6366f1);color:#fff;border:none;border-radius:12px;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap;transition:opacity .2s,transform .1s;display:flex;align-items:center;gap:8px;letter-spacing:.3px}
+.scan-btn:hover{opacity:.9;transform:translateY(-1px)}
+.scan-btn:active{transform:scale(.97)}
+.scan-btn:disabled{background:#334155;color:#64748b;cursor:not-allowed;transform:none}
+
+/* Result */
+.result-box{margin-top:1.25rem;padding:1rem 1.25rem;border-radius:12px;border:1px solid;display:none;animation:fadeUp .3s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+.result-box.safe{background:rgba(34,197,94,.1);border-color:rgba(34,197,94,.4);color:#4ade80}
+.result-box.malicious{background:rgba(239,68,68,.1);border-color:rgba(239,68,68,.4);color:#f87171}
+.result-box.unknown{background:rgba(245,158,11,.1);border-color:rgba(245,158,11,.4);color:#fbbf24}
+.result-head{display:flex;align-items:center;gap:9px;font-weight:700;font-size:15px;margin-bottom:4px}
+.result-sub{font-size:13px;opacity:.8;padding-left:28px}
+.result-src{font-size:11px;opacity:.6;padding-left:28px;margin-top:4px;font-style:italic}
+
+/* Legend */
+.legend{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:1.75rem}
+.leg{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:.85rem 1rem;display:flex;align-items:center;gap:10px}
+.leg-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.leg-dot.s{background:#22c55e;box-shadow:0 0 8px #22c55e}
+.leg-dot.m{background:#ef4444;box-shadow:0 0 8px #ef4444}
+.leg-dot.u{background:#f59e0b;box-shadow:0 0 8px #f59e0b}
+.leg p:first-child{font-size:13px;font-weight:700;color:#f1f5f9}
+.leg p:last-child{font-size:11px;color:#64748b}
+
+/* Section title */
+.sec-title{font-size:16px;font-weight:700;color:#f1f5f9;margin-bottom:1rem;display:flex;align-items:center;gap:8px}
+.sec-title i{color:#818cf8}
+
+/* DB Management Panel */
+.db-panel{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:1.5rem;margin-bottom:1.75rem}
+.db-tabs{display:flex;gap:8px;margin-bottom:1.25rem}
+.db-tab{padding:7px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.1);background:transparent;color:#64748b;font-size:13px;font-weight:600;cursor:pointer;transition:all .2s}
+.db-tab.active-safe{background:rgba(34,197,94,.15);border-color:rgba(34,197,94,.4);color:#4ade80}
+.db-tab.active-malicious{background:rgba(239,68,68,.15);border-color:rgba(239,68,68,.4);color:#f87171}
+.db-tab.active-unknown{background:rgba(245,158,11,.15);border-color:rgba(245,158,11,.4);color:#fbbf24}
+.domain-list{display:flex;flex-wrap:wrap;gap:8px;min-height:48px;margin-bottom:1rem}
+.domain-tag{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:8px;font-size:12px;font-weight:600;font-family:monospace}
+.domain-tag.safe-tag{background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.3);color:#4ade80}
+.domain-tag.malicious-tag{background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.3);color:#f87171}
+.domain-tag.unknown-tag{background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.3);color:#fbbf24}
+.domain-tag button{background:none;border:none;cursor:pointer;opacity:.6;padding:0;display:flex;align-items:center;font-size:14px;color:inherit;transition:opacity .2s}
+.domain-tag button:hover{opacity:1}
+.add-row{display:flex;gap:8px}
+.add-input{flex:1;padding:9px 13px;border:1px solid rgba(255,255,255,.1);border-radius:10px;background:rgba(15,23,42,.6);color:#f1f5f9;font-size:13px;font-family:monospace;outline:none;transition:border-color .2s}
+.add-input:focus{border-color:#6366f1}
+.add-input::placeholder{color:#475569;font-family:'Segoe UI',sans-serif}
+.add-btn{padding:9px 18px;border-radius:10px;border:none;font-size:13px;font-weight:700;cursor:pointer;transition:opacity .2s,transform .1s;display:flex;align-items:center;gap:6px}
+.add-btn:hover{opacity:.85;transform:translateY(-1px)}
+.add-btn.safe-btn{background:rgba(34,197,94,.2);color:#4ade80;border:1px solid rgba(34,197,94,.4)}
+.add-btn.malicious-btn{background:rgba(239,68,68,.2);color:#f87171;border:1px solid rgba(239,68,68,.4)}
+.add-btn.unknown-btn{background:rgba(245,158,11,.2);color:#fbbf24;border:1px solid rgba(245,158,11,.4)}
+.empty-msg{color:#334155;font-size:13px;font-style:italic;margin:auto 0;display:flex;align-items:center;gap:6px}
+
+/* Blog cards */
+.blogs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:2rem}
+.blog-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:1.1rem 1.25rem;text-decoration:none;display:block;transition:border-color .2s,background .2s}
+.blog-card:hover{border-color:rgba(99,102,241,.5);background:rgba(99,102,241,.07)}
+.blog-tag{display:inline-block;font-size:10px;font-weight:700;padding:3px 10px;border-radius:999px;margin-bottom:.55rem;letter-spacing:.5px;text-transform:uppercase}
+.tag-phishing{background:rgba(239,68,68,.15);color:#f87171;border:1px solid rgba(239,68,68,.3)}
+.tag-malware{background:rgba(245,158,11,.15);color:#fbbf24;border:1px solid rgba(245,158,11,.3)}
+.tag-safety{background:rgba(34,197,94,.15);color:#4ade80;border:1px solid rgba(34,197,94,.3)}
+.tag-privacy{background:rgba(56,189,248,.15);color:#38bdf8;border:1px solid rgba(56,189,248,.3)}
+.tag-social{background:rgba(168,85,247,.15);color:#c084fc;border:1px solid rgba(168,85,247,.3)}
+.blog-title{font-size:14px;font-weight:700;color:#f1f5f9;margin-bottom:5px;line-height:1.4}
+.blog-desc{font-size:12px;color:#64748b;line-height:1.55}
+.blog-link{display:flex;align-items:center;gap:5px;font-size:12px;color:#818cf8;margin-top:.65rem;font-weight:600}
+.blog-link i{font-size:13px}
+
+footer{text-align:center;font-size:12px;color:#334155;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,.06)}
+footer span{color:#475569}
+
+@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes countUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+</style>
+</head>
+<body>
+
+<div class="bg-orbs">
+  <div class="orb"></div><div class="orb"></div><div class="orb"></div>
+</div>
+<div class="bg-grid"></div>
+
+<div class="wrapper">
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="live-badge"><span class="pulse"></span> Live Threat Detection</div>
+    <h1><span class="dg"></span> <span class="url">URL</span> <span class="scan">Scanner</span></h1>
+    <p>Instantly verify if a website is safe, unknown, or a known threat. Stay protected online.</p>
+    <div class="db-status" id="dbStatus">
+      <span class="db-dot loading" id="dbDot"></span>
+      <span id="dbStatusText">Loading database…</span>
+    </div>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats">
+    <div class="stat">
+      <i class="ti ti-shield-check" style="color:#4ade80"></i>
+      <div class="val" id="statSafe">—</div>
+      <div class="lbl">Safe domains</div>
+    </div>
+    <div class="stat">
+      <i class="ti ti-bug" style="color:#f87171"></i>
+      <div class="val" id="statMalicious">—</div>
+      <div class="lbl">Known threats</div>
+    </div>
+    <div class="stat">
+      <i class="ti ti-help-circle" style="color:#fbbf24"></i>
+      <div class="val" id="statUnknown">—</div>
+      <div class="lbl">Unknown flagged</div>
+    </div>
+  </div>
+
+  <!-- Scanner -->
+  <div class="scan-card">
+    <div class="scan-label"><i class="ti ti-world"></i> Enter a URL to scan</div>
+    <div class="input-row">
+      <input class="url-input" id="urlInput" type="text"
+        placeholder="e.g. google.com or https://suspicious-site.xyz"
+        onkeydown="if(event.key==='Enter')scan()">
+      <button class="scan-btn" id="scanBtn" onclick="scan()">
+        <i class="ti ti-radar"></i> Scan Now
+      </button>
+    </div>
+    <div id="result" class="result-box">
+      <div class="result-head" id="resultHead"></div>
+      <div class="result-sub" id="resultSub"></div>
+      <div class="result-src" id="resultSrc"></div>
+    </div>
+  </div>
+
+  <!-- Legend -->
+  <div class="legend">
+    <div class="leg"><div class="leg-dot s"></div><div><p>Safe</p><p>From safe.json</p></div></div>
+    <div class="leg"><div class="leg-dot m"></div><div><p>Malicious</p><p>From malicious.json</p></div></div>
+    <div class="leg"><div class="leg-dot u"></div><div><p>Unknown</p><p>Not in any list</p></div></div>
+  </div>
+
+  <!-- DB Management Panel 
+  <div class="sec-title"><i class="ti ti-database"></i> Database Manager</div>
+  <div class="db-panel">
+    <div class="db-tabs">
+      <button class="db-tab active-safe" onclick="switchTab('safe')" id="tab-safe">
+        <i class="ti ti-shield-check"></i> Safe
+      </button>
+      <button class="db-tab" onclick="switchTab('malicious')" id="tab-malicious">
+        <i class="ti ti-shield-x"></i> Malicious
+      </button>
+      <button class="db-tab" onclick="switchTab('unknown')" id="tab-unknown">
+        <i class="ti ti-help-circle"></i> Unknown
+      </button>
+    </div> 
+    <div class="domain-list" id="domainList"></div>
+    <div class="add-row">
+      <input class="add-input" id="addInput" type="text" placeholder="Add domain e.g. example.com"
+        onkeydown="if(event.key==='Enter')addDomain()">
+      <button class="add-btn safe-btn" id="addBtn" onclick="addDomain()">
+        <i class="ti ti-plus"></i> Add
+      </button>
+    </div>
+  </div>-->
+
+  <!-- Blog Section -->
+  <div class="sec-title"><i class="ti ti-book-2"></i> Cybersecurity Learning Hub</div>
+  <div class="blogs">
+
+    <a class="blog-card" href="https://www.cloudflare.com/learning/access-management/phishing-attack/" target="_blank" rel="noopener">
+      <div class="blog-tag tag-phishing">Phishing</div>
+      <div class="blog-title">What is a phishing attack?</div>
+      <div class="blog-desc">How attackers trick you into revealing passwords or clicking malicious links via fake emails & pages.</div>
+      <div class="blog-link"><i class="ti ti-external-link"></i> Cloudflare Learn</div>
+    </a>
+
+    <a class="blog-card" href="https://www.malwarebytes.com/malware" target="_blank" rel="noopener">
+      <div class="blog-tag tag-malware">Malware</div>
+      <div class="blog-title">What is malware & how does it work?</div>
+      <div class="blog-desc">Viruses, trojans, ransomware — understand the full malware landscape and how to stay protected.</div>
+      <div class="blog-link"><i class="ti ti-external-link"></i> Malwarebytes</div>
+    </a>
+
+    <a class="blog-card" href="https://www.kaspersky.com/resource-center/preemptive-safety/spot-fake-websites" target="_blank" rel="noopener">
+      <div class="blog-tag tag-safety">Safety</div>
+      <div class="blog-title">How to spot a fake website</div>
+      <div class="blog-desc">Red flags to identify scam or spoofed sites before you click or enter any personal details.</div>
+      <div class="blog-link"><i class="ti ti-external-link"></i> Kaspersky</div>
+    </a>
+
+    <a class="blog-card" href="https://www.norton.com/internetsecurity-online-scams-what-is-a-malicious-website.html" target="_blank" rel="noopener">
+      <div class="blog-tag tag-malware">Malicious Sites</div>
+      <div class="blog-title">What is a malicious website?</div>
+      <div class="blog-desc">How drive-by downloads and browser exploits can infect you just by visiting a page.</div>
+      <div class="blog-link"><i class="ti ti-external-link"></i> Norton</div>
+    </a>
+
+    <a class="blog-card" href="https://www.cisa.gov/news-events/news/avoiding-social-engineering-and-phishing-attacks" target="_blank" rel="noopener">
+      <div class="blog-tag tag-social">Social Engineering</div>
+      <div class="blog-title">Avoiding social engineering attacks</div>
+      <div class="blog-desc">Official CISA guidance on recognising manipulation tactics used by cybercriminals to steal data.</div>
+      <div class="blog-link"><i class="ti ti-external-link"></i> CISA.gov</div>
+    </a>
+
+    <a class="blog-card" href="https://www.avast.com/c-url-safety" target="_blank" rel="noopener">
+      <div class="blog-tag tag-privacy">Privacy</div>
+      <div class="blog-title">How to check if a URL is safe</div>
+      <div class="blog-desc">Step-by-step tips to verify links before clicking — avoid data theft and online scams.</div>
+      <div class="blog-link"><i class="ti ti-external-link"></i> Avast</div>
+    </a>
+
+  </div>
+
+  <footer>
+    <p>DG URL Scanner &mdash; Cyber Security URL Verification System</p>
+    <p style="margin-top:6px"><span>For educational and personal use only. Always verify suspicious URLs with multiple tools.</span></p>
+    <p style="margin-top:6px;color:#2d3a4f">Data loaded from: safe.json · malicious.json · unknown.json</p>
+  </footer>
+
+</div>
+
+<script>
+// ─── State ─────────────────────────────────────────────────────────────────
+const db = { safe: [], malicious: [], unknown: [] };
+let currentTab = 'safe';
+
+// ─── Helpers ────────────────────────────────────────────────────────────────
+function cleanURL(url) {
+  return url.replace(/^https?:\/\//i, '').replace(/^www\./i, '').split('/')[0].toLowerCase().trim();
+}
+
+function updateStats() {
+  document.getElementById('statSafe').textContent     = db.safe.length;
+  document.getElementById('statMalicious').textContent = db.malicious.length;
+  document.getElementById('statUnknown').textContent   = db.unknown.length;
+}
+
+// ─── Load JSON files ─────────────────────────────────────────────────────────
+async function loadJSON(file, key) {
+  const res = await fetch(file);
+  if (!res.ok) throw new Error(`Failed to load ${file}: ${res.status}`);
+  const data = await res.json();
+  db[key] = data.domains || [];
+}
+
+async function initDB() {
+  const dot  = document.getElementById('dbDot');
+  const text = document.getElementById('dbStatusText');
+  dot.className = 'db-dot loading';
+  text.textContent = 'Loading database…';
+
+  try {
+    await Promise.all([
+      loadJSON('safe.json',      'safe'),
+      loadJSON('malicious.json', 'malicious'),
+      loadJSON('unknown.json',   'unknown'),
+    ]);
+    dot.className  = 'db-dot';
+    text.textContent = `Database loaded — ${db.safe.length + db.malicious.length + db.unknown.length} entries`;
+    updateStats();
+    renderDomainList();
+  } catch (err) {
+    dot.className  = 'db-dot error';
+    text.textContent = 'Error loading JSON files — check console';
+    console.error(err);
+  }
+}
+
+// ─── Scan ────────────────────────────────────────────────────────────────────
+function scan() {
+  const raw    = document.getElementById('urlInput').value.trim();
+  const result = document.getElementById('result');
+  const head   = document.getElementById('resultHead');
+  const sub    = document.getElementById('resultSub');
+  const src    = document.getElementById('resultSrc');
+  const btn    = document.getElementById('scanBtn');
+
+  if (!raw) {
+    result.style.display = 'block';
+    result.className = 'result-box unknown';
+    head.innerHTML = '<i class="ti ti-alert-triangle"></i> No URL entered';
+    sub.textContent = 'Please enter a website URL to scan.';
+    src.textContent = '';
+    return;
+  }
+
+  btn.disabled = true;
+  btn.innerHTML = '<i class="ti ti-loader-2" style="animation:spin 1s linear infinite"></i> Scanning…';
+
+  setTimeout(() => {
+    const domain = cleanURL(raw);
+    result.style.display = 'block';
+    src.textContent = '';
+
+    if (db.safe.includes(domain)) {
+      result.className = 'result-box safe';
+      head.innerHTML   = '<i class="ti ti-shield-check"></i> Safe — Whitelisted Domain';
+      sub.textContent  = `${domain} is a trusted, verified website. Safe to visit.`;
+      src.textContent  = 'Source: safe.json';
+    } else if (db.malicious.includes(domain)) {
+      result.className = 'result-box malicious';
+      head.innerHTML   = '<i class="ti ti-shield-x"></i> Threat Detected — Malicious Domain';
+      sub.textContent  = `${domain} is flagged as malicious. Do NOT visit or enter any personal information.`;
+      src.textContent  = 'Source: malicious.json';
+    } else if (db.unknown.includes(domain)) {
+      result.className = 'result-box unknown';
+      head.innerHTML   = '<i class="ti ti-help-circle"></i> Flagged Unknown — In Watchlist';
+      sub.textContent  = `${domain} is on the unknown watchlist. Proceed with caution.`;
+      src.textContent  = 'Source: unknown.json';
+    } else {
+      result.className = 'result-box unknown';
+      head.innerHTML   = '<i class="ti ti-help-circle"></i> Not Found — Outside Database';
+      sub.textContent  = `${domain} was not found in any list. Verify manually before visiting.`;
+      src.textContent  = 'Not in safe.json, malicious.json, or unknown.json';
+    }
+
+    btn.disabled = false;
+    btn.innerHTML = '<i class="ti ti-radar"></i> Scan Now';
+  }, 900);
+}
+
+// ─── DB Manager ──────────────────────────────────────────────────────────────
+function switchTab(tab) {
+  currentTab = tab;
+
+  // Reset all tabs
+  ['safe','malicious','unknown'].forEach(t => {
+    const el = document.getElementById(`tab-${t}`);
+    el.className = 'db-tab';
+  });
+
+  const tabColors = { safe: 'active-safe', malicious: 'active-malicious', unknown: 'active-unknown' };
+  document.getElementById(`tab-${tab}`).className = `db-tab ${tabColors[tab]}`;
+
+  // Update add button style
+  const addBtn = document.getElementById('addBtn');
+  addBtn.className = `add-btn ${tab}-btn`;
+
+  renderDomainList();
+}
+
+function renderDomainList() {
+  const list = document.getElementById('domainList');
+  const domains = db[currentTab];
+
+  if (domains.length === 0) {
+    list.innerHTML = `<div class="empty-msg"><i class="ti ti-inbox" style="font-size:18px"></i> No entries in ${currentTab}.json yet.</div>`;
+    return;
+  }
+
+  list.innerHTML = domains.map((d, i) => `
+    <span class="domain-tag ${currentTab}-tag">
+      ${d}
+      <button onclick="removeDomain(${i})" title="Remove">
+        <i class="ti ti-x" style="font-size:12px"></i>
+      </button>
+    </span>
+  `).join('');
+}
+
+function addDomain() {
+  const input = document.getElementById('addInput');
+  const val   = cleanURL(input.value.trim());
+  if (!val) return;
+
+  // Prevent duplicates across all lists
+  if (db.safe.includes(val) || db.malicious.includes(val) || db.unknown.includes(val)) {
+    input.style.borderColor = '#ef4444';
+    input.placeholder = `"${val}" already exists in a list`;
+    input.value = '';
+    setTimeout(() => {
+      input.style.borderColor = '';
+      input.placeholder = 'Add domain e.g. example.com';
+    }, 2000);
+    return;
+  }
+
+  db[currentTab].push(val);
+  input.value = '';
+  updateStats();
+  renderDomainList();
+}
+
+function removeDomain(index) {
+  db[currentTab].splice(index, 1);
+  updateStats();
+  renderDomainList();
+}
+
+// ─── Boot ────────────────────────────────────────────────────────────────────
+initDB();
+</script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+{
+    "domains": [
+        "google.com",
+        "github.com",
+        "microsoft.com",
+        "openai.com",
+        "wikipedia.org",
+        "youtube.com",
+        "anthropic.com",
+        "amazon.com",
+        "apple.com",
+        "linkedin.com",
+        "twitter.com",
+        "x.com",
+        "reddit.com",
+        "stackoverflow.com",
+        "npmjs.com",
+        "cloudflare.com",
+        "mozilla.org",
+        "w3schools.com",
+        "facebook.com",
+        "instagram.com",
+        "netflix.com",
+        "spotify.com",
+        "mg.co.in"
+    ]
+}
