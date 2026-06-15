@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KisanConnect – Social Platform for Farmers</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&family=Noto+Serif:ital,wght@0,400;0,700;1,400&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --soil:    #3B2A1A;
+    --bark:    #6B4A2A;
+    --wheat:   #D4A843;
+    --sky:     #5B9BD5;
+    --sage:    #5A7A4A;
+    --leaf:    #7CB95A;
+    --cream:   #F7F2E8;
+    --mist:    #EAF3EA;
+    --white:   #FFFFFF;
+    --gray:    #8A8A8A;
+    --light:   #F0EDE6;
+    --border:  #DDD5C4;
+    --red:     #C0392B;
+    --sidebar-w: 260px;
+    --right-w:  300px;
+  }
+
+  body {
+    font-family: 'Sora', sans-serif;
+    background: var(--cream);
+    color: var(--soil);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ── NAV ── */
+  nav {
+    background: var(--soil);
+    color: var(--cream);
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    height: 60px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    gap: 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  }
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Noto Serif', serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--wheat);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .nav-logo span { color: var(--leaf); }
+  .nav-search {
+    flex: 1;
+    max-width: 340px;
+    position: relative;
+  }
+  .nav-search input {
+    width: 100%;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 8px;
+    padding: 7px 12px 7px 36px;
+    color: var(--cream);
+    font-size: 0.85rem;
+    font-family: 'Sora', sans-serif;
+    outline: none;
+  }
+  .nav-search input::placeholder { color: rgba(255,255,255,0.45); }
+  .nav-search input:focus { border-color: var(--wheat); background: rgba(255,255,255,0.15); }
+  .nav-search .icon { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); font-size: 14px; opacity: .5; }
+  .nav-actions { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+  .nav-btn {
+    background: none; border: none; cursor: pointer;
+    color: var(--cream); font-size: 1.1rem; padding: 6px 10px;
+    border-radius: 8px; position: relative; transition: background .15s;
+  }
+  .nav-btn:hover { background: rgba(255,255,255,0.1); }
+  .badge {
+    position: absolute; top: 2px; right: 4px;
+    background: var(--wheat); color: var(--soil);
+    font-size: 0.6rem; font-weight: 700;
+    border-radius: 999px; padding: 1px 4px; line-height: 1;
+  }
+  .nav-avatar {
+    width: 36px; height: 36px; border-radius: 50%;
+    border: 2px solid var(--wheat); cursor: pointer;
+    object-fit: cover; background: var(--bark);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; color: var(--wheat); font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  /* ── LAYOUT ── */
+  .layout {
+    display: flex;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+    padding: 20px 16px;
+    gap: 20px;
+    flex: 1;
+  }
+
+  /* ── SIDEBAR ── */
+  .sidebar {
+    width: var(--sidebar-w);
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    position: sticky;
+    top: 80px;
+    height: fit-content;
+  }
+  .profile-card {
+    background: var(--white);
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .profile-banner {
+    height: 70px;
+    background: linear-gradient(135deg, var(--sage) 0%, var(--leaf) 100%);
+    position: relative;
+  }
+  .profile-banner::after {
+    content: '🌾';
+    position: absolute; right: 12px; bottom: 6px; font-size: 1.8rem; opacity: .5;
+  }
+  .profile-info { padding: 0 16px 16px; }
+  .profile-ava {
+    width: 56px; height: 56px; border-radius: 50%;
+    border: 3px solid var(--white);
+    background: var(--bark);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem; color: var(--white); font-weight: 700;
+    margin-top: -28px; margin-bottom: 8px;
+  }
+  .profile-name { font-weight: 700; font-size: 1rem; }
+  .profile-sub { font-size: 0.78rem; color: var(--gray); margin-top: 2px; }
+  .profile-stats {
+    display: flex; gap: 0; border-top: 1px solid var(--border); margin-top: 12px;
+  }
+  .profile-stat {
+    flex: 1; text-align: center; padding: 10px 4px;
+    border-right: 1px solid var(--border); cursor: pointer;
+    transition: background .15s;
+  }
+  .profile-stat:last-child { border-right: none; }
+  .profile-stat:hover { background: var(--mist); }
+  .profile-stat strong { display: block; font-size: 1rem; font-weight: 700; color: var(--sage); }
+  .profile-stat span { font-size: 0.7rem; color: var(--gray); }
+
+  .sidebar-menu { display: flex; flex-direction: column; gap: 2px; }
+  .menu-item {
+    display: flex; align-items: center; gap: 12px;
+    padding: 10px 14px; border-radius: 10px; cursor: pointer;
+    font-size: 0.88rem; font-weight: 500; color: var(--soil);
+    transition: all .15s; border: none; background: none; text-align: left;
+  }
+  .menu-item:hover { background: var(--mist); color: var(--sage); }
+  .menu-item.active { background: var(--sage); color: var(--white); }
+  .menu-item .mi { font-size: 1.1rem; width: 24px; text-align: center; }
+  .menu-item .mc { flex: 1; }
+  .menu-item .mb { background: var(--wheat); color: var(--soil); font-size: 0.65rem; font-weight: 700; border-radius: 999px; padding: 2px 6px; }
+
+  /* ── FEED ── */
+  .feed { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+
+  /* Create post */
+  .create-post {
+    background: var(--white); border-radius: 16px;
+    border: 1px solid var(--border); padding: 16px;
+  }
+  .cp-row { display: flex; gap: 12px; align-items: flex-start; }
+  .cp-ava {
+    width: 42px; height: 42px; border-radius: 50%; flex-shrink: 0;
+    background: var(--bark); display: flex; align-items: center;
+    justify-content: center; font-weight: 700; color: var(--white); font-size: 1rem;
+  }
+  .cp-input {
+    flex: 1; border: 1.5px solid var(--border); border-radius: 12px;
+    padding: 10px 14px; font-family: 'Sora', sans-serif; font-size: 0.9rem;
+    color: var(--soil); background: var(--light); resize: none; outline: none;
+    min-height: 70px; transition: border-color .15s;
+  }
+  .cp-input:focus { border-color: var(--sage); background: var(--white); }
+  .cp-actions { display: flex; align-items: center; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
+  .cp-tag {
+    display: flex; align-items: center; gap: 5px; padding: 6px 12px;
+    border-radius: 8px; border: 1.5px solid var(--border); background: none;
+    cursor: pointer; font-size: 0.8rem; font-family: 'Sora', sans-serif;
+    color: var(--soil); transition: all .15s;
+  }
+  .cp-tag:hover { border-color: var(--sage); color: var(--sage); background: var(--mist); }
+  .btn-post {
+    margin-left: auto; background: var(--sage); color: var(--white);
+    border: none; border-radius: 8px; padding: 8px 20px;
+    font-family: 'Sora', sans-serif; font-weight: 600; font-size: 0.85rem;
+    cursor: pointer; transition: all .15s;
+  }
+  .btn-post:hover { background: var(--soil); }
+
+  /* Story strip */
+  .stories {
+    background: var(--white); border-radius: 16px;
+    border: 1px solid var(--border); padding: 14px 16px;
+  }
+  .stories h4 { font-size: 0.8rem; color: var(--gray); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 12px; }
+  .story-list { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 4px; }
+  .story-list::-webkit-scrollbar { height: 4px; }
+  .story-list::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+  .story {
+    display: flex; flex-direction: column; align-items: center;
+    gap: 6px; cursor: pointer; flex-shrink: 0; min-width: 64px;
+  }
+  .story-ring {
+    width: 56px; height: 56px; border-radius: 50%;
+    border: 2.5px solid var(--leaf); padding: 2px;
+    background: linear-gradient(135deg, var(--wheat), var(--leaf));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem; transition: transform .15s;
+  }
+  .story-ring:hover { transform: scale(1.08); }
+  .story-ring.add { background: var(--light); border: 2px dashed var(--border); font-size: 1.2rem; }
+  .story span { font-size: 0.7rem; color: var(--soil); font-weight: 500; text-align: center; max-width: 64px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+  /* Filter tabs */
+  .feed-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+  .tab-btn {
+    padding: 7px 14px; border-radius: 999px; font-size: 0.8rem;
+    font-family: 'Sora', sans-serif; font-weight: 500; cursor: pointer;
+    border: 1.5px solid var(--border); background: var(--white); color: var(--gray);
+    transition: all .15s;
+  }
+  .tab-btn.active { background: var(--sage); color: var(--white); border-color: var(--sage); }
+  .tab-btn:hover:not(.active) { border-color: var(--sage); color: var(--sage); }
+
+  /* Post card */
+  .post {
+    background: var(--white); border-radius: 16px;
+    border: 1px solid var(--border); overflow: hidden;
+    transition: box-shadow .2s;
+  }
+  .post:hover { box-shadow: 0 4px 16px rgba(59,42,26,0.1); }
+  .post-header { display: flex; align-items: center; gap: 10px; padding: 14px 16px 10px; }
+  .post-ava {
+    width: 44px; height: 44px; border-radius: 50%; flex-shrink: 0;
+    font-size: 1.1rem; font-weight: 700; color: var(--white);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .post-meta { flex: 1; }
+  .post-name { font-weight: 600; font-size: 0.92rem; }
+  .post-info { font-size: 0.75rem; color: var(--gray); margin-top: 1px; }
+  .post-badge {
+    font-size: 0.7rem; padding: 3px 8px; border-radius: 6px;
+    font-weight: 600;
+  }
+  .badge-sell { background: #FFF3CD; color: #7A5700; }
+  .badge-tip  { background: var(--mist); color: var(--sage); }
+  .badge-ask  { background: #E8F4FD; color: #1565C0; }
+  .badge-weather { background: #F3E5F5; color: #6A1B9A; }
+  .post-menu { background: none; border: none; cursor: pointer; font-size: 1.1rem; color: var(--gray); padding: 4px 8px; border-radius: 6px; }
+  .post-menu:hover { background: var(--light); }
+  .post-body { padding: 0 16px 12px; font-size: 0.9rem; line-height: 1.6; }
+  .post-body .crop-tag {
+    display: inline-block; font-size: 0.72rem; font-weight: 600;
+    color: var(--sage); background: var(--mist); border-radius: 5px;
+    padding: 2px 7px; margin-bottom: 8px;
+  }
+  .post-img {
+    width: 100%; max-height: 340px; object-fit: cover;
+    border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+    display: block; font-size: 3rem; text-align: center; padding: 30px 0;
+    background: var(--light);
+  }
+  .price-tag {
+    margin: 0 16px 12px;
+    background: linear-gradient(90deg, var(--sage) 0%, var(--leaf) 100%);
+    border-radius: 10px; padding: 10px 14px; color: var(--white);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .price-tag .pt-left { font-size: 0.8rem; opacity: .85; }
+  .price-tag .pt-price { font-size: 1.3rem; font-weight: 700; }
+  .price-tag .pt-unit { font-size: 0.7rem; opacity: .8; }
+  .price-tag .btn-contact {
+    background: var(--white); color: var(--sage);
+    border: none; border-radius: 7px; padding: 7px 14px;
+    font-family: 'Sora', sans-serif; font-weight: 600; font-size: 0.8rem;
+    cursor: pointer; transition: all .15s;
+  }
+  .price-tag .btn-contact:hover { background: var(--cream); }
+  .post-actions { display: flex; padding: 4px 8px 8px; gap: 4px; border-top: 1px solid var(--border); margin-top: 4px; }
+  .act-btn {
+    display: flex; align-items: center; gap: 5px; padding: 7px 12px;
+    border-radius: 8px; border: none; background: none; cursor: pointer;
+    font-family: 'Sora', sans-serif; font-size: 0.8rem; color: var(--gray);
+    transition: all .15s; flex: 1; justify-content: center;
+  }
+  .act-btn:hover { background: var(--light); color: var(--sage); }
+  .act-btn.liked { color: var(--red); }
+  .act-btn.liked:hover { background: #FDE8E8; }
+
+  /* ── RIGHT PANEL ── */
+  .right-panel {
+    width: var(--right-w);
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    position: sticky;
+    top: 80px;
+    height: fit-content;
+  }
+  .panel-card {
+    background: var(--white); border-radius: 16px;
+    border: 1px solid var(--border); overflow: hidden;
+  }
+  .panel-header {
+    padding: 14px 16px 10px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .panel-title { font-weight: 700; font-size: 0.9rem; }
+  .panel-link { font-size: 0.78rem; color: var(--sage); cursor: pointer; text-decoration: none; }
+  .panel-link:hover { text-decoration: underline; }
+
+  /* Weather */
+  .weather-widget {
+    background: linear-gradient(135deg, #2C5F8A 0%, #5B9BD5 100%);
+    border-radius: 16px; padding: 16px; color: var(--white);
+    border: 1px solid var(--border);
+  }
+  .ww-loc { font-size: 0.75rem; opacity: .8; margin-bottom: 4px; }
+  .ww-temp { font-size: 2.5rem; font-weight: 700; line-height: 1; }
+  .ww-desc { font-size: 0.85rem; margin-top: 4px; opacity: .9; }
+  .ww-row { display: flex; gap: 16px; margin-top: 12px; border-top: 1px solid rgba(255,255,255,0.2); padding-top: 12px; }
+  .ww-item { text-align: center; flex: 1; }
+  .ww-item .val { font-size: 0.85rem; font-weight: 600; }
+  .ww-item .lbl { font-size: 0.7rem; opacity: .7; }
+  .ww-advice { margin-top: 10px; background: rgba(255,255,255,0.15); border-radius: 8px; padding: 8px 10px; font-size: 0.78rem; }
+
+  /* Market prices */
+  .mkt-item {
+    display: flex; align-items: center; padding: 10px 16px;
+    border-bottom: 1px solid var(--border); gap: 10px;
+  }
+  .mkt-item:last-child { border-bottom: none; }
+  .mkt-icon { font-size: 1.4rem; }
+  .mkt-crop { flex: 1; }
+  .mkt-name { font-size: 0.85rem; font-weight: 600; }
+  .mkt-market { font-size: 0.7rem; color: var(--gray); }
+  .mkt-price { font-size: 0.9rem; font-weight: 700; }
+  .mkt-chg { font-size: 0.7rem; }
+  .up { color: #2E7D32; }
+  .dn { color: var(--red); }
+
+  /* Nearby farmers */
+  .farmer-item { display: flex; align-items: center; padding: 10px 16px; gap: 10px; }
+  .farmer-item:not(:last-child) { border-bottom: 1px solid var(--border); }
+  .farmer-ava {
+    width: 38px; height: 38px; border-radius: 50%; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.95rem; font-weight: 700; color: var(--white);
+  }
+  .farmer-info { flex: 1; }
+  .farmer-name { font-size: 0.85rem; font-weight: 600; }
+  .farmer-sub { font-size: 0.7rem; color: var(--gray); }
+  .btn-follow {
+    background: none; border: 1.5px solid var(--sage); color: var(--sage);
+    border-radius: 7px; padding: 4px 10px; font-size: 0.75rem;
+    font-family: 'Sora', sans-serif; font-weight: 600; cursor: pointer; transition: all .15s;
+  }
+  .btn-follow:hover, .btn-follow.following { background: var(--sage); color: var(--white); }
+
+  /* Tip of day */
+  .tip-of-day {
+    background: linear-gradient(135deg, var(--wheat) 0%, #E8A820 100%);
+    border-radius: 16px; padding: 16px; color: var(--soil);
+    border: 1px solid var(--border);
+  }
+  .tod-label { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; opacity: .7; }
+  .tod-tip { font-family: 'Noto Serif', serif; font-size: 0.95rem; line-height: 1.5; margin-top: 6px; font-weight: 700; }
+  .tod-src { font-size: 0.72rem; margin-top: 8px; opacity: .7; }
+
+  /* Modal */
+  .modal-bg {
+    display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5);
+    z-index: 200; align-items: center; justify-content: center;
+  }
+  .modal-bg.show { display: flex; }
+  .modal {
+    background: var(--white); border-radius: 20px; padding: 24px;
+    max-width: 480px; width: 90%; max-height: 90vh; overflow-y: auto;
+    position: relative;
+  }
+  .modal h3 { font-size: 1.1rem; margin-bottom: 16px; }
+  .modal-close {
+    position: absolute; top: 16px; right: 16px; background: none;
+    border: none; font-size: 1.2rem; cursor: pointer; color: var(--gray);
+    border-radius: 6px; padding: 2px 6px;
+  }
+  .modal-close:hover { background: var(--light); }
+  .form-group { margin-bottom: 14px; }
+  .form-group label { display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 5px; color: var(--bark); }
+  .form-group input, .form-group select, .form-group textarea {
+    width: 100%; border: 1.5px solid var(--border); border-radius: 10px;
+    padding: 9px 12px; font-family: 'Sora', sans-serif; font-size: 0.88rem;
+    color: var(--soil); outline: none; background: var(--light);
+    transition: border-color .15s;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    border-color: var(--sage); background: var(--white);
+  }
+  .form-group textarea { resize: vertical; min-height: 80px; }
+  .form-row { display: flex; gap: 10px; }
+  .form-row .form-group { flex: 1; }
+  .btn-submit {
+    width: 100%; background: var(--sage); color: var(--white);
+    border: none; border-radius: 10px; padding: 11px;
+    font-family: 'Sora', sans-serif; font-weight: 600; font-size: 0.95rem;
+    cursor: pointer; margin-top: 4px; transition: background .15s;
+  }
+  .btn-submit:hover { background: var(--soil); }
+
+  /* Toast */
+  .toast {
+    position: fixed; bottom: 24px; right: 24px;
+    background: var(--soil); color: var(--cream);
+    padding: 12px 20px; border-radius: 10px; font-size: 0.85rem;
+    font-weight: 500; z-index: 300; transform: translateY(80px); opacity: 0;
+    transition: all .3s; pointer-events: none; max-width: 300px;
+  }
+  .toast.show { transform: translateY(0); opacity: 1; }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .right-panel { display: none; }
+  }
+  @media (max-width: 640px) {
+    .sidebar { display: none; }
+    .layout { padding: 12px 10px; }
+    .profile-stat strong { font-size: 0.9rem; }
+  }
+  @media (max-width: 480px) {
+    nav { padding: 0 12px; }
+    .nav-search { display: none; }
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+  /* Animations */
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+  .post { animation: fadeIn .3s ease both; }
+
+  .empty-feed { text-align: center; padding: 40px 20px; color: var(--gray); font-size: 0.9rem; }
+  .empty-feed .ef-icon { font-size: 3rem; margin-bottom: 12px; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#"><span>🌱</span> Kisan<span>Connect</span></a>
+  <div class="nav-search">
+    <span class="icon">🔍</span>
+    <input type="text" placeholder="Search farmers, crops, markets…" id="searchInput">
+  </div>
+  <div class="nav-actions">
+    <button class="nav-btn" onclick="openModal('notifModal')" title="Notifications">
+      🔔<span class="badge" id="notifBadge">3</span>
+    </button>
+    <button class="nav-btn" onclick="openModal('msgModal')" title="Messages">
+      💬<span class="badge">2</span>
+    </button>
+    <div class="nav-avatar" style="font-size:1rem;">🧑‍🌾</div>
+  </div>
+</nav>
+
+<!-- LAYOUT -->
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="profile-card">
+      <div class="profile-banner"></div>
+      <div class="profile-info">
+        <div class="profile-ava">🧑‍🌾</div>
+        <div class="profile-name">Ramesh Patil</div>
+        <div class="profile-sub">🌾 Wheat &amp; Soybean · Nashik, MH</div>
+        <div class="profile-stats">
+          <div class="profile-stat"><strong id="postCount">12</strong><span>Posts</span></div>
+          <div class="profile-stat"><strong>248</strong><span>Followers</span></div>
+          <div class="profile-stat"><strong>91</strong><span>Following</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sidebar-menu">
+      <button class="menu-item active" onclick="setTab(this,'all')"><span class="mi">🏠</span><span class="mc">Home Feed</span></button>
+      <button class="menu-item" onclick="setTab(this,'sell')"><span class="mi">🛒</span><span class="mc">Sell Produce</span><span class="mb">5</span></button>
+      <button class="menu-item" onclick="setTab(this,'tip')"><span class="mi">💡</span><span class="mc">Farming Tips</span></button>
+      <button class="menu-item" onclick="setTab(this,'ask')"><span class="mi">❓</span><span class="mc">Ask & Answer</span><span class="mb">2</span></button>
+      <button class="menu-item" onclick="setTab(this,'weather')"><span class="mi">🌤️</span><span class="mc">Weather Alerts</span></button>
+      <button class="menu-item" onclick="openModal('mktModal')"><span class="mi">📈</span><span class="mc">Market Prices</span></button>
+      <button class="menu-item" onclick="openModal('groupModal')"><span class="mi">👥</span><span class="mc">Farmer Groups</span></button>
+      <button class="menu-item" onclick="openModal('govModal')"><span class="mi">🏛️</span><span class="mc">Govt Schemes</span></button>
+    </div>
+  </aside>
+
+  <!-- FEED -->
+  <main class="feed">
+    <!-- Create post -->
+    <div class="create-post">
+      <div class="cp-row">
+        <div class="cp-ava">🧑‍🌾</div>
+        <textarea class="cp-input" id="postInput" placeholder="Share a tip, sell your harvest, ask a question…"></textarea>
+      </div>
+      <div class="cp-actions">
+        <button class="cp-tag" onclick="setPostType('photo')">📷 Photo</button>
+        <button class="cp-tag" onclick="setPostType('sell')">🛒 Sell Produce</button>
+        <button class="cp-tag" onclick="setPostType('tip')">💡 Tip</button>
+        <button class="cp-tag" onclick="setPostType('ask')">❓ Ask</button>
+        <button class="btn-post" onclick="createPost()">Post</button>
+      </div>
+    </div>
+
+    <!-- Stories -->
+    <div class="stories">
+      <h4>Recent Updates</h4>
+      <div class="story-list">
+        <div class="story">
+          <div class="story-ring add">➕</div>
+          <span>Add Story</span>
+        </div>
+        <div class="story" onclick="showToast('Viewing story…')">
+          <div class="story-ring">🌾</div>
+          <span>Suresh</span>
+        </div>
+        <div class="story" onclick="showToast('Viewing story…')">
+          <div class="story-ring">🍅</div>
+          <span>Kamla</span>
+        </div>
+        <div class="story" onclick="showToast('Viewing story…')">
+          <div class="story-ring">🌽</div>
+          <span>Vijay</span>
+        </div>
+        <div class="story" onclick="showToast('Viewing story…')">
+          <div class="story-ring">🌱</div>
+          <span>Priya</span>
+        </div>
+        <div class="story" onclick="showToast('Viewing story…')">
+          <div class="story-ring">🫘</div>
+          <span>Mohan</span>
+        </div>
+        <div class="story" onclick="showToast('Viewing story…')">
+          <div class="story-ring">🧅</div>
+          <span>Geeta</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="feed-tabs">
+      <button class="tab-btn active" onclick="filterFeed('all',this)">🌐 All</button>
+      <button class="tab-btn" onclick="filterFeed('sell',this)">🛒 Selling</button>
+      <button class="tab-btn" onclick="filterFeed('tip',this)">💡 Tips</button>
+      <button class="tab-btn" onclick="filterFeed('ask',this)">❓ Questions</button>
+      <button class="tab-btn" onclick="filterFeed('weather',this)">🌤️ Weather</button>
+    </div>
+
+    <!-- Posts -->
+    <div id="feedContainer"></div>
+  </main>
+
+  <!-- RIGHT PANEL -->
+  <aside class="right-panel">
+    <!-- Weather -->
+    <div class="weather-widget">
+      <div class="ww-loc">📍 Nashik, Maharashtra</div>
+      <div class="ww-temp">29°C</div>
+      <div class="ww-desc">⛅ Partly Cloudy · Good for irrigation</div>
+      <div class="ww-row">
+        <div class="ww-item"><div class="val">68%</div><div class="lbl">Humidity</div></div>
+        <div class="ww-item"><div class="val">12 km/h</div><div class="lbl">Wind</div></div>
+        <div class="ww-item"><div class="val">40%</div><div class="lbl">Rain</div></div>
+      </div>
+      <div class="ww-advice">🌿 Good day for spraying fertilizer — low wind speed.</div>
+    </div>
+
+    <!-- Market Prices -->
+    <div class="panel-card">
+      <div class="panel-header">
+        <div class="panel-title">📈 Today's Market Prices</div>
+        <a class="panel-link" onclick="openModal('mktModal')">View all</a>
+      </div>
+      <div class="mkt-item"><div class="mkt-icon">🌾</div><div class="mkt-crop"><div class="mkt-name">Wheat</div><div class="mkt-market">Nashik APMC</div></div><div><div class="mkt-price">₹2,240/q</div><div class="mkt-chg up">▲ +35</div></div></div>
+      <div class="mkt-item"><div class="mkt-icon">🍅</div><div class="mkt-crop"><div class="mkt-name">Tomato</div><div class="mkt-market">Pune APMC</div></div><div><div class="mkt-price">₹1,180/q</div><div class="mkt-chg dn">▼ -60</div></div></div>
+      <div class="mkt-item"><div class="mkt-icon">🧅</div><div class="mkt-crop"><div class="mkt-name">Onion</div><div class="mkt-market">Lasalgaon</div></div><div><div class="mkt-price">₹890/q</div><div class="mkt-chg up">▲ +20</div></div></div>
+      <div class="mkt-item"><div class="mkt-icon">🌽</div><div class="mkt-crop"><div class="mkt-name">Maize</div><div class="mkt-market">Aurangabad</div></div><div><div class="mkt-price">₹1,750/q</div><div class="mkt-chg up">▲ +15</div></div></div>
+      <div class="mkt-item"><div class="mkt-icon">🫘</div><div class="mkt-crop"><div class="mkt-name">Soybean</div><div class="mkt-market">Latur APMC</div></div><div><div class="mkt-price">₹4,420/q</div><div class="mkt-chg dn">▼ -30</div></div></div>
+    </div>
+
+    <!-- Tip of the Day -->
+    <div class="tip-of-day">
+      <div class="tod-label">🌟 Tip of the Day</div>
+      <div class="tod-tip">"Apply neem-based pesticides in the early morning or evening to protect beneficial insects and improve crop health."</div>
+      <div class="tod-src">— ICAR Agricultural Advisory</div>
+    </div>
+
+    <!-- Nearby Farmers -->
+    <div class="panel-card">
+      <div class="panel-header">
+        <div class="panel-title">👥 Farmers Near You</div>
+        <a class="panel-link">Explore</a>
+      </div>
+      <div class="farmer-item">
+        <div class="farmer-ava" style="background:#5A7A4A;">SK</div>
+        <div class="farmer-info"><div class="farmer-name">Santosh Kumar</div><div class="farmer-sub">🌾 Wheat · Igatpuri</div></div>
+        <button class="btn-follow" onclick="toggleFollow(this)">Follow</button>
+      </div>
+      <div class="farmer-item">
+        <div class="farmer-ava" style="background:#6B4A2A;">PM</div>
+        <div class="farmer-info"><div class="farmer-name">Priya More</div><div class="farmer-sub">🍅 Vegetables · Sinnar</div></div>
+        <button class="btn-follow" onclick="toggleFollow(this)">Follow</button>
+      </div>
+      <div class="farmer-item">
+        <div class="farmer-ava" style="background:#2C5F8A;">VB</div>
+        <div class="farmer-info"><div class="farmer-name">Vijay Borse</div><div class="farmer-sub">🌽 Maize · Dindori</div></div>
+        <button class="btn-follow" onclick="toggleFollow(this)">Follow</button>
+      </div>
+      <div class="farmer-item">
+        <div class="farmer-ava" style="background:#7CB95A;">GD</div>
+        <div class="farmer-info"><div class="farmer-name">Geeta Desai</div><div class="farmer-sub">🧅 Onion · Chandwad</div></div>
+        <button class="btn-follow" onclick="toggleFollow(this)">Follow</button>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<!-- MODALS -->
+
+<!-- Notifications -->
+<div class="modal-bg" id="notifModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('notifModal')">✕</button>
+    <h3>🔔 Notifications</h3>
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      <div style="display:flex;gap:10px;align-items:flex-start;padding:10px;background:var(--mist);border-radius:10px;">
+        <span style="font-size:1.4rem;">👍</span>
+        <div><strong>Suresh Shinde</strong> liked your post about wheat sowing tips.<br><small style="color:var(--gray);">2 hours ago</small></div>
+      </div>
+      <div style="display:flex;gap:10px;align-items:flex-start;padding:10px;background:var(--mist);border-radius:10px;">
+        <span style="font-size:1.4rem;">💬</span>
+        <div><strong>Kamla Jadhav</strong> commented on your tomato query.<br><small style="color:var(--gray);">5 hours ago</small></div>
+      </div>
+      <div style="display:flex;gap:10px;align-items:flex-start;padding:10px;background:var(--mist);border-radius:10px;">
+        <span style="font-size:1.4rem;">🛒</span>
+        <div><strong>New buyer inquiry</strong> for your onion listing — ₹950/quintal offered.<br><small style="color:var(--gray);">Yesterday</small></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Messages -->
+<div class="modal-bg" id="msgModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('msgModal')">✕</button>
+    <h3>💬 Messages</h3>
+    <div style="display:flex;flex-direction:column;gap:2px;">
+      <div onclick="showToast('Opening chat…')" style="display:flex;gap:10px;align-items:center;padding:12px;border-radius:10px;cursor:pointer;border-bottom:1px solid var(--border);">
+        <div style="width:42px;height:42px;border-radius:50%;background:var(--sage);display:flex;align-items:center;justify-content:center;font-size:1.1rem;color:white;font-weight:700;">SJ</div>
+        <div style="flex:1;"><div style="font-weight:600;font-size:0.88rem;">Suresh Jadhav</div><div style="font-size:0.75rem;color:var(--gray);">Is the tomato still available?</div></div>
+        <div style="font-size:0.7rem;color:var(--gray);">2h</div>
+      </div>
+      <div onclick="showToast('Opening chat…')" style="display:flex;gap:10px;align-items:center;padding:12px;border-radius:10px;cursor:pointer;border-bottom:1px solid var(--border);">
+        <div style="width:42px;height:42px;border-radius:50%;background:var(--bark);display:flex;align-items:center;justify-content:center;font-size:1.1rem;color:white;font-weight:700;">KM</div>
+        <div style="flex:1;"><div style="font-weight:600;font-size:0.88rem;">Kamlabai More</div><div style="font-size:0.75rem;color:var(--gray);">Need 10 quintals of wheat</div></div>
+        <div style="font-size:0.7rem;color:var(--gray);">Yesterday</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Market Modal -->
+<div class="modal-bg" id="mktModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('mktModal')">✕</button>
+    <h3>📈 APMC Market Prices — Today</h3>
+    <table style="width:100%;border-collapse:collapse;font-size:0.85rem;">
+      <thead><tr style="background:var(--sage);color:white;"><th style="padding:8px 10px;text-align:left;border-radius:6px 0 0 0;">Crop</th><th style="padding:8px;">APMC</th><th style="padding:8px;">Min</th><th style="padding:8px;">Max</th><th style="padding:8px;border-radius:0 6px 0 0;">Modal</th></tr></thead>
+      <tbody>
+        <tr style="border-bottom:1px solid var(--border);"><td style="padding:8px 10px;">🌾 Wheat</td><td style="padding:8px;color:var(--gray);">Nashik</td><td style="padding:8px;">₹2,100</td><td style="padding:8px;">₹2,380</td><td style="padding:8px;font-weight:700;color:var(--sage);">₹2,240</td></tr>
+        <tr style="border-bottom:1px solid var(--border);"><td style="padding:8px 10px;">🍅 Tomato</td><td style="padding:8px;color:var(--gray);">Pune</td><td style="padding:8px;">₹900</td><td style="padding:8px;">₹1,400</td><td style="padding:8px;font-weight:700;color:var(--sage);">₹1,180</td></tr>
+        <tr style="border-bottom:1px solid var(--border);"><td style="padding:8px 10px;">🧅 Onion</td><td style="padding:8px;color:var(--gray);">Lasalgaon</td><td style="padding:8px;">₹750</td><td style="padding:8px;">₹1,020</td><td style="padding:8px;font-weight:700;color:var(--sage);">₹890</td></tr>
+        <tr style="border-bottom:1px solid var(--border);"><td style="padding:8px 10px;">🌽 Maize</td><td style="padding:8px;color:var(--gray);">Aurangabad</td><td style="padding:8px;">₹1,600</td><td style="padding:8px;">₹1,900</td><td style="padding:8px;font-weight:700;color:var(--sage);">₹1,750</td></tr>
+        <tr><td style="padding:8px 10px;">🫘 Soybean</td><td style="padding:8px;color:var(--gray);">Latur</td><td style="padding:8px;">₹4,200</td><td style="padding:8px;">₹4,650</td><td style="padding:8px;font-weight:700;color:var(--sage);">₹4,420</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:0.72rem;color:var(--gray);margin-top:10px;">* Prices per quintal. Source: Agmarknet. Updated daily.</p>
+  </div>
+</div>
+
+<!-- Groups Modal -->
+<div class="modal-bg" id="groupModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('groupModal')">✕</button>
+    <h3>👥 Farmer Groups</h3>
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      <div style="display:flex;align-items:center;gap:12px;padding:12px;border:1.5px solid var(--border);border-radius:12px;">
+        <span style="font-size:2rem;">🌾</span>
+        <div style="flex:1;"><div style="font-weight:600;">Nashik Wheat Growers</div><div style="font-size:0.75rem;color:var(--gray);">1,240 members · 23 posts today</div></div>
+        <button class="btn-follow" onclick="toggleFollow(this)">Join</button>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;padding:12px;border:1.5px solid var(--border);border-radius:12px;">
+        <span style="font-size:2rem;">🍅</span>
+        <div style="flex:1;"><div style="font-weight:600;">Maharashtra Vegetable Network</div><div style="font-size:0.75rem;color:var(--gray);">3,820 members · 51 posts today</div></div>
+        <button class="btn-follow" onclick="toggleFollow(this)">Join</button>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;padding:12px;border:1.5px solid var(--border);border-radius:12px;">
+        <span style="font-size:2rem;">💧</span>
+        <div style="flex:1;"><div style="font-weight:600;">Drip Irrigation Farmers</div><div style="font-size:0.75rem;color:var(--gray);">876 members · 8 posts today</div></div>
+        <button class="btn-follow" onclick="toggleFollow(this)">Join</button>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;padding:12px;border:1.5px solid var(--border);border-radius:12px;">
+        <span style="font-size:2rem;">🌱</span>
+        <div style="flex:1;"><div style="font-weight:600;">Organic Farming Collective</div><div style="font-size:0.75rem;color:var(--gray);">2,100 members · 17 posts today</div></div>
+        <button class="btn-follow" onclick="toggleFollow(this)">Join</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Govt Schemes Modal -->
+<div class="modal-bg" id="govModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('govModal')">✕</button>
+    <h3>🏛️ Government Schemes</h3>
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      <div style="padding:12px;background:var(--mist);border-radius:12px;border-left:4px solid var(--sage);">
+        <div style="font-weight:700;font-size:0.9rem;">PM-KISAN</div>
+        <div style="font-size:0.8rem;color:var(--gray);margin-top:4px;">₹6,000/year direct income support. Next instalment: August 2025.</div>
+        <button onclick="showToast('Opening PM-KISAN portal…')" style="margin-top:8px;background:var(--sage);color:white;border:none;border-radius:7px;padding:5px 12px;font-size:0.78rem;cursor:pointer;">Check Status</button>
+      </div>
+      <div style="padding:12px;background:var(--mist);border-radius:12px;border-left:4px solid var(--wheat);">
+        <div style="font-weight:700;font-size:0.9rem;">Pradhan Mantri Fasal Bima Yojana</div>
+        <div style="font-size:0.8rem;color:var(--gray);margin-top:4px;">Crop insurance scheme. Enrolment open till 31st July 2025.</div>
+        <button onclick="showToast('Opening PMFBY portal…')" style="margin-top:8px;background:var(--wheat);color:var(--soil);border:none;border-radius:7px;padding:5px 12px;font-size:0.78rem;cursor:pointer;">Apply Now</button>
+      </div>
+      <div style="padding:12px;background:var(--mist);border-radius:12px;border-left:4px solid var(--sky);">
+        <div style="font-weight:700;font-size:0.9rem;">Soil Health Card Scheme</div>
+        <div style="font-size:0.8rem;color:var(--gray);margin-top:4px;">Free soil testing & nutrient recommendations. Visit your nearest Krishi Kendra.</div>
+        <button onclick="showToast('Finding nearest centre…')" style="margin-top:8px;background:var(--sky);color:white;border:none;border-radius:7px;padding:5px 12px;font-size:0.78rem;cursor:pointer;">Find Centre</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ── DATA ──
+const POSTS = [
+  {
+    id:1, type:'tip', author:'Suresh Shinde', loc:'Igatpuri, MH', crop:'Wheat', time:'2h ago',
+    avatar:'SS', avatarBg:'#5A7A4A',
+    body:`Good news farmers! 🌾 By applying Azotobacter biofertilizer before wheat sowing, I increased my yield by 18% this season and cut urea use by 25%. The soil health has visibly improved. Sharing this for fellow wheat growers — try it on a small plot first!`,
+    image:'🌾', likes:42, comments:11, shares:8, liked:false
+  },
+  {
+    id:2, type:'sell', author:'Kamla Jadhav', loc:'Sinnar, MH', crop:'Tomato', time:'4h ago',
+    avatar:'KJ', avatarBg:'#C0392B',
+    body:`Fresh tomatoes available from my farm! Pesticide-free, picked this morning. Excellent quality, suitable for export. Minimum order 5 quintals. Transport arrangement possible within 50 km.`,
+    image:'🍅',
+    sell:{ crop:'Premium Tomatoes', price:'₹13.50', unit:'per kg', qty:'Available: 28 quintals' },
+    likes:18, comments:6, shares:3, liked:false
+  },
+  {
+    id:3, type:'ask', author:'Vijay Borse', loc:'Dindori, MH', crop:'Maize', time:'6h ago',
+    avatar:'VB', avatarBg:'#2C5F8A',
+    body:`Need advice 🙏 My maize crop is showing yellow streaks on leaves, starting from the top. Planted 35 days ago. Applied DAP at sowing. Is this Iron deficiency or something else? What should I spray? Any experienced farmers please help!`,
+    image:'🌽', likes:7, comments:14, shares:2, liked:false
+  },
+  {
+    id:4, type:'weather', author:'KisanConnect Alerts', loc:'Maharashtra', crop:'All Crops', time:'8h ago',
+    avatar:'🌤️', avatarBg:'#2C5F8A',
+    body:`⚠️ WEATHER ALERT for Nashik & Aurangabad districts: Possibility of unseasonal rain (15–25mm) on June 17–18. Farmers who have harvested onions or stored produce in open areas — please cover with tarpaulin. Avoid pesticide spraying in the next 48 hours.`,
+    image:null, likes:93, comments:22, shares:47, liked:false
+  },
+  {
+    id:5, type:'tip', author:'Priya More', loc:'Yeola, MH', crop:'Onion', time:'1d ago',
+    avatar:'PM', avatarBg:'#7B1FA2',
+    body:`Onion growers — the key to less post-harvest loss is proper curing. Leave harvested bulbs in shade for 7–10 days with good airflow before storing. I reduced my storage loss from 22% to under 6% last year using this method. Happy to share more details! 🧅`,
+    image:'🧅', likes:61, comments:19, shares:14, liked:false
+  },
+  {
+    id:6, type:'sell', author:'Mohan Bagul', loc:'Chandwad, MH', crop:'Soybean', time:'1d ago',
+    avatar:'MB', avatarBg:'#E65100',
+    body:`Good quality soybean from 2024 Kharif season available. Moisture 10%, clean and sorted. Ready for immediate delivery. Preference to sell directly to oil mills or traders.`,
+    image:'🫘',
+    sell:{ crop:'Soybean', price:'₹4,450', unit:'per quintal', qty:'Quantity: 200 quintals' },
+    likes:24, comments:9, shares:5, liked:false
+  }
+];
+
+let posts = [...POSTS];
+let currentFilter = 'all';
+let newPostType = 'tip';
+let postCounter = 6;
+
+// ── RENDER ──
+function renderPost(p) {
+  const badgeMap = { sell:'badge-sell', tip:'badge-tip', ask:'badge-ask', weather:'badge-weather' };
+  const badgeLbl = { sell:'🛒 Selling', tip:'💡 Tip', ask:'❓ Question', weather:'🌤️ Alert' };
+
+  const img = p.image ? `<div class="post-img" style="font-size:5rem;display:flex;align-items:center;justify-content:center;">${p.image}</div>` : '';
+  const sell = p.sell ? `
+    <div class="price-tag">
+      <div><div class="pt-left">${p.sell.qty}</div><div class="pt-price">${p.sell.price} <span class="pt-unit">${p.sell.unit}</span></div></div>
+      <button class="btn-contact" onclick="showToast('Connecting with ${p.author}…')">📞 Contact</button>
+    </div>` : '';
+
+  const avatarContent = p.avatar.length > 2 ? p.avatar : p.avatar;
+
+  return `<div class="post" data-id="${p.id}" data-type="${p.type}">
+    <div class="post-header">
+      <div class="post-ava" style="background:${p.avatarBg};font-size:${p.avatar.length>2?'1.2rem':'.85rem'}">${p.avatar}</div>
+      <div class="post-meta">
+        <div class="post-name">${p.author}</div>
+        <div class="post-info">📍 ${p.loc} &nbsp;·&nbsp; ${p.time}</div>
+      </div>
+      <span class="post-badge ${badgeMap[p.type]}">${badgeLbl[p.type]}</span>
+      <button class="post-menu" onclick="showToast('Options coming soon')">⋯</button>
+    </div>
+    <div class="post-body">
+      <span class="crop-tag">🌿 ${p.crop}</span><br>
+      ${p.body}
+    </div>
+    ${img}
+    ${sell}
+    <div class="post-actions">
+      <button class="act-btn ${p.liked?'liked':''}" onclick="toggleLike(${p.id}, this)">
+        ${p.liked?'❤️':'🤍'} <span class="lc-${p.id}">${p.likes}</span>
+      </button>
+      <button class="act-btn" onclick="showToast('Comments coming soon…')">💬 ${p.comments}</button>
+      <button class="act-btn" onclick="sharePost(${p.id})">↗️ ${p.shares}</button>
+      <button class="act-btn" onclick="showToast('Saved!')">🔖</button>
+    </div>
+  </div>`;
+}
+
+function renderFeed() {
+  const fc = document.getElementById('feedContainer');
+  const filtered = currentFilter === 'all' ? posts : posts.filter(p => p.type === currentFilter);
+  if (filtered.length === 0) {
+    fc.innerHTML = `<div class="empty-feed"><div class="ef-icon">🌱</div>No posts in this category yet. Be the first to share!</div>`;
+    return;
+  }
+  fc.innerHTML = filtered.map(renderPost).join('');
+}
+
+// ── INTERACTIONS ──
+function toggleLike(id, btn) {
+  const p = posts.find(x => x.id === id);
+  if (!p) return;
+  p.liked = !p.liked;
+  p.likes += p.liked ? 1 : -1;
+  btn.className = `act-btn ${p.liked ? 'liked' : ''}`;
+  btn.innerHTML = `${p.liked ? '❤️' : '🤍'} <span class="lc-${id}">${p.likes}</span>`;
+}
+
+function sharePost(id) {
+  showToast('Link copied to clipboard!');
+}
+
+function filterFeed(type, btn) {
+  currentFilter = type;
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderFeed();
+}
+
+function setTab(el, type) {
+  document.querySelectorAll('.menu-item').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  if (['all','sell','tip','ask','weather'].includes(type)) {
+    currentFilter = type;
+    renderFeed();
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    const map = {all:0,sell:1,tip:2,ask:3,weather:4};
+    document.querySelectorAll('.tab-btn')[map[type]]?.classList.add('active');
+  }
+}
+
+function setPostType(type) { newPostType = type; showToast(`Post type: ${type}`); }
+
+function createPost() {
+  const input = document.getElementById('postInput');
+  const text = input.value.trim();
+  if (!text) { showToast('Please write something first!'); return; }
+  postCounter++;
+  const newPost = {
+    id: postCounter, type: newPostType,
+    author: 'Ramesh Patil', loc: 'Nashik, MH', crop: 'General', time: 'Just now',
+    avatar: 'RP', avatarBg: '#3B2A1A',
+    body: text, image: null, likes: 0, comments: 0, shares: 0, liked: false
+  };
+  posts.unshift(newPost);
+  input.value = '';
+  newPostType = 'tip';
+  renderFeed();
+  document.getElementById('postCount').textContent = parseInt(document.getElementById('postCount').textContent) + 1;
+  showToast('Post shared with your community! 🌱');
+}
+
+function toggleFollow(btn) {
+  const following = btn.classList.contains('following');
+  btn.classList.toggle('following');
+  btn.textContent = following ? (btn.textContent === 'Following' ? 'Follow' : 'Join') : (btn.textContent.includes('Join') ? 'Joined ✓' : 'Following');
+  showToast(following ? 'Unfollowed' : '✅ Following!');
+}
+
+// ── MODAL ──
+function openModal(id) {
+  document.getElementById(id).classList.add('show');
+  if (id === 'notifModal') { document.getElementById('notifBadge').style.display = 'none'; }
+}
+function closeModal(id) { document.getElementById(id).classList.remove('show'); }
+document.querySelectorAll('.modal-bg').forEach(bg => {
+  bg.addEventListener('click', e => { if (e.target === bg) bg.classList.remove('show'); });
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') document.querySelectorAll('.modal-bg.show').forEach(m => m.classList.remove('show'));
+});
+
+// ── TOAST ──
+let toastTimer;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+// ── SEARCH ──
+document.getElementById('searchInput').addEventListener('input', e => {
+  const q = e.target.value.toLowerCase().trim();
+  if (!q) { posts = [...POSTS]; renderFeed(); return; }
+  posts = POSTS.filter(p =>
+    p.body.toLowerCase().includes(q) ||
+    p.author.toLowerCase().includes(q) ||
+    p.crop.toLowerCase().includes(q) ||
+    p.loc.toLowerCase().includes(q)
+  );
+  renderFeed();
+});
+
+// ── INIT ──
+renderFeed();
+</script>
+</body>
+</html>
