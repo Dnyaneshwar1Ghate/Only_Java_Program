@@ -31,26 +31,30 @@
 
                 <div class="field" id="nameField">
                     <label for="name">Full name</label>
-                    <input type="text" id="name" placeholder="e.g. Raj Sharma" autocomplete="name" required>
+                    <!-- name="name" जोडले आहे -->
+                    <input type="text" id="name" name="name" placeholder="e.g. Raj Sharma" autocomplete="name" required>
                     <span class="field-error">Please enter your full name.</span>
                 </div>
 
                 <div class="field" id="emailField">
                     <label for="email">Email</label>
-                    <input type="email" id="email" placeholder="you@example.com" autocomplete="email" required>
+                    <!-- name="email" जोडले आहे -->
+                    <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required>
                     <span class="field-error">Enter a valid email address.</span>
                 </div>
 
                 <div class="field" id="roleField">
                     <label for="role">Tester type</label>
-                    <input type="text" id="role" placeholder="e.g. Automation Tester" required>
+                    <!-- name="role" जोडले आहे -->
+                    <input type="text" id="role" name="role" placeholder="e.g. Automation Tester" required>
                     <span class="field-error">Please enter your tester type.</span>
                 </div>
 
                 <div class="field" id="passwordField">
                     <label for="password">Password</label>
                     <div class="pass-toggle-wrap">
-                        <input type="password" id="password" placeholder="Minimum 6 characters" autocomplete="new-password" required>
+                        <!-- name="password" जोडले आहे -->
+                        <input type="password" id="password" name="password" placeholder="Minimum 6 characters" autocomplete="new-password" required>
                         <button type="button" class="pass-toggle" id="togglePass">SHOW</button>
                     </div>
                     <span class="field-error">Password must be at least 6 characters.</span>
@@ -116,30 +120,36 @@ form.addEventListener("submit", function(e){
         return;
     }
 
-    let users = JSON.parse(localStorage.getItem("users")) || [];
-
-    if(users.some(u => u.email.toLowerCase() === email.toLowerCase())){
-        setError("emailField", true);
-        showToast("An account with this email already exists.", true);
-        return;
-    }
-
-    const user = {
-        id: Date.now(),
-        name: name,
-        email: email,
-        role: role,
-        password: password
-    };
-
-    users.push(user);
-    localStorage.setItem("users", JSON.stringify(users));
-
+    // बटण डिसेबल करणे
     submitBtn.disabled = true;
     submitBtn.textContent = "Registering...";
-    showToast("Registration successful — redirecting to login...", false);
 
-    setTimeout(() => { window.location = "login.html"; }, 1000);
+    // FormData तयार करून डेटा register.php कडे पाठवणे
+    const formData = new FormData(form);
+
+    fetch('register.php', {
+        method: 'POST',
+        body: formData
+    })
+    .then(response => response.json())
+    .then(data => {
+        if(data.status === "success") {
+            showToast(data.message, false);
+            setTimeout(() => { window.location = "login.html"; }, 1500);
+        } else {
+            submitBtn.disabled = false;
+            submitBtn.textContent = "Register";
+            if(data.message.includes("Email")) {
+                setError("emailField", true);
+            }
+            showToast(data.message, true);
+        }
+    })
+    .catch(error => {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Register";
+        showToast("Something went wrong. Please try again.", true);
+    });
 });
 </script>
 
