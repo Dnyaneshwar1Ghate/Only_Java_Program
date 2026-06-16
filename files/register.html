@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Register — DGTechQA</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="container">
+        <a href="index.html" class="logo"><span class="bracket">&lt;</span>DGTechQA<span class="bracket">/&gt;</span></a>
+        <div class="auth-buttons">
+            <a href="login.html" class="login-btn">Log in</a>
+        </div>
+    </div>
+</nav>
+
+<div class="form-shell">
+    <div class="form-container">
+        <div class="form-header">
+            <span class="terminal-dot red"></span><span class="terminal-dot amber"></span><span class="terminal-dot green"></span>
+            <span class="terminal-title">register.sh</span>
+        </div>
+        <div class="form-body">
+            <h2>Create your account</h2>
+            <p class="form-sub">Join the tester community — it takes less than a minute.</p>
+
+            <form id="registerForm" novalidate>
+
+                <div class="field" id="nameField">
+                    <label for="name">Full name</label>
+                    <input type="text" id="name" placeholder="e.g. Raj Sharma" autocomplete="name" required>
+                    <span class="field-error">Please enter your full name.</span>
+                </div>
+
+                <div class="field" id="emailField">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" placeholder="you@example.com" autocomplete="email" required>
+                    <span class="field-error">Enter a valid email address.</span>
+                </div>
+
+                <div class="field" id="roleField">
+                    <label for="role">Tester type</label>
+                    <input type="text" id="role" placeholder="e.g. Automation Tester" required>
+                    <span class="field-error">Please enter your tester type.</span>
+                </div>
+
+                <div class="field" id="passwordField">
+                    <label for="password">Password</label>
+                    <div class="pass-toggle-wrap">
+                        <input type="password" id="password" placeholder="Minimum 6 characters" autocomplete="new-password" required>
+                        <button type="button" class="pass-toggle" id="togglePass">SHOW</button>
+                    </div>
+                    <span class="field-error">Password must be at least 6 characters.</span>
+                </div>
+
+                <button type="submit" id="submitBtn">Register</button>
+
+                <div class="form-toast" id="formToast"></div>
+            </form>
+
+            <div class="form-footer-link">
+                Already have an account? <a href="login.html">Log in</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+const form = document.getElementById("registerForm");
+const submitBtn = document.getElementById("submitBtn");
+const toast = document.getElementById("formToast");
+
+const togglePass = document.getElementById("togglePass");
+const passwordInput = document.getElementById("password");
+togglePass.addEventListener("click", () => {
+    const isPwd = passwordInput.type === "password";
+    passwordInput.type = isPwd ? "text" : "password";
+    togglePass.textContent = isPwd ? "HIDE" : "SHOW";
+});
+
+function setError(fieldId, show){
+    document.getElementById(fieldId).classList.toggle("has-error", show);
+}
+
+function showToast(message, isError){
+    toast.textContent = message;
+    toast.className = "form-toast show " + (isError ? "err" : "ok");
+}
+
+form.addEventListener("submit", function(e){
+    e.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const role = document.getElementById("role").value.trim();
+    const password = document.getElementById("password").value;
+
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    let valid = true;
+
+    setError("nameField", false);
+    setError("emailField", false);
+    setError("roleField", false);
+    setError("passwordField", false);
+
+    if(name.length < 2){ setError("nameField", true); valid = false; }
+    if(!emailPattern.test(email)){ setError("emailField", true); valid = false; }
+    if(role.length < 2){ setError("roleField", true); valid = false; }
+    if(password.length < 6){ setError("passwordField", true); valid = false; }
+
+    if(!valid){
+        showToast("Please fix the highlighted fields.", true);
+        return;
+    }
+
+    let users = JSON.parse(localStorage.getItem("users")) || [];
+
+    if(users.some(u => u.email.toLowerCase() === email.toLowerCase())){
+        setError("emailField", true);
+        showToast("An account with this email already exists.", true);
+        return;
+    }
+
+    const user = {
+        id: Date.now(),
+        name: name,
+        email: email,
+        role: role,
+        password: password
+    };
+
+    users.push(user);
+    localStorage.setItem("users", JSON.stringify(users));
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Registering...";
+    showToast("Registration successful — redirecting to login...", false);
+
+    setTimeout(() => { window.location = "login.html"; }, 1000);
+});
+</script>
+
+</body>
+</html>

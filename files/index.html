@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DGTechQA — Tester Community</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="statusbar">
+    <div class="container">
+        <div class="status-left">
+            
+            <span class="status-item hide-mobile"><span class="dot"></span> 10 testers online</span>
+            <span class="status-item hide-mobile"><span class="dot amber"></span> 7 jobs added today</span>
+        </div>
+        <div class="status-item" id="clock">--:--:--</div>
+    </div>
+</div>
+
+<nav class="navbar">
+    <div class="container">
+        <a href="index.html" class="logo"><span class="bracket">&lt;</span>DGTechQA<span class="bracket">/&gt;</span></a>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+
+        <ul class="menu" id="navMenu">
+            <li><a href="index.html" class="active"><span class="ico">🏠</span>Home</a></li>
+            <li><a href="discussions.html"><span class="ico">👨‍💻</span>Discussions</a></li>
+            <li><a href="interviews.html"><span class="ico">🎯</span>Interview Qs</a></li>
+            <li><a href="jobs.html"><span class="ico">💼</span>Jobs</a></li>
+            <li><a href="automation.html"><span class="ico">🤖</span>Automation</a></li>
+            <li><a href="api-testing.html"><span class="ico">🔗</span>API Testing</a></li>
+            <li><a href="performance.html"><span class="ico">☁️</span>Performance</a></li>
+            <li><a href="blogs.html"><span class="ico">📚</span>Blogs</a></li>
+        </ul>
+
+        <div class="auth-buttons">
+            <a href="login.html" class="login-btn">Log in</a>
+            <a href="register.html" class="register-btn">Register</a>
+        </div>
+    </div>
+</nav>
+
+<section class="hero">
+    <div class="container">
+        <div class="hero-text">
+            <span class="hero-eyebrow">● status: community-driven QA hub</span>
+            <h1>Where testers <span class="accent">debug their careers</span>, not just their code.</h1>
+            <p class="lede">Interview questions, automation frameworks, live job openings and real tester discussions — all in one dashboard built for QA engineers, by QA engineers.</p>
+            <div class="hero-cta">
+                <a href="register.html" class="btn-primary">Join the community →</a>
+                <a href="interviews.html" class="btn-secondary">Browse interview Qs</a>
+            </div>
+            <div class="hero-stats">
+                <div><div class="stat-num">2000+</div><div class="stat-label">Interview questions</div></div>
+                <div><div class="stat-num">20</div><div class="stat-label">Open QA jobs</div></div>
+                <div><div class="stat-num">1k</div><div class="stat-label">Testers in community</div></div>
+            </div>
+        </div>
+
+        <div class="terminal">
+            <div class="terminal-head">
+                <span class="terminal-dot red"></span><span class="terminal-dot amber"></span><span class="terminal-dot green"></span>
+                <span class="terminal-title">tester@dgtechqa:~</span>
+            </div>
+            <div class="terminal-body">
+<span class="terminal-line"><span class="prompt">$</span> dgtechqa --whoami</span>
+<span class="terminal-line">role: <span class="ok">Automation Tester</span></span>
+<span class="terminal-line">stack: Selenium, Playwright, REST Assured</span>
+<span class="terminal-line"></span>
+<span class="terminal-line"><span class="prompt">$</span> dgtechqa run --suite community</span>
+<span class="terminal-line">✓ interview-questions ........ <span class="ok">3400 passed</span></span>
+<span class="terminal-line">✓ automation-frameworks ...... <span class="ok">loaded</span></span>
+<span class="terminal-line">✓ job-openings ............... <span class="warn">820 open</span></span>
+<span class="terminal-line">✓ qa-discussions .............. <span class="ok">live</span></span>
+<span class="terminal-line"></span>
+<span class="terminal-line"><span class="prompt">$</span> <span class="cursor"></span></span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="section-head">
+            <div>
+                <span class="section-eyebrow">// explore</span>
+                <h2>Your testing dashboard</h2>
+                <p class="section-sub">Jump into the modules the community relies on most.</p>
+            </div>
+        </div>
+
+        <div class="dashboard">
+
+            <div class="card">
+                <div class="card-top">
+                    <div class="card-icon">🎯</div>
+                    <span class="pill pill-pass">3.4k Qs</span>
+                </div>
+                <h3>Interview Questions</h3>
+                <p>Latest Selenium, API, Playwright, Cypress and Manual Testing interview questions, updated weekly.</p>
+                <div class="card-meta"><span>updated 2h ago</span><span>★ top module</span></div>
+                <a href="interviews.html" class="card-cta">Explore →</a>
+            </div>
+
+            <div class="card">
+                <div class="card-top">
+                    <div class="card-icon">💼</div>
+                    <span class="pill pill-warn">820 open</span>
+                </div>
+                <h3>QA Job Openings</h3>
+                <p>Share and discover testing jobs from companies worldwide, posted directly by hiring testers.</p>
+                <div class="card-meta"><span>6 added today</span><span>global</span></div>
+                <a href="jobs.html" class="card-cta">View jobs →</a>
+            </div>
+
+            <div class="card">
+                <div class="card-top">
+                    <div class="card-icon">🤖</div>
+                    <span class="pill pill-info">framework</span>
+                </div>
+                <h3>Automation Testing</h3>
+                <p>Frameworks, Selenium, Playwright, Cypress, Appium and AI-assisted testing walkthroughs.</p>
+                <div class="card-meta"><span>140 guides</span><span>beginner→adv</span></div>
+                <a href="automation.html" class="card-cta">Learn more →</a>
+            </div>
+
+            <div class="card">
+                <div class="card-top">
+                    <div class="card-icon">🔗</div>
+                    <span class="pill pill-info">REST / GraphQL</span>
+                </div>
+                <h3>API Testing</h3>
+                <p>Postman, REST Assured, Karate, GraphQL and API automation strategies from real projects.</p>
+                <div class="card-meta"><span>90 guides</span><span>updated weekly</span></div>
+                <a href="api-testing.html" class="card-cta">Explore →</a>
+            </div>
+
+            <div class="card">
+                <div class="card-top">
+                    <div class="card-icon">☁️</div>
+                    <span class="pill pill-pass">load-tested</span>
+                </div>
+                <h3>Performance Testing</h3>
+                <p>JMeter, LoadRunner, K6 and performance engineering discussions for scaling confidently.</p>
+                <div class="card-meta"><span>60 guides</span><span>community</span></div>
+                <a href="performance.html" class="card-cta">Explore →</a>
+            </div>
+
+            <div class="card">
+                <div class="card-top">
+                    <div class="card-icon">📚</div>
+                    <span class="pill pill-pass">fresh</span>
+                </div>
+                <h3>QA Blogs</h3>
+                <p>Community-contributed articles, tutorials and lessons learned from the testing trenches.</p>
+                <div class="card-meta"><span>320 posts</span><span>open to write</span></div>
+                <a href="blogs.html" class="card-cta">Read blogs →</a>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section class="section" style="padding-top:0;">
+    <div class="container">
+        <div class="section-head">
+            <div>
+                <span class="section-eyebrow">// live feed</span>
+                <h2>Fresh from the community</h2>
+            </div>
+            <a href="discussions.html" class="section-link">View all discussions →</a>
+        </div>
+
+        <div class="feed">
+            <div class="feed-row">
+                <span class="feed-tag">SELENIUM</span>
+                <div class="feed-body">
+                    <h4>What is StaleElementReferenceException and how do you handle it?</h4>
+                    <p>Discussion on WebDriver re-fetching strategies and explicit waits.</p>
+                </div>
+                <div class="feed-meta">42 replies<br>3h ago</div>
+            </div>
+            <div class="feed-row">
+                <span class="feed-tag">HIRING</span>
+                <div class="feed-body">
+                    <h4>Automation Tester — 5+ yrs — Pune — Immediate joiner</h4>
+                    <p>On-site role, Selenium + Java stack, fintech domain.</p>
+                </div>
+                <div class="feed-meta">posted today</div>
+            </div>
+            <div class="feed-row">
+                <span class="feed-tag">API</span>
+                <div class="feed-body">
+                    <h4>Best practices for structuring REST Assured frameworks</h4>
+                    <p>Patterns for request specs, response validation and reusable filters.</p>
+                </div>
+                <div class="feed-meta">18 replies<br>1d ago</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="index.html" class="logo"><span class="bracket">&lt;</span>DGTechQA<span class="bracket">/&gt;</span></a>
+                <p>A community dashboard for QA engineers — interview prep, automation knowledge, job openings and honest tester discussions.</p>
+            </div>
+            <div class="footer-col">
+                <h5>Community</h5>
+                <a href="discussions.html">Discussions</a>
+                <a href="interviews.html">Interview Questions</a>
+                <a href="blogs.html">QA Blogs</a>
+            </div>
+            <div class="footer-col">
+                <h5>Testing</h5>
+                <a href="automation.html">Automation</a>
+                <a href="api-testing.html">API Testing</a>
+                <a href="performance.html">Performance</a>
+            </div>
+            <div class="footer-col">
+                <h5>Account</h5>
+                <a href="login.html">Log in</a>
+                <a href="register.html">Register</a>
+                <a href="jobs.html">QA Jobs</a>
+            </div>
+            <div class="footer-col footer-contact">
+                <h5>Contact</h5>
+                <p class="contact-name">Mr. Dnyaneshwar Ghate</p>
+                <p class="contact-role">Senior Automation Test Engineer</p>
+                <a href="tel:+919767101437" class="contact-line"><span class="ico">📞</span> +91 97671 01437</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2026 DGTechQA Community</span>
+            <span>build passing · v2.0</span>
+        </div>
+    </div>
+</footer>
+
+<script>
+function tick(){
+    const d = new Date();
+    document.getElementById('clock').textContent = d.toLocaleTimeString();
+}
+tick(); setInterval(tick, 1000);
+
+const toggle = document.getElementById('menuToggle');
+const menu = document.getElementById('navMenu');
+toggle.addEventListener('click', () => {
+    const isOpen = menu.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', isOpen);
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="DG Tech QA - India's Premier QA Automation Learning Hub" />
+<title>DG Tech QA Automation</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --surface2: #334155;
+    --border: #1e293b;
+    --accent: #06b6d4;
+    --accent2: #a855f7;
+    --accent3: #10b981;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --success: #22c55e;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { 
+    background: var(--bg); 
+    color: var(--text); 
+    font-family: 'Inter', sans-serif; 
+    line-height: 1.6;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── UTILITY ── */
+  .container { max-width: 1300px; margin: 0 auto; padding: 0 1.5rem; }
+  section { padding: 4rem 1.5rem; }
+  @media (max-width: 768px) { section { padding: 3rem 1.5rem; } }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 999;
+    background: rgba(15, 23, 42, 0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem 1.5rem;
+    height: 60px;
+    max-width: 1300px;
+    margin: 0 auto;
+  }
+  .logo {
+    font-weight: 800;
+    font-size: 1.5rem;
+    color: #fff;
+    text-decoration: none;
+    letter-spacing: -1px;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .logo span { color: var(--accent); }
+  .nav-links {
+    display: flex;
+    gap: 0.25rem;
+    list-style: none;
+    flex-wrap: wrap;
+  }
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 500;
+    padding: 0.4rem 0.85rem;
+    border-radius: 6px;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .nav-links a:hover, .nav-links a.active {
+    color: var(--accent);
+    background: rgba(6, 182, 212, 0.08);
+  }
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 4px;
+    background: none;
+    border: none;
+  }
+  .hamburger span {
+    width: 24px;
+    height: 2px;
+    background: var(--text);
+    border-radius: 2px;
+    transition: 0.3s;
+  }
+
+  /* ── HERO ── */
+  #home {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    padding-top: 60px;
+    background: var(--bg);
+  }
+  #bgCanvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    filter: brightness(0.8);
+  }
+  .hero-glow {
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(6, 182, 212, 0.1) 0%, transparent 70%);
+    top: 20%;
+    left: 50%;
+    transform: translateX(-50%);
+    pointer-events: none;
+  }
+  .hero-content {
+    text-align: center;
+    position: relative;
+    z-index: 1;
+    padding: 2rem 1rem;
+    width: 100%;
+    max-width: 1000px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  @media (max-width: 640px) {
+    .hero-content {
+      padding: 1.5rem 1rem;
+    }
+  }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(6, 182, 212, 0.08);
+    border: 1px solid rgba(6, 182, 212, 0.2);
+    border-radius: 100px;
+    padding: 0.35rem 0.75rem;
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--accent);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    word-break: break-word;
+  }
+  .hero-badge::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    animation: pulse 2s infinite;
+    flex-shrink: 0;
+  }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+  h1.hero-title {
+    font-size: clamp(1.8rem, 7vw, 4.5rem);
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.5px;
+    margin-bottom: 1.5rem;
+    word-wrap: break-word;
+  }
+  h1.hero-title .line1 { 
+    display: block; 
+    color: #fff;
+    word-break: break-word;
+  }
+  h1.hero-title .line2 {
+    display: block;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    word-break: break-word;
+  }
+  .hero-sub {
+    font-size: clamp(0.9rem, 3vw, 1rem);
+    color: var(--muted);
+    max-width: 90%;
+    margin: 0 auto 2rem;
+    line-height: 1.6;
+  }
+  .hero-actions {
+    display: flex;
+    gap: 0.75rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 3rem;
+    width: 100%;
+    padding: 0 0.5rem;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--accent), #0891b2);
+    color: #000;
+    font-weight: 700;
+    padding: 0.7rem 1.5rem;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: clamp(0.85rem, 2vw, 0.95rem);
+    border: none;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    white-space: nowrap;
+    min-width: 150px;
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 32px rgba(6, 182, 212, 0.3);
+  }
+  @media (max-width: 640px) {
+    .btn-primary {
+      min-width: 100%;
+      padding: 0.65rem 1.25rem;
+    }
+  }
+  .btn-ghost {
+    background: transparent;
+    color: var(--text);
+    font-weight: 600;
+    padding: 0.7rem 1.5rem;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: clamp(0.85rem, 2vw, 0.95rem);
+    border: 1px solid var(--border);
+    cursor: pointer;
+    transition: border-color 0.2s, color 0.2s;
+    white-space: nowrap;
+    min-width: 150px;
+  }
+  .btn-ghost:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  @media (max-width: 640px) {
+    .btn-ghost {
+      min-width: 100%;
+      padding: 0.65rem 1.25rem;
+    }
+  }
+  .tech-strip {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+    width: 100%;
+  }
+  .tech-pill {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: clamp(0.7rem, 2vw, 0.8rem);
+    font-weight: 600;
+    color: var(--muted);
+    letter-spacing: 0.3px;
+    white-space: nowrap;
+  }
+  .tech-pill .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 1rem;
+    margin-top: 3rem;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  @media (max-width: 640px) {
+    .stats-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.75rem;
+    }
+  }
+  .stat-card {
+    background: rgba(30, 41, 59, 0.6);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem 1rem;
+    text-align: center;
+    backdrop-filter: blur(10px);
+  }
+  @media (max-width: 640px) {
+    .stat-card {
+      padding: 1rem 0.75rem;
+    }
+  }
+  .stat-num {
+    font-size: clamp(1.5rem, 4vw, 2rem);
+    font-weight: 800;
+    color: var(--accent);
+    margin-bottom: 0.5rem;
+  }
+  .stat-label {
+    font-size: clamp(0.7rem, 2vw, 0.85rem);
+    color: var(--muted);
+  }
+
+  /* ── SECTIONS ── */
+  .section-label {
+    font-family: 'Fira Code', monospace;
+    font-size: 0.75rem;
+    color: var(--accent);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+  .section-title {
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    color: #fff;
+    margin-bottom: 1rem;
+  }
+  .section-sub {
+    color: var(--muted);
+    font-size: 1rem;
+    max-width: 600px;
+    line-height: 1.7;
+    margin-bottom: 3rem;
+  }
+
+  /* ── GRID CARDS ── */
+  .grid-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+  .card {
+    background: rgba(30, 41, 59, 0.5);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    transition: all 0.3s;
+  }
+  .card:hover {
+    border-color: var(--accent);
+    transform: translateY(-4px);
+    background: rgba(30, 41, 59, 0.8);
+  }
+  .card-icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+  }
+  .card h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+  }
+  .card-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .card-list li {
+    font-size: 0.85rem;
+    color: var(--muted);
+    padding-left: 1rem;
+    position: relative;
+  }
+  .card-list li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+  }
+  .card-badge {
+    display: inline-block;
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 0.3rem 0.6rem;
+    border-radius: 100px;
+    margin-top: 1rem;
+    background: rgba(6, 182, 212, 0.1);
+    color: var(--accent);
+    letter-spacing: 0.5px;
+  }
+
+  /* ── BLOG CARDS ── */
+  .blog-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+  .blog-card {
+    background: rgba(30, 41, 59, 0.5);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    flex-direction: column;
+  }
+  .blog-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent);
+    background: rgba(30, 41, 59, 0.8);
+  }
+  .blog-thumb {
+    height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    background: rgba(6, 182, 212, 0.1);
+  }
+  .blog-body {
+    padding: 1.25rem;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+  .blog-meta {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    margin-bottom: 0.75rem;
+    flex-wrap: wrap;
+  }
+  .blog-tag {
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 0.25rem 0.6rem;
+    border-radius: 100px;
+    background: rgba(6, 182, 212, 0.1);
+    color: var(--accent);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+  .blog-date {
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+  .blog-card h3 {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 0.5rem;
+    line-height: 1.4;
+    flex: 1;
+  }
+  .blog-card p {
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+  .blog-read {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--accent);
+    margin-top: 0.75rem;
+    display: inline-block;
+  }
+
+  /* ── FORM ── */
+  .form-wrap {
+    max-width: 800px;
+    margin: 0 auto;
+    background: rgba(30, 41, 59, 0.5);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2.5rem;
+  }
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+  @media (max-width: 640px) { .form-row { grid-template-columns: 1fr; } }
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    margin-bottom: 1rem;
+  }
+  .form-group label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--muted);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    background: rgba(15, 23, 42, 0.6);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--accent);
+  }
+  .form-group textarea {
+    resize: vertical;
+    min-height: 160px;
+  }
+  .submit-btn {
+    width: 100%;
+    background: linear-gradient(135deg, var(--accent), #0891b2);
+    color: #000;
+    font-weight: 700;
+    font-size: 1rem;
+    padding: 1rem;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: opacity 0.2s;
+    font-family: 'Inter', sans-serif;
+    letter-spacing: 0.5px;
+  }
+  .submit-btn:hover { opacity: 0.9; }
+  .success-msg {
+    display: none;
+    background: rgba(34, 197, 94, 0.1);
+    border: 1px solid rgba(34, 197, 94, 0.3);
+    border-radius: 8px;
+    padding: 1rem;
+    text-align: center;
+    color: var(--success);
+    font-weight: 600;
+    margin-top: 1rem;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: rgba(30, 41, 59, 0.5);
+    border-top: 1px solid var(--border);
+    padding: 3rem 1.5rem 1.5rem;
+  }
+  .footer-inner {
+    max-width: 1300px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+    gap: 3rem;
+    margin-bottom: 2rem;
+  }
+  @media (max-width: 1024px) { .footer-inner { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 640px) { .footer-inner { grid-template-columns: 1fr; } }
+  .footer-brand .logo {
+    display: block;
+    margin-bottom: 1rem;
+    font-size: 1.2rem;
+  }
+  .footer-brand p {
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+  .footer-col h4 {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+  .footer-col a {
+    display: block;
+    font-size: 0.82rem;
+    color: var(--muted);
+    text-decoration: none;
+    margin-bottom: 0.5rem;
+    transition: color 0.2s;
+    cursor: pointer;
+  }
+  .footer-col a:hover { color: var(--accent); }
+  .footer-bottom {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    font-size: 0.78rem;
+  }
+  .footer-bottom p { color: var(--muted); }
+
+  /* ── CONTACT CARD ── */
+  .contact-card {
+    background: rgba(6, 182, 212, 0.05);
+    border: 1px solid rgba(6, 182, 212, 0.2);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-top: 1.5rem;
+  }
+  .contact-card h4 {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+  .contact-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  .contact-row .ic {
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    min-width: 24px;
+  }
+  .contact-row strong {
+    color: var(--text);
+    font-weight: 600;
+  }
+  .contact-row a {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.2s;
+  }
+  .contact-row a:hover {
+    color: #fff;
+    text-decoration: underline;
+  }
+
+  /* ── MODAL ── */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.8);
+    z-index: 9999;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 1rem;
+    overflow-y: auto;
+  }
+  @media (min-width: 640px) {
+    .modal-overlay {
+      align-items: center;
+    }
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    max-width: 680px;
+    width: 100%;
+    padding: 2rem;
+    position: relative;
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+  .modal-close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: var(--border);
+    border: none;
+    color: var(--text);
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+  }
+  .modal-close:hover { background: var(--surface2); }
+  .modal h2 {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 0.5rem;
+  }
+  .modal .meta {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+    font-size: 0.85rem;
+  }
+  .modal p {
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.8;
+  }
+
+  /* ── PAGE SECTIONS ── */
+  .page-section { display: none; }
+  .page-section.active { display: block; }
+  #home.active { display: flex; }
+
+  /* ── MOBILE ── */
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .nav-links.mobile-open {
+      display: flex;
+      flex-direction: column;
+      position: absolute;
+      top: 60px;
+      left: 0;
+      right: 0;
+      background: var(--surface);
+      padding: 1rem;
+      gap: 0;
+      border-bottom: 1px solid var(--border);
+      z-index: 100;
+    }
+    .nav-links.mobile-open a {
+      padding: 0.75rem 1rem;
+      border-radius: 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .grid-cards { grid-template-columns: 1fr; }
+    .blog-grid { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═════════════════ NAVIGATION ═════════════════ -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="logo" onclick="showSection('home', event)">
+      <span>✨</span> DG Tech <span>QA</span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <a href="#" onclick="showSection('home', event)" class="active" id="nav-home">Home</a>
+      <a href="#" onclick="showSection('syllabus', event)" id="nav-syllabus">Syllabus</a>
+      <a href="#" onclick="showSection('languages', event)" id="nav-languages">Languages</a>
+      <a href="#" onclick="showSection('tools', event)" id="nav-tools">Tools</a>
+      <a href="#" onclick="showSection('blogs', event)" id="nav-blogs">Blogs</a>
+      <a href="#" onclick="showSection('post-blog', event)" id="nav-post-blog">Write</a>
+    </ul>
+    <button class="hamburger" onclick="toggleMobileMenu(event)">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ═════════════════ HOME ═════════════════ -->
+<div id="home" class="page-section active">
+  <canvas id="bgCanvas"></canvas>
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <div class="hero-badge">🚀 India's Premier QA Automation Learning Hub</div>
+    <h1 class="hero-title">
+      <span class="line1">Master QA</span>
+      <span class="line2">Automation Excellence</span>
+    </h1>
+    <p class="hero-sub">Learn Selenium, Playwright, Java & Python through real-world projects, industry blogs, and hands-on practice. From fundamentals to expert level.</p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="showSection('syllabus', event)">Explore Syllabus →</button>
+      <button class="btn-ghost" onclick="showSection('blogs', event)">Read Blogs</button>
+    </div>
+    <div class="tech-strip">
+      <span class="tech-pill"><span class="dot" style="background: #f59e0b;"></span>Java</span>
+      <span class="tech-pill"><span class="dot" style="background: #3b82f6;"></span>Python</span>
+      <span class="tech-pill"><span class="dot" style="background: #10b981;"></span>Selenium</span>
+      <span class="tech-pill"><span class="dot" style="background: #a855f7;"></span>Playwright</span>
+      <span class="tech-pill"><span class="dot" style="background: #f43f5e;"></span>TestNG/PyTest</span>
+      <span class="tech-pill"><span class="dot" style="background: #0ea5e9;"></span>CI/CD</span>
+    </div>
+  </div>
+
+  <div class="container" style="padding-top: 0; position: relative; z-index: 10;">
+    <div class="stats-grid">
+      <div class="stat-card"><div class="stat-num">50+</div><div class="stat-label">Modules</div></div>
+      <div class="stat-card"><div class="stat-num">4</div><div class="stat-label">Languages</div></div>
+      <div class="stat-card"><div class="stat-num">100+</div><div class="stat-label">Projects</div></div>
+      <div class="stat-card"><div class="stat-num">∞</div><div class="stat-label">Community</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═════════════════ SYLLABUS ═════════════════ -->
+<section id="syllabus" class="page-section">
+  <div class="container">
+    <p class="section-label">// curriculum</p>
+    <h2 class="section-title">Complete Syllabus</h2>
+    <p class="section-sub">A structured, industry-aligned curriculum from zero to automation expert.</p>
+    <div class="grid-cards">
+      <div class="card">
+        <div class="card-icon">📚</div>
+        <h3>QA Fundamentals</h3>
+        <ul class="card-list">
+          <li>STLC & Testing Lifecycle</li>
+          <li>Testing Types & Strategies</li>
+          <li>Bug Lifecycle Management</li>
+          <li>Test Case Design</li>
+          <li>Agile & Scrum</li>
+          <li>Test Planning</li>
+        </ul>
+        <span class="card-badge">FOUNDATION</span>
+      </div>
+      <div class="card">
+        <div class="card-icon">☕</div>
+        <h3>Java for Automation</h3>
+        <ul class="card-list">
+          <li>OOP Concepts</li>
+          <li>Collections & Generics</li>
+          <li>Exception Handling</li>
+          <li>File I/O & JSON</li>
+          <li>Maven & Build Tools</li>
+          <li>TestNG Framework</li>
+        </ul>
+        <span class="card-badge">JAVA</span>
+      </div>
+      <div class="card">
+        <div class="card-icon">🐍</div>
+        <h3>Python for Automation</h3>
+        <ul class="card-list">
+          <li>Python Basics</li>
+          <li>OOP in Python</li>
+          <li>PyTest Framework</li>
+          <li>Fixtures & Conftest</li>
+          <li>Data-Driven Testing</li>
+          <li>HTML & Allure Reports</li>
+        </ul>
+        <span class="card-badge">PYTHON</span>
+      </div>
+      <div class="card">
+        <div class="card-icon">🕸️</div>
+        <h3>Selenium WebDriver</h3>
+        <ul class="card-list">
+          <li>WebDriver Architecture</li>
+          <li>Locators & XPath</li>
+          <li>Web Actions</li>
+          <li>Waits & Sync</li>
+          <li>Page Object Model</li>
+          <li>Grid Testing</li>
+        </ul>
+        <span class="card-badge">SELENIUM</span>
+      </div>
+      <div class="card">
+        <div class="card-icon">🎭</div>
+        <h3>Playwright</h3>
+        <ul class="card-list">
+          <li>Setup & Config</li>
+          <li>Auto-Wait Mechanism</li>
+          <li>Multi-Browser Testing</li>
+          <li>Network Mocking</li>
+          <li>Test Runner</li>
+          <li>Debugging Tools</li>
+        </ul>
+        <span class="card-badge">PLAYWRIGHT</span>
+      </div>
+      <div class="card">
+        <div class="card-icon">🔗</div>
+        <h3>API Testing</h3>
+        <ul class="card-list">
+          <li>REST Concepts</li>
+          <li>Postman & Newman</li>
+          <li>Rest Assured</li>
+          <li>Requests Library</li>
+          <li>Schema Validation</li>
+          <li>Authentication</li>
+        </ul>
+        <span class="card-badge">API</span>
+      </div>
+      <div class="card">
+        <div class="card-icon">🔄</div>
+        <h3>CI/CD & DevOps</h3>
+        <ul class="card-list">
+          <li>Git Workflows</li>
+          <li>Jenkins Pipelines</li>
+          <li>GitHub Actions</li>
+          <li>Docker Containers</li>
+          <li>Allure Reports</li>
+          <li>Notifications</li>
+        </ul>
+        <span class="card-badge">DEVOPS</span>
+      </div>
+      <div class="card">
+        <div class="card-icon">🏆</div>
+        <h3>Advanced Concepts</h3>
+        <ul class="card-list">
+          <li>BDD & Cucumber</li>
+          <li>Mobile Testing</li>
+          <li>Performance Testing</li>
+          <li>Security Testing</li>
+          <li>Design Patterns</li>
+          <li>Capstone Project</li>
+        </ul>
+        <span class="card-badge">ADVANCED</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════════ LANGUAGES ═════════════════ -->
+<section id="languages" class="page-section">
+  <div class="container">
+    <p class="section-label">// programming</p>
+    <h2 class="section-title">Programming Languages</h2>
+    <p class="section-sub">Deep-dive into Java and Python — the two dominant languages in QA automation.</p>
+    <div class="grid-cards">
+      <div class="card">
+        <div class="card-icon">☕</div>
+        <h3>Java</h3>
+        <p style="color: var(--muted); font-size: 0.9rem; margin-bottom: 1rem;">Enterprise-grade automation</p>
+        <ul class="card-list">
+          <li>Object-Oriented Programming</li>
+          <li>Collections & Data Structures</li>
+          <li>Exception Handling</li>
+          <li>Java 8+ Features</li>
+          <li>TestNG Framework</li>
+          <li>Maven & Gradle</li>
+          <li>Reporting & Allure</li>
+          <li>Design Patterns</li>
+        </ul>
+        <span class="card-badge" style="background: rgba(245, 158, 11, 0.1); color: #f59e0b;">INTERMEDIATE</span>
+      </div>
+      <div class="card">
+        <div class="card-icon">🐍</div>
+        <h3>Python</h3>
+        <p style="color: var(--muted); font-size: 0.9rem; margin-bottom: 1rem;">Rapid, readable automation</p>
+        <ul class="card-list">
+          <li>Fundamentals & Syntax</li>
+          <li>Data Structures</li>
+          <li>File Handling</li>
+          <li>PyTest Framework</li>
+          <li>unittest Module</li>
+          <li>Requests Library</li>
+          <li>HTML & Allure Reports</li>
+          <li>Virtual Environments</li>
+        </ul>
+        <span class="card-badge" style="background: rgba(59, 130, 246, 0.1); color: #3b82f6;">BEGINNER FRIENDLY</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════════ TOOLS ═════════════════ -->
+<section id="tools" class="page-section">
+  <div class="container">
+    <p class="section-label">// automation tools</p>
+    <h2 class="section-title">Tools & Frameworks</h2>
+    <p class="section-sub">Industry-standard automation tools covered in depth.</p>
+    <div class="grid-cards">
+      <div class="card">
+        <div class="card-icon">🕸️</div>
+        <h3>Selenium</h3>
+        <p style="color: var(--muted); font-size: 0.9rem; margin-bottom: 1rem;">The classic web automation tool</p>
+        <ul class="card-list">
+          <li>WebDriver Setup</li>
+          <li>Locator Strategies</li>
+          <li>Handling Complex Elements</li>
+          <li>Waits & Synchronization</li>
+          <li>Actions Class</li>
+          <li>Page Object Model</li>
+          <li>Selenium Grid</li>
+          <li>Cross-Browser Testing</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-icon">🎭</div>
+        <h3>Playwright</h3>
+        <p style="color: var(--muted); font-size: 0.9rem; margin-bottom: 1rem;">Modern, fast, reliable testing</p>
+        <ul class="card-list">
+          <li>Installation & Setup</li>
+          <li>Test Runner</li>
+          <li>Auto-Waiting</li>
+          <li>Web-First Assertions</li>
+          <li>Network Interception</li>
+          <li>Multi-Browser Support</li>
+          <li>Mobile Emulation</li>
+          <li>Trace Viewer</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-icon">🔗</div>
+        <h3>Rest Assured</h3>
+        <p style="color: var(--muted); font-size: 0.9rem; margin-bottom: 1rem;">Java API testing library</p>
+        <ul class="card-list">
+          <li>GET, POST, PUT, DELETE</li>
+          <li>Parameter Handling</li>
+          <li>Response Validation</li>
+          <li>Authentication Methods</li>
+          <li>Schema Validation</li>
+          <li>Serialization</li>
+          <li>TestNG Integration</li>
+          <li>Data-Driven Tests</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-icon">⚙️</div>
+        <h3>CI/CD Stack</h3>
+        <p style="color: var(--muted); font-size: 0.9rem; margin-bottom: 1rem;">Jenkins · GitHub Actions · Docker</p>
+        <ul class="card-list">
+          <li>Jenkins Pipelines</li>
+          <li>GitHub Actions</li>
+          <li>Docker Containers</li>
+          <li>Git Strategies</li>
+          <li>Selenium Grid</li>
+          <li>Allure Reports</li>
+          <li>Slack & Email</li>
+          <li>Artifact Publishing</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════════ BLOGS ═════════════════ -->
+<section id="blogs" class="page-section">
+  <div class="container">
+    <p class="section-label">// knowledge base</p>
+    <h2 class="section-title">QA Automation Blogs</h2>
+    <p class="section-sub">Expert articles and tutorials from the community.</p>
+    <div class="blog-grid" id="blogGrid"></div>
+  </div>
+</section>
+
+<!-- ═════════════════ POST BLOG ═════════════════ -->
+<section id="post-blog" class="page-section">
+  <div class="container">
+    <p class="section-label">// contribute</p>
+    <h2 class="section-title">Post a Blog</h2>
+    <p class="section-sub">Share your QA knowledge with the community instantly.</p>
+    <div class="form-wrap">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Author Name</label>
+          <input type="text" id="authorName" placeholder="Your full name"/>
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="authorEmail" placeholder="your@email.com"/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Blog Title</label>
+        <input type="text" id="blogTitle" placeholder="e.g. Top 10 Selenium Best Practices"/>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Category</label>
+          <select id="blogTag">
+            <option value="Selenium">Selenium</option>
+            <option value="Playwright">Playwright</option>
+            <option value="Java">Java</option>
+            <option value="Python">Python</option>
+            <option value="API Testing">API Testing</option>
+            <option value="CI/CD">CI/CD</option>
+            <option value="QA Tips">QA Tips</option>
+            <option value="Interview">Interview</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Reading Time (mins)</label>
+          <input type="number" id="readTime" placeholder="5" min="1" max="60"/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Blog Content</label>
+        <textarea id="blogContent" placeholder="Write your blog content..."></textarea>
+      </div>
+      <button class="submit-btn" onclick="submitBlog()">🚀 Publish Blog</button>
+      <div class="success-msg" id="successMsg">✅ Blog published successfully!</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════════ FOOTER ═════════════════ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a href="#" class="logo" onclick="showSection('home', event)">✨ DG Tech <span style="color: var(--accent);">QA</span></a>
+      <p>India's dedicated QA Automation learning platform. Upskill with Java, Python, Selenium & Playwright — from beginner to pro.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Learn</h4>
+      <a onclick="showSection('syllabus', event)">Syllabus</a>
+      <a onclick="showSection('languages', event)">Languages</a>
+      <a onclick="showSection('tools', event)">Tools</a>
+      <a onclick="showSection('blogs', event)">Blogs</a>
+    </div>
+    <div class="footer-col">
+      <h4>Resources</h4>
+      <a onclick="showSection('blogs', event)">Blogs</a>
+      <a onclick="showSection('post-blog', event)">Write Blog</a>
+      <a onclick="showSection('tools', event)">Code Snippets</a>
+    </div>
+    <div class="footer-col">
+      <h4>Topics</h4>
+      <a onclick="showSection('tools', event)">API Testing</a>
+      <a onclick="showSection('tools', event)">CI/CD</a>
+      <a onclick="showSection('syllabus', event)">Frameworks</a>
+      <a onclick="showSection('post-blog', event)">Interview Prep</a>
+    </div>
+    <div class="footer-col">
+      <div class="contact-card">
+        <h4>Contact</h4>
+        <div class="contact-row">
+          <span class="ic">👤</span>
+          <span><strong>Dnyaneshwar Ghate</strong></span>
+        </div>
+        <div class="contact-row">
+          <span class="ic">💼</span>
+          <span>Senior Automation Test Engineer</span>
+        </div>
+        <div class="contact-row">
+          <span class="ic">📱</span>
+          <a href="tel:+919767101438">+91 97671 01438</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 DG Tech QA Automation. Built for QA Engineers, by QA Engineers.</p>
+    <p style="color: var(--accent); font-family: 'Fira Code', monospace;">Test Early. Test Often. Test Smart.</p>
+  </div>
+</footer>
+
+<!-- ═════════════════ MODAL ═════════════════ -->
+<div class="modal-overlay" id="codeModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <h2 id="modalTitle"></h2>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+const defaultBlogs = [
+  {id:1, title:"Getting Started with Selenium 4 WebDriver in Java", tag:"Selenium", author:"DG Tech Team", date:"Jan 12, 2025", readTime:7, emoji:"🕸️", content:"Selenium 4 introduced a revamped architecture with W3C compliance and CDP support. In this guide, we walk through setting up your first Java + Selenium 4 project with Maven, configuring ChromeDriver, and writing your first test with TestNG."},
+  {id:2, title:"Playwright vs Selenium: Which Should You Choose in 2025?", tag:"Playwright", author:"Priya Sharma", date:"Feb 3, 2025", readTime:9, emoji:"🎭", content:"Both Selenium and Playwright are excellent tools, but they shine in different scenarios. Playwright's auto-wait mechanism eliminates flaky tests, while Selenium Grid remains the gold standard for distributed testing."},
+  {id:3, title:"Python PyTest Fixtures: The Complete Guide", tag:"Python", author:"Arjun Desai", date:"Feb 20, 2025", readTime:6, emoji:"🐍", content:"PyTest fixtures are one of Python's most powerful testing features. They enable dependency injection, promote code reuse, and allow fine-grained scope control. This post covers conftest.py patterns and fixture parametrization."},
+  {id:4, title:"Page Object Model: Build Scalable Selenium Frameworks", tag:"Java", author:"DG Tech Team", date:"Mar 5, 2025", readTime:8, emoji:"☕", content:"The Page Object Model is the most widely adopted design pattern in Selenium automation. It separates test logic from UI locators, making your framework maintainable as the application evolves."},
+  {id:5, title:"Playwright Network Interception & API Mocking", tag:"Playwright", author:"Meera Joshi", date:"Mar 22, 2025", readTime:5, emoji:"🌐", content:"One of Playwright's killer features is the ability to intercept and mock network requests. This means you can test your UI against mocked backends and speed up tests by bypassing slow APIs."},
+  {id:6, title:"Top 20 QA Automation Interview Questions (2025)", tag:"Interview", author:"DG Tech Team", date:"Apr 10, 2025", readTime:12, emoji:"🎯", content:"Cracking a QA Automation interview requires depth across core concepts and framework design. This comprehensive guide covers the top 20 questions with model answers."},
+];
+
+let blogs = [...defaultBlogs];
+
+function renderBlogs() {
+  const grid = document.getElementById('blogGrid');
+  grid.innerHTML = blogs.map(b => `
+    <div class="blog-card" onclick="openBlogModal(${b.id})">
+      <div class="blog-thumb">${b.emoji}</div>
+      <div class="blog-body">
+        <div class="blog-meta">
+          <span class="blog-tag">${b.tag}</span>
+          <span class="blog-date">${b.date}</span>
+        </div>
+        <h3>${b.title}</h3>
+        <p>${b.content.substring(0, 100)}...</p>
+        <span class="blog-read">${b.readTime} min read →</span>
+      </div>
+    </div>
+  `).join('');
+}
+
+function openBlogModal(id) {
+  const b = blogs.find(x => x.id === id);
+  if (!b) return;
+  document.getElementById('modalTitle').textContent = b.title;
+  document.getElementById('modalBody').innerHTML = `
+    <div class="meta">
+      <span class="blog-tag">${b.tag}</span>
+      <span class="blog-date">${b.date} · by ${b.author} · ${b.readTime} min</span>
+    </div>
+    <p>${b.content}</p>
+  `;
+  document.getElementById('codeModal').classList.add('open');
+}
+
+function closeModal() {
+  document.getElementById('codeModal').classList.remove('open');
+}
+
+document.getElementById('codeModal').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
+
+const sections = ['home', 'syllabus', 'languages', 'tools', 'blogs', 'post-blog'];
+
+function showSection(id, event) {
+  if (event) event.preventDefault();
+  sections.forEach(s => {
+    document.getElementById(s).classList.remove('active');
+    const nav = document.getElementById('nav-' + s);
+    if (nav) nav.classList.remove('active');
+  });
+  document.getElementById(id).classList.add('active');
+  const nav = document.getElementById('nav-' + id);
+  if (nav) nav.classList.add('active');
+  if (id === 'blogs') renderBlogs();
+  
+  // Smooth scroll to the clicked section
+  setTimeout(() => {
+    const element = document.getElementById(id);
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }, 50);
+  
+  document.getElementById('navLinks').classList.remove('mobile-open');
+}
+
+function toggleMobileMenu(event) {
+  event.preventDefault();
+  document.getElementById('navLinks').classList.toggle('mobile-open');
+}
+
+function submitBlog() {
+  const title = document.getElementById('blogTitle').value.trim();
+  const author = document.getElementById('authorName').value.trim();
+  const tag = document.getElementById('blogTag').value;
+  const content = document.getElementById('blogContent').value.trim();
+  const readTime = parseInt(document.getElementById('readTime').value) || 5;
+  
+  if (!title || !author || !content) {
+    alert('Please fill in all required fields');
+    return;
+  }
+
+  const emojiMap = {
+    Selenium: '🕸️', Playwright: '🎭', Java: '☕', Python: '🐍',
+    'API Testing': '🔗', 'CI/CD': '⚙️', 'QA Tips': '💡', 'Interview': '🎯'
+  };
+  const now = new Date();
+  const dateStr = now.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+
+  blogs.unshift({
+    id: Date.now(),
+    title, author, tag, date: dateStr, readTime,
+    emoji: emojiMap[tag] || '📝',
+    content
+  });
+
+  document.getElementById('blogTitle').value = '';
+  document.getElementById('authorName').value = '';
+  document.getElementById('authorEmail').value = '';
+  document.getElementById('blogContent').value = '';
+  document.getElementById('readTime').value = '';
+
+  const msg = document.getElementById('successMsg');
+  msg.style.display = 'block';
+  setTimeout(() => {
+    msg.style.display = 'none';
+    showSection('blogs');
+  }, 2000);
+}
+
+// Background canvas animation
+(function() {
+  const canvas = document.getElementById('bgCanvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  let W, H, nodes = [], frame = 0;
+
+  function resize() {
+    W = canvas.width = canvas.offsetWidth;
+    H = canvas.height = canvas.offsetHeight;
+    initNodes();
+  }
+
+  function initNodes() {
+    nodes = [];
+    const count = Math.floor((W * H) / 12000);
+    for (let i = 0; i < count; i++) {
+      nodes.push({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        z: Math.random() * 2 + 0.3,
+        vx: (Math.random() - 0.5) * 0.3,
+        vy: (Math.random() - 0.5) * 0.3,
+        r: Math.random() * 1.5 + 0.8,
+        color: Math.random() < 0.5 ? '6,182,212' : '168,85,247'
+      });
+    }
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    const grad = ctx.createRadialGradient(W / 2, H / 2, 0, W / 2, H / 2, Math.max(W, H) * 0.7);
+    grad.addColorStop(0, 'rgba(30, 41, 59, 0.5)');
+    grad.addColorStop(1, 'rgba(15, 23, 42, 0.8)');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, W, H);
+
+    nodes.forEach(n => {
+      const glow = ctx.createRadialGradient(n.x, n.y, 0, n.x, n.y, n.r * 5 * n.z);
+      glow.addColorStop(0, `rgba(${n.color},${0.2 * n.z})`);
+      glow.addColorStop(1, `rgba(${n.color},0)`);
+      ctx.fillStyle = glow;
+      ctx.beginPath();
+      ctx.arc(n.x, n.y, n.r * 5 * n.z, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = `rgba(${n.color},${0.6 * n.z})`;
+      ctx.beginPath();
+      ctx.arc(n.x, n.y, n.r * n.z, 0, Math.PI * 2);
+      ctx.fill();
+
+      n.x += n.vx * n.z;
+      n.y += n.vy * n.z;
+      if (n.x < -10) n.x = W + 10;
+      if (n.x > W + 10) n.x = -10;
+      if (n.y < -10) n.y = H + 10;
+      if (n.y > H + 10) n.y = -10;
+    });
+
+    frame++;
+    requestAnimationFrame(draw);
+  }
+
+  resize();
+  window.addEventListener('resize', resize);
+  draw();
+})();
+
+// Initialize
+renderBlogs();
+</script>
+
+</body>
+</html>

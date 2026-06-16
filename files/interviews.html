@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interview Questions — DGTechQA</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="statusbar">
+    <div class="container">
+        <div class="status-left">
+            <span class="status-item"><span class="dot"></span> All systems operational</span>
+            <span class="status-item hide-mobile"><span class="dot"></span> 1,248 testers online</span>
+            <span class="status-item hide-mobile"><span class="dot amber"></span> 6 jobs added today</span>
+        </div>
+        <div class="status-item" id="clock">--:--:--</div>
+    </div>
+</div>
+
+<nav class="navbar">
+    <div class="container">
+        <a href="index.html" class="logo"><span class="bracket">&lt;</span>DGTechQA<span class="bracket">/&gt;</span></a>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+
+        <ul class="menu" id="navMenu">
+            <li><a href="index.html" ><span class="ico">🏠</span>Home</a></li>
+            <li><a href="discussions.html" ><span class="ico">👨‍💻</span>Discussions</a></li>
+            <li><a href="interviews.html" class="active"><span class="ico">🎯</span>Interview Qs</a></li>
+            <li><a href="jobs.html" ><span class="ico">💼</span>Jobs</a></li>
+            <li><a href="automation.html" ><span class="ico">🤖</span>Automation</a></li>
+            <li><a href="api-testing.html" ><span class="ico">🔗</span>API Testing</a></li>
+            <li><a href="performance.html" ><span class="ico">☁️</span>Performance</a></li>
+            <li><a href="blogs.html" ><span class="ico">📚</span>Blogs</a></li>
+        </ul>
+
+        <div class="auth-buttons">
+            <a href="login.html" class="login-btn">Log in</a>
+            <a href="register.html" class="register-btn">Register</a>
+        </div>
+    </div>
+</nav>
+
+<div class="page-header">
+    <div class="container">
+        <div class="page-header-top">
+            <div class="page-title-row">
+                <div class="page-icon-badge">🎯</div>
+                <div>
+                    <h1>Interview Questions</h1>
+                    <p class="page-sub">Latest Selenium, API, Playwright, Cypress and Manual Testing interview questions, updated weekly.</p>
+                </div>
+            </div>
+            <div class="page-stats">
+                <div><div class="stat-num">3,400+</div><div class="stat-label">questions</div></div>
+                <div><div class="stat-num">12</div><div class="stat-label">categories</div></div>
+                <div><div class="stat-num">2h</div><div class="stat-label">last updated</div></div>
+            </div>
+        </div>
+        <div class="filter-row">
+            <span class="chip active">All</span>
+            <span class="chip">Manual Testing</span>
+            <span class="chip">Selenium</span>
+            <span class="chip">Playwright</span>
+            <span class="chip">API</span>
+            <span class="chip">SQL</span>
+            <span class="chip">Behavioral</span>
+        </div>
+    </div>
+</div>
+
+<section class="section">
+    <div class="container">
+        <div class="feed">
+
+            <div class="feed-row">
+                <span class="feed-tag tag-green">SELENIUM</span>
+                <div class="feed-body">
+                    <h4>What is StaleElementReferenceException and how do you handle it?</h4>
+                    <p>Asked at: mid-to-senior automation rounds. Covers DOM re-rendering and retry strategies.</p>
+                </div>
+                <div class="feed-meta">★ top asked</div>
+            </div>
+
+            <div class="feed-row">
+                <span class="feed-tag tag-green">SELENIUM</span>
+                <div class="feed-body">
+                    <h4>Explain the difference between implicit and explicit waits.</h4>
+                    <p>Asked at: entry-level rounds. Tests fundamental understanding of synchronization.</p>
+                </div>
+                <div class="feed-meta">very common</div>
+            </div>
+
+            <div class="feed-row">
+                <span class="feed-tag tag-amber">API</span>
+                <div class="feed-body">
+                    <h4>How do you validate a JSON schema in REST Assured?</h4>
+                    <p>Asked at: API automation rounds. Covers schema validators and response matchers.</p>
+                </div>
+                <div class="feed-meta">common</div>
+            </div>
+
+            <div class="feed-row">
+                <span class="feed-tag tag-blue">MANUAL</span>
+                <div class="feed-body">
+                    <h4>What's the difference between smoke testing and sanity testing?</h4>
+                    <p>Asked at: junior QA rounds. Foundational test-type distinction question.</p>
+                </div>
+                <div class="feed-meta">very common</div>
+            </div>
+
+            <div class="feed-row">
+                <span class="feed-tag tag-green">PLAYWRIGHT</span>
+                <div class="feed-body">
+                    <h4>How does Playwright's auto-wait differ from Selenium's explicit waits?</h4>
+                    <p>Asked at: modern automation rounds. Tests understanding of actionability checks.</p>
+                </div>
+                <div class="feed-meta">trending</div>
+            </div>
+
+            <div class="feed-row">
+                <span class="feed-tag tag-blue">SQL</span>
+                <div class="feed-body">
+                    <h4>Write a query to find duplicate records in a test results table.</h4>
+                    <p>Asked at: QA + data validation rounds. Covers GROUP BY and HAVING clauses.</p>
+                </div>
+                <div class="feed-meta">common</div>
+            </div>
+
+            <div class="feed-row">
+                <span class="feed-tag tag-blue">BEHAVIORAL</span>
+                <div class="feed-body">
+                    <h4>Tell me about a critical bug you found close to a release deadline.</h4>
+                    <p>Asked at: all levels. Evaluates judgment, communication, and risk assessment.</p>
+                </div>
+                <div class="feed-meta">very common</div>
+            </div>
+
+            <div class="feed-row">
+                <span class="feed-tag tag-amber">API</span>
+                <div class="feed-body">
+                    <h4>How would you test an API that depends on a third-party service?</h4>
+                    <p>Asked at: senior rounds. Covers mocking, stubbing and contract testing.</p>
+                </div>
+                <div class="feed-meta">common</div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="index.html" class="logo"><span class="bracket">&lt;</span>DGTechQA<span class="bracket">/&gt;</span></a>
+                <p>A community dashboard for QA engineers — interview prep, automation knowledge, job openings and honest tester discussions.</p>
+            </div>
+            <div class="footer-col">
+                <h5>Community</h5>
+                <a href="discussions.html">Discussions</a>
+                <a href="interviews.html">Interview Questions</a>
+                <a href="blogs.html">QA Blogs</a>
+            </div>
+            <div class="footer-col">
+                <h5>Testing</h5>
+                <a href="automation.html">Automation</a>
+                <a href="api-testing.html">API Testing</a>
+                <a href="performance.html">Performance</a>
+            </div>
+            <div class="footer-col">
+                <h5>Account</h5>
+                <a href="login.html">Log in</a>
+                <a href="register.html">Register</a>
+                <a href="jobs.html">QA Jobs</a>
+            </div>
+            <div class="footer-col footer-contact">
+                <h5>Contact</h5>
+                <p class="contact-name">Mr. Dnyaneshwar Ghate</p>
+                <p class="contact-role">Senior Automation Test Engineer</p>
+                <a href="tel:+919767101437" class="contact-line"><span class="ico">📞</span> +91 97671 01437</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2026 DGTechQA Community</span>
+            <span>build passing · v2.0</span>
+        </div>
+    </div>
+</footer>
+
+<script>
+function tick(){
+    const d = new Date();
+    document.getElementById('clock').textContent = d.toLocaleTimeString();
+}
+tick(); setInterval(tick, 1000);
+
+const toggle = document.getElementById('menuToggle');
+const menu = document.getElementById('navMenu');
+toggle.addEventListener('click', () => {
+    const isOpen = menu.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', isOpen);
+});
+</script>
+
+</body>
+</html>

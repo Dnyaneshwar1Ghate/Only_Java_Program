@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Log in — DGTechQA</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="container">
+        <a href="index.html" class="logo"><span class="bracket">&lt;</span>DGTechQA<span class="bracket">/&gt;</span></a>
+        <div class="auth-buttons">
+            <a href="register.html" class="register-btn">Register</a>
+        </div>
+    </div>
+</nav>
+
+<div class="form-shell">
+    <div class="form-container">
+        <div class="form-header">
+            <span class="terminal-dot red"></span><span class="terminal-dot amber"></span><span class="terminal-dot green"></span>
+            <span class="terminal-title">login.sh</span>
+        </div>
+        <div class="form-body">
+            <h2>Welcome back</h2>
+            <p class="form-sub">Log in to continue to your tester dashboard.</p>
+
+            <form id="loginForm" novalidate>
+
+                <div class="field" id="emailField">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" placeholder="you@example.com" autocomplete="email" required>
+                    <span class="field-error">Enter a valid email address.</span>
+                </div>
+
+                <div class="field" id="passwordField">
+                    <label for="password">Password</label>
+                    <div class="pass-toggle-wrap">
+                        <input type="password" id="password" placeholder="Your password" autocomplete="current-password" required>
+                        <button type="button" class="pass-toggle" id="togglePass">SHOW</button>
+                    </div>
+                    <span class="field-error">Incorrect email or password.</span>
+                </div>
+
+                <button type="submit" id="submitBtn">Log in</button>
+
+                <div class="form-toast" id="formToast"></div>
+            </form>
+
+            <div class="form-footer-link">
+                New here? <a href="register.html">Create an account</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+const form = document.getElementById("loginForm");
+const submitBtn = document.getElementById("submitBtn");
+const toast = document.getElementById("formToast");
+
+const togglePass = document.getElementById("togglePass");
+const passwordInput = document.getElementById("password");
+togglePass.addEventListener("click", () => {
+    const isPwd = passwordInput.type === "password";
+    passwordInput.type = isPwd ? "text" : "password";
+    togglePass.textContent = isPwd ? "HIDE" : "SHOW";
+});
+
+function setError(fieldId, show){
+    document.getElementById(fieldId).classList.toggle("has-error", show);
+}
+
+function showToast(message, isError){
+    toast.textContent = message;
+    toast.className = "form-toast show " + (isError ? "err" : "ok");
+}
+
+form.addEventListener("submit", function(e){
+    e.preventDefault();
+
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+
+    setError("emailField", false);
+    setError("passwordField", false);
+
+    const users = JSON.parse(localStorage.getItem("users")) || [];
+    const found = users.find(u => u.email.toLowerCase() === email.toLowerCase() && u.password === password);
+
+    if(found){
+        localStorage.setItem("currentUser", JSON.stringify(found));
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Logging in...";
+        showToast("Login successful — redirecting...", false);
+        setTimeout(() => { window.location = "index.html"; }, 800);
+    } else {
+        setError("passwordField", true);
+        showToast("Invalid email or password. Please try again.", true);
+    }
+});
+</script>
+
+</body>
+</html>

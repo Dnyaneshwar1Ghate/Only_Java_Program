@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DGTechQA - Automation Testing Guidance & Interview Preparation</title>
+
+<meta name="description" content="DGTechQA provides Automation Testing Guidance, Selenium, Playwright, Cypress, API Testing, Performance Testing, Interview Preparation, Testing Blogs, and QA Career Roadmaps.">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:#f5f7fb;
+color:#333;
+}
+
+.container{
+width:90%;
+max-width:1200px;
+margin:auto;
+}
+
+/* Header */
+
+header{
+background:#0f172a;
+color:#fff;
+position:sticky;
+top:0;
+z-index:1000;
+}
+
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 0;
+}
+
+.logo{
+font-size:28px;
+font-weight:700;
+color:#38bdf8;
+}
+
+.menu{
+display:flex;
+gap:20px;
+}
+
+.menu a{
+color:white;
+text-decoration:none;
+font-weight:500;
+}
+
+.menu a:hover{
+color:#38bdf8;
+}
+
+/* Hero */
+
+.hero{
+background:linear-gradient(135deg,#0f172a,#1e3a8a);
+color:white;
+padding:100px 20px;
+text-align:center;
+}
+
+.hero h1{
+font-size:3rem;
+margin-bottom:20px;
+}
+
+.hero p{
+font-size:1.2rem;
+max-width:800px;
+margin:auto;
+margin-bottom:30px;
+}
+
+.btn{
+display:inline-block;
+padding:14px 30px;
+background:#38bdf8;
+color:white;
+border-radius:8px;
+text-decoration:none;
+font-weight:600;
+}
+
+/* Section */
+
+section{
+padding:70px 0;
+}
+
+.section-title{
+text-align:center;
+font-size:2.2rem;
+margin-bottom:50px;
+color:#0f172a;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+}
+
+.card{
+background:white;
+padding:25px;
+border-radius:15px;
+box-shadow:0 5px 20px rgba(0,0,0,.08);
+transition:.3s;
+}
+
+.card:hover{
+transform:translateY(-8px);
+}
+
+.card h3{
+margin-bottom:15px;
+color:#2563eb;
+}
+
+/* Syllabus */
+
+.timeline{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:25px;
+}
+
+.timeline-box{
+background:white;
+padding:25px;
+border-left:5px solid #2563eb;
+border-radius:10px;
+box-shadow:0 5px 15px rgba(0,0,0,.08);
+}
+
+.timeline-box h3{
+margin-bottom:10px;
+}
+
+/* Blog */
+
+.blog-card img{
+width:100%;
+border-radius:10px;
+margin-bottom:15px;
+}
+
+.blog-card h4{
+margin-bottom:10px;
+}
+
+/* CTA */
+
+.cta{
+background:#1e3a8a;
+color:white;
+text-align:center;
+padding:80px 20px;
+}
+
+.cta h2{
+font-size:2.5rem;
+margin-bottom:20px;
+}
+
+/* Footer */
+
+footer{
+background:#0f172a;
+color:white;
+padding:40px 0;
+text-align:center;
+}
+
+/* Mobile */
+
+@media(max-width:768px){
+
+.hero h1{
+font-size:2.2rem;
+}
+
+.menu{
+display:none;
+}
+
+}
+
+</style>
+</head>
+<body>
+
+<header>
+<div class="container">
+<nav>
+<div class="logo">DG Tech QA</div>
+
+<div class="menu">
+<a href="#tools">Tools</a>
+<a href="#syllabus">Syllabus</a>
+<a href="#interview">Interview</a>
+<a href="#blogs">Blogs</a>
+<a href="#contact">Contact</a>
+</div>
+</nav>
+</div>
+</header>
+
+<!-- Hero -->
+
+<section class="hero">
+
+<h1>Automation Testing Guidance & QA Career Growth</h1>
+
+<p>
+Master Selenium, Playwright, Cypress, API Testing, Performance Testing,
+CI/CD, Framework Design, Interview Preparation, Real-Time Projects and
+QA Career Roadmaps with DGTechQA.
+</p>
+
+<a href="#syllabus" class="btn">Start Learning</a>
+
+</section>
+
+<!-- Tools -->
+
+<section id="tools">
+
+<div class="container">
+
+<h2 class="section-title">Automation Testing Tools & Technologies</h2>
+
+<div class="grid">
+
+<div class="card">
+<h3>Selenium WebDriver</h3>
+<p>Industry leading browser automation framework for web application testing.</p>
+</div>
+
+<div class="card">
+<h3>Playwright</h3>
+<p>Modern automation framework supporting Chromium, Firefox and WebKit.</p>
+</div>
+
+<div class="card">
+<h3>Cypress</h3>
+<p>Fast JavaScript based end-to-end testing framework.</p>
+</div>
+
+<div class="card">
+<h3>Appium</h3>
+<p>Mobile automation testing for Android and iOS applications.</p>
+</div>
+
+<div class="card">
+<h3>Postman</h3>
+<p>API testing, collections, automation and monitoring.</p>
+</div>
+
+<div class="card">
+<h3>Rest Assured</h3>
+<p>Java based API automation framework for REST services.</p>
+</div>
+
+<div class="card">
+<h3>JMeter</h3>
+<p>Performance, load and stress testing tool.</p>
+</div>
+
+<div class="card">
+<h3>Git & GitHub</h3>
+<p>Version control and collaborative QA automation projects.</p>
+</div>
+
+<div class="card">
+<h3>Jenkins</h3>
+<p>Continuous Integration and Continuous Deployment pipelines.</p>
+</div>
+
+<div class="card">
+<h3>Docker</h3>
+<p>Containerized automation testing execution environments.</p>
+</div>
+
+<div class="card">
+<h3>Java</h3>
+<p>Most popular programming language for test automation.</p>
+</div>
+
+<div class="card">
+<h3>SQL</h3>
+<p>Database validation and backend testing.</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- Syllabus -->
+
+<section id="syllabus">
+
+<div class="container">
+
+<h2 class="section-title">Complete QA Automation Syllabus</h2>
+
+<div class="timeline">
+
+<div class="timeline-box">
+<h3>Module 1 - Manual Testing</h3>
+<ul>
+<li>SDLC</li>
+<li>STLC</li>
+<li>Test Case Design</li>
+<li>Bug Life Cycle</li>
+<li>Agile Testing</li>
+<li>JIRA</li>
+</ul>
+</div>
+
+<div class="timeline-box">
+<h3>Module 2 - Core Java</h3>
+<ul>
+<li>OOP Concepts</li>
+<li>Collections</li>
+<li>Exception Handling</li>
+<li>Strings</li>
+<li>File Handling</li>
+<li>Java 8 Features</li>
+</ul>
+</div>
+
+<div class="timeline-box">
+<h3>Module 3 - Selenium</h3>
+<ul>
+<li>Locators</li>
+<li>WebDriver</li>
+<li>Waits</li>
+<li>Frames</li>
+<li>Windows</li>
+<li>Actions Class</li>
+</ul>
+</div>
+
+<div class="timeline-box">
+<h3>Module 4 - TestNG</h3>
+<ul>
+<li>Annotations</li>
+<li>Assertions</li>
+<li>Data Providers</li>
+<li>Parallel Execution</li>
+<li>Reports</li>
+</ul>
+</div>
+
+<div class="timeline-box">
+<h3>Module 5 - Framework Design</h3>
+<ul>
+<li>POM</li>
+<li>Hybrid Framework</li>
+<li>Data Driven</li>
+<li>Keyword Driven</li>
+<li>Maven</li>
+</ul>
+</div>
+
+<div class="timeline-box">
+<h3>Module 6 - API Testing</h3>
+<ul>
+<li>REST API</li>
+<li>Postman</li>
+<li>Rest Assured</li>
+<li>JSON</li>
+<li>Authentication</li>
+</ul>
+</div>
+
+<div class="timeline-box">
+<h3>Module 7 - CI/CD</h3>
+<ul>
+<li>Git</li>
+<li>GitHub</li>
+<li>Jenkins</li>
+<li>Docker</li>
+<li>Pipeline Setup</li>
+</ul>
+</div>
+
+<div class="timeline-box">
+<h3>Module 8 - Advanced QA</h3>
+<ul>
+<li>Playwright</li>
+<li>Cypress</li>
+<li>BDD Cucumber</li>
+<li>Performance Testing</li>
+<li>Cloud Testing</li>
+</ul>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- Interview -->
+
+<section id="interview">
+
+<div class="container">
+
+<h2 class="section-title">Interview Preparation</h2>
+
+<div class="grid">
+
+<div class="card">
+<h3>Manual Testing Questions</h3>
+<p>Top 100+ real interview questions with detailed answers.</p>
+</div>
+
+<div class="card">
+<h3>Selenium Interview Questions</h3>
+<p>WebDriver, waits, framework, locators and advanced scenarios.</p>
+</div>
+
+<div class="card">
+<h3>Java Interview Questions</h3>
+<p>Collections, OOPs, Streams, Multithreading and Java 8.</p>
+</div>
+
+<div class="card">
+<h3>API Testing Questions</h3>
+<p>REST APIs, status codes, authentication and automation.</p>
+</div>
+
+<div class="card">
+<h3>Playwright Interview Questions</h3>
+<p>Modern automation interview preparation.</p>
+</div>
+
+<div class="card">
+<h3>Framework Design Questions</h3>
+<p>Hybrid, POM, Data Driven and Enterprise Frameworks.</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- Blogs -->
+
+<section id="blogs">
+
+<div class="container">
+
+<h2 class="section-title">Latest QA Blogs</h2>
+
+<div class="grid">
+
+<div class="card blog-card">
+<h4>Top Selenium Interview Questions</h4>
+<p>Frequently asked questions from MNC automation testing interviews.</p>
+</div>
+
+<div class="card blog-card">
+<h4>Playwright vs Selenium</h4>
+<p>Detailed comparison and career guidance for testers.</p>
+</div>
+
+<div class="card blog-card">
+<h4>How to Build Automation Framework</h4>
+<p>Step-by-step guide to create a scalable framework.</p>
+</div>
+
+<div class="card blog-card">
+<h4>API Testing Roadmap</h4>
+<p>Learn API automation from beginner to advanced level.</p>
+</div>
+
+<div class="card blog-card">
+<h4>Jenkins Integration Tutorial</h4>
+<p>Run automation suites automatically using CI/CD.</p>
+</div>
+
+<div class="card blog-card">
+<h4>QA Career Roadmap 2025</h4>
+<p>Skills, certifications and technologies to learn.</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- CTA -->
+
+<section class="cta">
+
+<h2>Become an Automation Testing Expert</h2>
+
+<p>
+Learn Selenium, Playwright, Cypress, API Testing, Framework Design,
+Performance Testing and Crack QA Interviews.
+</p>
+
+<br>
+
+<a href="#contact" class="btn">Join DGTechQA</a>
+
+</section>
+
+<!-- Contact -->
+
+<section id="contact">
+
+<div class="container">
+
+<h2 class="section-title">Contact DGTechQA</h2>
+
+<div class="card">
+
+<h3>Email</h3>
+<p>info@dgtechqa.com</p>
+
+<br>
+
+<h3>Website</h3>
+<p>www.dgtechqa.com</p>
+
+<br>
+
+<h3>Services</h3>
+
+<ul>
+<li>Automation Testing Training</li>
+<li>Interview Preparation</li>
+<li>Framework Development</li>
+<li>QA Consulting</li>
+<li>Career Guidance</li>
+</ul>
+
+</div>
+
+</div>
+
+</section>
+
+<footer>
+
+<div class="container">
+
+<p>
+© 2025 DGTechQA | Automation Testing Guidance | Selenium | Playwright |
+API Testing | QA Interview Preparation
+</p>
+
+</div>
+
+</footer>
+
+</body>
+</html>

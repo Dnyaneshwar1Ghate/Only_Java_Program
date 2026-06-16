@@ -1,0 +1,11 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "name": "Raj Sharma",
+      "email": "raj@test.com",
+      "role": "Automation Tester",
+      "password": "123456"
+    }
+  ]
+}

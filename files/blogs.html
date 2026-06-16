@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QA Blogs — DGTechQA</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="statusbar">
+    <div class="container">
+        <div class="status-left">
+            <span class="status-item"><span class="dot"></span> All systems operational</span>
+            <span class="status-item hide-mobile"><span class="dot"></span> 1,248 testers online</span>
+            <span class="status-item hide-mobile"><span class="dot amber"></span> 6 jobs added today</span>
+        </div>
+        <div class="status-item" id="clock">--:--:--</div>
+    </div>
+</div>
+
+<nav class="navbar">
+    <div class="container">
+        <a href="index.html" class="logo"><span class="bracket">&lt;</span>DGTechQA<span class="bracket">/&gt;</span></a>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+
+        <ul class="menu" id="navMenu">
+            <li><a href="index.html" ><span class="ico">🏠</span>Home</a></li>
+            <li><a href="discussions.html" ><span class="ico">👨‍💻</span>Discussions</a></li>
+            <li><a href="interviews.html" ><span class="ico">🎯</span>Interview Qs</a></li>
+            <li><a href="jobs.html" ><span class="ico">💼</span>Jobs</a></li>
+            <li><a href="automation.html" ><span class="ico">🤖</span>Automation</a></li>
+            <li><a href="api-testing.html" ><span class="ico">🔗</span>API Testing</a></li>
+            <li><a href="performance.html" ><span class="ico">☁️</span>Performance</a></li>
+            <li><a href="blogs.html" class="active"><span class="ico">📚</span>Blogs</a></li>
+        </ul>
+
+        <div class="auth-buttons">
+            <a href="login.html" class="login-btn">Log in</a>
+            <a href="register.html" class="register-btn">Register</a>
+        </div>
+    </div>
+</nav>
+
+<div class="page-header">
+    <div class="container">
+        <div class="page-header-top">
+            <div class="page-title-row">
+                <div class="page-icon-badge">📚</div>
+                <div>
+                    <h1>QA Blogs</h1>
+                    <p class="page-sub">Community-contributed articles, tutorials and lessons learned from the testing trenches.</p>
+                </div>
+            </div>
+            <div class="page-stats">
+                <div><div class="stat-num">320</div><div class="stat-label">posts</div></div>
+                <div><div class="stat-num">open</div><div class="stat-label">to write</div></div>
+            </div>
+        </div>
+        <div class="filter-row">
+            <span class="chip active">All</span>
+            <span class="chip">Automation</span>
+            <span class="chip">Career</span>
+            <span class="chip">Tools</span>
+            <span class="chip">Opinion</span>
+        </div>
+    </div>
+</div>
+
+<section class="section">
+    <div class="container">
+        <div class="dashboard">
+
+            <div class="blog-card">
+                <div class="blog-cat">Automation</div>
+                <h3>Why flaky tests are a process problem, not a tooling problem</h3>
+                <p>A look at the root causes teams blame on their framework when the real issue is environment instability and test isolation.</p>
+                <div class="blog-meta"><span>Priya N.</span><span>6 min read</span></div>
+            </div>
+
+            <div class="blog-card">
+                <div class="blog-cat">Career</div>
+                <h3>From manual tester to SDET in 18 months — what actually helped</h3>
+                <p>A practical roadmap covering scripting fundamentals, framework contributions, and interview prep.</p>
+                <div class="blog-meta"><span>Arjun M.</span><span>9 min read</span></div>
+            </div>
+
+            <div class="blog-card">
+                <div class="blog-cat">Tools</div>
+                <h3>Comparing reporting tools: Allure vs ExtentReports vs ReportPortal</h3>
+                <p>Where each tool shines depending on team size, CI setup and stakeholder reporting needs.</p>
+                <div class="blog-meta"><span>Sneha K.</span><span>7 min read</span></div>
+            </div>
+
+            <div class="blog-card">
+                <div class="blog-cat">Opinion</div>
+                <h3>Should QA own quality, or should everyone?</h3>
+                <p>Revisiting the "quality is everyone's job" mantra and what it actually requires from teams.</p>
+                <div class="blog-meta"><span>Rahul D.</span><span>5 min read</span></div>
+            </div>
+
+            <div class="blog-card">
+                <div class="blog-cat">Automation</div>
+                <h3>Cutting CI runtime in half with smarter test sharding</h3>
+                <p>How one team restructured their suite to run in parallel without losing flaky-test visibility.</p>
+                <div class="blog-meta"><span>Meera S.</span><span>8 min read</span></div>
+            </div>
+
+            <div class="blog-card">
+                <div class="blog-cat">Career</div>
+                <h3>Negotiating your first automation role: what recruiters won't tell you</h3>
+                <p>Real numbers and scripts from testers who successfully negotiated higher offers.</p>
+                <div class="blog-meta"><span>Vikram T.</span><span>6 min read</span></div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="index.html" class="logo"><span class="bracket">&lt;</span>DGTechQA<span class="bracket">/&gt;</span></a>
+                <p>A community dashboard for QA engineers — interview prep, automation knowledge, job openings and honest tester discussions.</p>
+            </div>
+            <div class="footer-col">
+                <h5>Community</h5>
+                <a href="discussions.html">Discussions</a>
+                <a href="interviews.html">Interview Questions</a>
+                <a href="blogs.html">QA Blogs</a>
+            </div>
+            <div class="footer-col">
+                <h5>Testing</h5>
+                <a href="automation.html">Automation</a>
+                <a href="api-testing.html">API Testing</a>
+                <a href="performance.html">Performance</a>
+            </div>
+            <div class="footer-col">
+                <h5>Account</h5>
+                <a href="login.html">Log in</a>
+                <a href="register.html">Register</a>
+                <a href="jobs.html">QA Jobs</a>
+            </div>
+            <div class="footer-col footer-contact">
+                <h5>Contact</h5>
+                <p class="contact-name">Mr. Dnyaneshwar Ghate</p>
+                <p class="contact-role">Senior Automation Test Engineer</p>
+                <a href="tel:+919767101437" class="contact-line"><span class="ico">📞</span> +91 97671 01437</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2026 DGTechQA Community</span>
+            <span>build passing · v2.0</span>
+        </div>
+    </div>
+</footer>
+
+<script>
+function tick(){
+    const d = new Date();
+    document.getElementById('clock').textContent = d.toLocaleTimeString();
+}
+tick(); setInterval(tick, 1000);
+
+const toggle = document.getElementById('menuToggle');
+const menu = document.getElementById('navMenu');
+toggle.addEventListener('click', () => {
+    const isOpen = menu.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', isOpen);
+});
+</script>
+
+</body>
+</html>
