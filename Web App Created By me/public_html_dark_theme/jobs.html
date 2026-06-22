@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QA Job Openings — DGTechQA</title>
+<link rel="stylesheet" href="style.css?v=2.2">
+
+<script src="navbar.js?v=3.3" data-page="protected"></script>
+</head>
+<body>
+
+<div class="statusbar">
+    <div class="container">
+        <div class="status-left">
+            <span class="status-item"><span class="dot"></span> All systems operational</span>
+            <span class="status-item hide-mobile"><span class="dot"></span> <span id="sbTesters">1,248 testers online</span></span>
+            <span class="status-item hide-mobile"><span class="dot amber"></span> <span id="sbJobs">6 jobs added today</span></span>
+        </div>
+        <div class="status-item" id="clock">--:--:--</div>
+    </div>
+</div>
+<nav class="navbar">
+    <div class="container">
+        <a href="index.html" class="logo"><span class="bracket">&lt;</span>DGTechQA<span class="bracket">/&gt;</span></a>
+
+        <ul class="menu" id="navMenu">
+            <li><a href="index.html" class="active"><span class="ico">🏠</span>Home</a></li>
+            <li><a href="dashboard.html"><span class="ico">📊</span>Dashboard</a></li>
+          
+            <li><a href="interviews.html"><span class="ico">🎯</span>Interview Qs</a></li>
+            <li><a href="jobs.html"><span class="ico">💼</span>Jobs</a></li>
+            
+            <li><a href="blogs.html"><span class="ico">📚</span>Blogs</a></li>
+            <li><a href="discussions.html"><span class="ico">👨‍💻</span>Discussions</a></li> 
+          <!--   <li class="has-dropdown">
+                <a href="#" onclick="return false;"><span class="ico">🧩</span>Practice<span class="dropdown-arrow">▾</span></a>
+                <ul class="dropdown-menu">
+                    <li><a href="api-testing.html"><span class="ico">🔗</span>API Testing</a></li>
+                    <li><a href="performance.html"><span class="ico">☁️</span>Performance</a></li>
+                   
+                    <li><a href="selenium-practice.html"><span class="ico">🧪</span>Selenium Practice</a></li>
+                   
+                </ul>
+            </li>-->
+        </ul>
+
+        <div class="auth-buttons" id="navAuthArea"><!-- filled by navbar.js --></div>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+    </div>
+</nav>
+
+
+<div class="page-header">
+    <div class="container">
+        <div class="page-header-top">
+            <div class="page-title-row">
+                <div class="page-icon-badge">💼</div>
+                <div>
+                    <h1>QA Job Openings</h1>
+                    <p class="page-sub">Share and discover testing jobs from companies worldwide, posted directly by hiring testers.</p>
+                </div>
+            </div>
+            <div class="page-stats">
+                <div><div class="stat-num" id="jobCount">820</div><div class="stat-label">open roles</div></div>
+                <div><div class="stat-num" id="jobTodayCount">6</div><div class="stat-label">added today</div></div>
+                <div><div class="stat-num">94</div><div class="stat-label">remote</div></div>
+            </div>
+        </div>
+        <div class="filter-row">
+            <span class="chip active">All</span>
+            <span class="chip">Remote</span>
+            <span class="chip">Automation</span>
+            <span class="chip">Manual</span>
+            <span class="chip">Performance</span>
+            <span class="chip">Entry-level</span>
+        </div>
+    </div>
+</div>
+
+<section class="section">
+    <div class="container">
+        <!-- Tester-posted jobs from MySQL get injected here -->
+        <div id="userJobsSection"></div>
+
+        <div class="feed">
+
+            <div class="feed-row feed-row-job read-clickable" data-tags="Automation Tester Selenium Java Fintech On-site" onclick="if(event.target.closest('.job-apply'))return; window.openReadModal({icon:'🏢', title:this.querySelector('h4').textContent, meta:'<b>Pune, India · On-site</b> &nbsp;·&nbsp; Immediate joiner', bodyHtml:'Full job description not provided for this sample listing — tester-posted jobs will show their complete description here.', tagsHtml:'<span>Selenium</span><span>Java</span><span>Fintech</span>'})">
+                <div class="job-logo">🏢</div>
+                <div class="feed-body" style="flex:1;">
+                    <h4>Automation Tester — 5+ Years</h4>
+                    <p>Pune, India · On-site · Immediate joiner</p>
+                    <div class="job-tags"><span>Selenium</span><span>Java</span><span>Fintech</span></div>
+                </div>
+                <button class="job-apply">Apply →</button>
+            </div>
+
+            
+
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="index.html" class="logo"><span class="bracket">&lt;</span>DGTechQA<span class="bracket">/&gt;</span></a>
+                <p>A community dashboard for QA engineers — interview prep, automation knowledge, job openings and honest tester discussions.</p>
+            </div>
+            <div class="footer-col">
+                <h5>Community</h5>
+                <a href="discussions.html">Discussions</a>
+                <a href="interviews.html">Interview Questions</a>
+                <a href="blogs.html">QA Blogs</a>
+            </div>
+            <div class="footer-col">
+                <h5>Testing</h5>
+                <a href="automation.html">Automation</a>
+                <a href="api-testing.html">API Testing</a>
+                <a href="performance.html">Performance</a>
+            </div>
+            <div class="footer-col">
+                <h5>Account</h5>
+                <a href="login.html">Log in</a>
+                <a href="register.html">Register</a>
+                <a href="jobs.html">QA Jobs</a>
+            </div>
+            <div class="footer-col footer-contact">
+                <h5>Contact</h5>
+                <p class="contact-name">Mr. Dnyaneshwar Ghate</p>
+                <p class="contact-role">Senior Automation Test Engineer</p>
+                <a href="tel:+919767101437" class="contact-line"><span class="ico">📞</span> +91 97671 01437</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2026 DGTechQA Community</span>
+            <span>build passing · v2.0</span>
+        </div>
+    </div>
+</footer>
+
+<style>
+/* ── Apply button on tester-posted jobs ── */
+.job-apply-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 14px;
+    border-radius: 6px;
+    border: 1.5px solid var(--accent, #6c63ff);
+    background: transparent;
+    color: var(--accent, #6c63ff);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .18s, color .18s, transform .12s;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+.job-apply-btn:hover { background: var(--accent, #6c63ff); color: #fff; transform: translateY(-1px); }
+.job-apply-btn.applied {
+    background: var(--green-dim, #1a3a2a);
+    border-color: var(--green, #4ade80);
+    color: var(--green, #4ade80);
+    cursor: default;
+}
+.apply-count-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-family: var(--font-mono, monospace);
+    font-size: 11px;
+    color: var(--muted, #888);
+    cursor: pointer;
+    padding: 2px 6px;
+    border-radius: 4px;
+    transition: background .15s;
+}
+.apply-count-badge:hover { background: var(--surface-2, rgba(255,255,255,.05)); }
+.job-action-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 8px;
+    flex-wrap: wrap;
+}
+/* Applicants modal */
+.applicants-list { margin: 0; padding: 0; list-style: none; }
+.applicants-list li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border, rgba(255,255,255,.07));
+    font-size: 13px;
+}
+.applicants-list li:last-child { border-bottom: none; }
+.app-avatar {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: var(--accent, #6c63ff);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 700; color: #fff;
+    flex-shrink: 0;
+}
+.app-info strong { display: block; font-size: 13px; }
+.app-info span { font-size: 11px; color: var(--muted, #888); }
+</style>
+
+<script>
+/* ── Jobs page — full apply + count + applicants ── */
+let allJobs = [];
+let currentJobTag = 'All';
+const appliedSet = new Set(); // job ids already applied by this session (UX hint)
+const emoji = { 'Remote':'🌐', 'Hybrid':'🏢', 'On-site':'🏛️', 'Contract':'📋' };
+
+function norm(s){ return (s||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim(); }
+function tagMatches(haystack, chipLabel){
+    if (chipLabel === 'All') return true;
+    return norm(haystack).includes(norm(chipLabel));
+}
+function jobHaystack(j){
+    return [j.title, j.description, j.experience, j.job_type].filter(Boolean).join(' ');
+}
+function escHtml(s){ const d=document.createElement('div'); d.textContent=s||''; return d.innerHTML; }
+function fmtDate(s){
+    if (!s) return '';
+    const d = new Date(s);
+    return isNaN(d) ? s : d.toLocaleString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+}
+function fmtDateShort(s){
+    if (!s) return '';
+    const d = new Date(s);
+    return isNaN(d) ? s : d.toLocaleString('en-IN',{day:'numeric',month:'short'});
+}
+
+/* ── Show applicants modal for a job ── */
+async function showApplicants(jobId, jobTitle) {
+    const overlay = document.createElement('div');
+    overlay.className = 'modal-overlay';
+    overlay.innerHTML = `
+        <div class="modal-box" style="max-width:460px;">
+            <div class="modal-header">
+                <h3>👥 Applicants — ${escHtml(jobTitle)}</h3>
+                <button class="modal-close" aria-label="Close">&times;</button>
+            </div>
+            <div class="modal-body" id="applicantsBody">
+                <p style="color:var(--muted);font-size:13px;">Loading applicants…</p>
+            </div>
+        </div>`;
+    document.body.appendChild(overlay);
+    requestAnimationFrame(() => overlay.classList.add('open'));
+
+    function closeApplicants(){
+        overlay.classList.remove('open');
+        setTimeout(() => overlay.remove(), 250);
+        document.removeEventListener('keydown', onKey);
+    }
+    function onKey(e){ if(e.key==='Escape') closeApplicants(); }
+    overlay.querySelector('.modal-close').addEventListener('click', closeApplicants);
+    overlay.addEventListener('click', e => { if(e.target===overlay) closeApplicants(); });
+    document.addEventListener('keydown', onKey);
+
+    try {
+        const r = await fetch(`jobs-api.php?action=applicants&job_id=${jobId}`);
+        const d = await r.json();
+        const body = overlay.querySelector('#applicantsBody');
+
+        if (!d.applicants || d.applicants.length === 0) {
+            body.innerHTML = '<p style="color:var(--muted);font-size:13px;">No applicants yet. Be the first!</p>';
+            return;
+        }
+
+        const ul = document.createElement('ul');
+        ul.className = 'applicants-list';
+        d.applicants.forEach(a => {
+            const li = document.createElement('li');
+            const initial = (a.name || '?')[0].toUpperCase();
+            li.innerHTML = `
+                <div class="app-avatar">${initial}</div>
+                <div class="app-info">
+                    <strong>${escHtml(a.name)}</strong>
+                    <span>${escHtml(a.role || 'QA Tester')} &nbsp;·&nbsp; Applied ${fmtDate(a.applied_at)}</span>
+                </div>`;
+            ul.appendChild(li);
+        });
+        body.innerHTML = '';
+        body.appendChild(ul);
+    } catch(e) {
+        const body = overlay.querySelector('#applicantsBody');
+        body.innerHTML = '<p style="color:var(--muted);font-size:13px;">Could not load applicants.</p>';
+    }
+}
+
+/* ── Apply to a job ── */
+async function applyToJob(jobId, jobTitle, company, location, btn, countBadge) {
+    if (appliedSet.has(jobId)) return;
+    btn.textContent = '⏳ Applying…';
+    btn.disabled = true;
+
+    try {
+        const fd = new FormData();
+        fd.append('action',    'apply');
+        fd.append('job_id',    jobId);
+        fd.append('job_title', jobTitle);
+        fd.append('company',   company);
+        fd.append('location',  location);
+
+        const r = await fetch('jobs-api.php', { method: 'POST', body: fd });
+        const d = await r.json();
+
+        if (d.status === 'success') {
+            appliedSet.add(jobId);
+            btn.textContent = '✓ Applied';
+            btn.classList.add('applied');
+            btn.disabled = false;
+            if (countBadge && d.apply_count !== undefined) {
+                countBadge.dataset.count = d.apply_count;
+                countBadge.innerHTML = `👥 ${d.apply_count} applied`;
+            }
+        } else if (d.message === 'already_applied') {
+            appliedSet.add(jobId);
+            btn.textContent = '✓ Applied';
+            btn.classList.add('applied');
+            btn.disabled = false;
+        } else {
+            btn.textContent = 'Apply →';
+            btn.disabled = false;
+            alert(d.message || 'Could not apply. Please try again.');
+        }
+    } catch(e) {
+        btn.textContent = 'Apply →';
+        btn.disabled = false;
+    }
+}
+
+/* ── Build a single job card row ── */
+function buildJobRow(j){
+    const row = document.createElement('div');
+    row.className = 'feed-row feed-row-job';
+    row.style.cursor = 'default';
+
+    const tags = [j.experience, j.job_type].filter(Boolean);
+    const safeTitle      = escHtml(j.title);
+    const safeCompanyLoc = escHtml([j.company, j.location].filter(Boolean).join(' · '));
+    const safeDescShort  = j.description ? escHtml(j.description.length>120 ? j.description.slice(0,120)+'…' : j.description) : '';
+    const safeDescFull   = escHtml(j.description || 'No further description provided.');
+    const safePostedBy   = escHtml(j.posted_by);
+    const safeDate       = fmtDate(j.created_at);
+    const applyCount     = parseInt(j.apply_count) || 0;
+    const alreadyApplied = appliedSet.has(j.id);
+
+    row.innerHTML = `
+        <div class="job-logo" style="cursor:pointer;" title="View details">${emoji[j.job_type]||'💼'}</div>
+        <div class="feed-body" style="flex:1;cursor:pointer;" title="View details">
+            <h4>${safeTitle}</h4>
+            <p>${safeCompanyLoc}${safeDescShort ? ' — '+safeDescShort : ''}</p>
+            <div class="job-tags">${tags.map(t=>`<span>${escHtml(t)}</span>`).join('')}</div>
+            <div class="job-tags"><span style="font-family:var(--font-mono);font-size:10px;">🧑‍💻 shared by ${safePostedBy} · ${safeDate}</span></div>
+            <div class="job-action-row">
+                <button class="job-apply-btn js-apply-btn${alreadyApplied?' applied':''}" data-id="${j.id}">${alreadyApplied?'✓ Applied':'Apply →'}</button>
+                <span class="apply-count-badge js-count-badge" data-count="${applyCount}" data-id="${j.id}" title="See who applied">👥 ${applyCount} applied</span>
+            </div>
+        </div>`;
+
+    // Click on logo / body text → open detail modal
+    const clickForDetail = e => {
+        if (e.target.closest('.js-apply-btn') || e.target.closest('.js-count-badge')) return;
+        window.openReadModal({
+            icon: emoji[j.job_type] || '💼',
+            title: safeTitle,
+            meta: `<b>${safeCompanyLoc || 'Company not specified'}</b> &nbsp;·&nbsp; ${escHtml(j.job_type||'')} &nbsp;·&nbsp; 🧑‍💻 shared by ${safePostedBy} &nbsp;·&nbsp; ${safeDate}`,
+            bodyHtml: safeDescFull,
+            tagsHtml: tags.map(t=>`<span>${escHtml(t)}</span>`).join('')
+        });
+    };
+    row.querySelector('.job-logo').addEventListener('click', clickForDetail);
+    row.querySelector('.feed-body').addEventListener('click', clickForDetail);
+
+    // Apply button
+    const applyBtn   = row.querySelector('.js-apply-btn');
+    const countBadge = row.querySelector('.js-count-badge');
+    if (!alreadyApplied) {
+        applyBtn.addEventListener('click', e => {
+            e.stopPropagation();
+            applyToJob(j.id, j.title, j.company||'', j.location||'', applyBtn, countBadge);
+        });
+    }
+
+    // Count badge → see applicants
+    countBadge.addEventListener('click', e => {
+        e.stopPropagation();
+        showApplicants(j.id, j.title);
+    });
+
+    return row;
+}
+
+/* ── Render filtered list ── */
+function renderJobs(){
+    const section = document.getElementById('userJobsSection');
+    if (!section) return;
+
+    const filtered = allJobs.filter(j => tagMatches(jobHaystack(j), currentJobTag));
+    section.innerHTML = '';
+
+    if (!filtered.length) {
+        if (allJobs.length) {
+            const empty = document.createElement('p');
+            empty.style.cssText = 'color:var(--muted-2);font-size:13px;margin-bottom:20px;';
+            empty.textContent = `No tester-posted jobs match "${currentJobTag}" yet.`;
+            section.appendChild(empty);
+        }
+        return;
+    }
+
+    const header = document.createElement('h4');
+    header.style.cssText = 'font-family:var(--font-display);font-size:13px;color:var(--muted);margin-bottom:12px;letter-spacing:.04em;text-transform:uppercase;';
+    header.textContent = `🧑‍💻 Posted by Testers (${filtered.length})`;
+    section.appendChild(header);
+
+    const feed = document.createElement('div');
+    feed.className = 'feed';
+    feed.style.marginBottom = '28px';
+    filtered.forEach(j => feed.appendChild(buildJobRow(j)));
+    section.appendChild(feed);
+}
+
+/* ── Fetch jobs from API ── */
+async function loadUserJobs() {
+    const section = document.getElementById('userJobsSection');
+    if (!section) return;
+    try {
+        const r = await fetch('jobs-api.php');
+        const d = await r.json();
+        allJobs = (d.status === 'success' && d.jobs) ? d.jobs : [];
+        renderJobs();
+
+        const today = new Date().toDateString();
+        const addedToday = allJobs.filter(j => new Date(j.created_at).toDateString() === today).length;
+        const todayEl = document.getElementById('jobTodayCount');
+        if (todayEl) todayEl.textContent = addedToday;
+    } catch(e) {
+        if (section) section.innerHTML = '';
+    }
+}
+
+/* ── Filter chips ── */
+document.querySelectorAll('.filter-row .chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+        document.querySelectorAll('.filter-row .chip').forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+        currentJobTag = chip.textContent.trim();
+        renderJobs();
+        document.querySelectorAll('.feed > .feed-row-job[data-tags]').forEach(row => {
+            row.style.display = tagMatches(row.dataset.tags, currentJobTag) ? '' : 'none';
+        });
+    });
+});
+
+loadUserJobs();
+window.addEventListener('jobAdded', loadUserJobs);
+
+/* ── Real counts from DB ── */
+(async function loadPageStats(){
+    try {
+        const r = await fetch('stats-api.php');
+        const d = await r.json();
+        if (d.status !== 'success') return;
+        const el = document.getElementById('jobCount');
+        if (el) el.textContent = d.total_jobs.toLocaleString();
+        const todayEl = document.getElementById('jobTodayCount');
+        if (todayEl) todayEl.textContent = d.jobs_today.toLocaleString();
+    } catch(e){}
+})();
+</script>
+
+<script>
+(function loadStatusStats(){
+  fetch("stats-api.php")
+    .then(function(r){return r.json();})
+    .then(function(d){
+      if(d.status!=="success") return;
+      var ta=document.getElementById("sbTesters");
+      var tj=document.getElementById("sbJobs");
+      if(ta) ta.textContent=d.active_testers.toLocaleString()+" testers online";
+      if(tj) tj.textContent=d.jobs_today.toLocaleString()+" jobs added today";
+    })
+    .catch(function(){});
+  setTimeout(loadStatusStats, 60000);
+})();
+</script>
+</body>
+</html>

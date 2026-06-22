@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Web Table Practice</title>
+<link rel="stylesheet" href="practice.css?v=2.1">
+</head>
+<body>
+
+<div class="container">
+
+<a href="selenium-practice.html" class="back-link">&larr; Back to Selenium Practice</a>
+
+<h1>Web Table Handling</h1>
+
+<section class="card">
+<h2>Practice UI</h2>
+<table>
+
+<tr>
+<th>ID</th>
+<th>Name</th>
+<th>Role</th>
+</tr>
+
+<tr>
+<td>101</td>
+<td>John</td>
+<td>Tester</td>
+</tr>
+
+<tr>
+<td>102</td>
+<td>David</td>
+<td>Automation Engineer</td>
+</tr>
+
+</table>
+
+<pre>
+List&lt;WebElement&gt; rows =
+driver.findElements(
+By.xpath("//table/tr"));
+
+System.out.println(
+rows.size());
+</pre>
+
+<h3>Interview Question</h3>
+
+<details>
+<summary>
+How to handle dynamic web tables?
+</summary>
+
+<p>
+Use dynamic XPath and iterate rows.
+</p>
+
+</details></section>
+
+</div>
+
+</body>
+</html>

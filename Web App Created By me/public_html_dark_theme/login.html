@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Log in — DGTechQA</title>
+<link rel="stylesheet" href="style.css?v=2.1">
+<script src="navbar.js" data-page="auth"></script>
+<!-- Google reCAPTCHA v2 -->
+<script src="https://www.google.com/recaptcha/api.js" async defer></script>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="container">
+        <a href="index.html" class="logo"><span class="bracket">&lt;</span>DGTechQA<span class="bracket">/&gt;</span></a>
+        <div class="auth-buttons">
+            <a href="register.html" class="register-btn">Register</a>
+        </div>
+    </div>
+</nav>
+
+<div class="form-shell">
+    <div class="form-container">
+        <div class="form-header">
+            <span class="terminal-dot red"></span><span class="terminal-dot amber"></span><span class="terminal-dot green"></span>
+            <span class="terminal-title">login.sh</span>
+        </div>
+        <div class="form-body">
+            <h2>Welcome back</h2>
+            <p class="form-sub">Log in to continue to your tester dashboard.</p>
+
+            <form id="loginForm" novalidate>
+
+                <div class="field" id="emailField">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+                    <span class="field-error">Enter a valid email address.</span>
+                </div>
+
+                <div class="field" id="passwordField">
+                    <label for="password">Password</label>
+                    <div class="pass-toggle-wrap">
+                        <input type="password" id="password" name="password" placeholder="Your password" autocomplete="current-password" required>
+                        <button type="button" class="pass-toggle" id="togglePass">SHOW</button>
+                    </div>
+                    <span class="field-error">Incorrect email or password.</span>
+                </div>
+
+                <!-- Google reCAPTCHA v2 widget -->
+                <div class="field" id="captchaField">
+                    <div class="g-recaptcha"
+                         data-sitekey="6Ld-aC0tAAAAAEYFQOI3ysw2EUy_VFVz1z-kCq9r"
+                         data-theme="dark"
+                         data-callback="onCaptchaSuccess"
+                         data-expired-callback="onCaptchaExpired">
+                    </div>
+                    <span class="field-error" id="captchaError" style="display:none;">Please complete the CAPTCHA.</span>
+                </div>
+
+                <button type="submit" id="submitBtn">Log in</button>
+
+                <div class="form-toast" id="formToast"></div>
+            </form>
+
+            <div class="form-footer-link">
+                New here? <a href="register.html">Create an account</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+/* reCAPTCHA widget spacing */
+#captchaField {
+    margin: 12px 0 4px;
+}
+#captchaField .field-error {
+    display: block;
+    margin-top: 6px;
+}
+</style>
+
+<script>
+const form       = document.getElementById("loginForm");
+const submitBtn  = document.getElementById("submitBtn");
+const toast      = document.getElementById("formToast");
+const togglePass = document.getElementById("togglePass");
+const passInput  = document.getElementById("password");
+
+let captchaVerified = false;
+
+// reCAPTCHA callbacks
+function onCaptchaSuccess(token) {
+    captchaVerified = true;
+    document.getElementById("captchaError").style.display = "none";
+    document.getElementById("captchaField").classList.remove("has-error");
+}
+function onCaptchaExpired() {
+    captchaVerified = false;
+}
+
+togglePass.addEventListener("click", () => {
+    const show = passInput.type === "password";
+    passInput.type = show ? "text" : "password";
+    togglePass.textContent = show ? "HIDE" : "SHOW";
+});
+
+function setError(id, show){ document.getElementById(id).classList.toggle("has-error", show); }
+function showToast(msg, err){
+    toast.textContent = msg;
+    toast.className = "form-toast show " + (err ? "err" : "ok");
+}
+
+form.addEventListener("submit", async function(e){
+    e.preventDefault();
+    setError("emailField", false);
+    setError("passwordField", false);
+
+    const email    = document.getElementById("email").value.trim();
+    const password = passInput.value;
+
+    if(!email){ setError("emailField", true); return; }
+    if(!password){ setError("passwordField", true); return; }
+
+    // Validate reCAPTCHA
+    const captchaToken = grecaptcha.getResponse();
+    if(!captchaToken){
+        document.getElementById("captchaField").classList.add("has-error");
+        document.getElementById("captchaError").style.display = "block";
+        showToast("Please complete the CAPTCHA verification.", true);
+        return;
+    }
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Logging in...";
+
+    const fd = new FormData();
+    fd.append("email", email);
+    fd.append("password", password);
+    fd.append("g-recaptcha-response", captchaToken);
+
+    try {
+        const res  = await fetch("login.php", { method:"POST", body:fd });
+        const data = await res.json();
+        if(data.status === "success"){
+            showToast("Login successful — redirecting...", false);
+            setTimeout(() => { window.location.href = "index.html"; }, 700);
+        } else {
+            submitBtn.disabled = false;
+            submitBtn.textContent = "Log in";
+            grecaptcha.reset();
+            captchaVerified = false;
+            setError("passwordField", true);
+            showToast(data.message, true);
+        }
+    } catch(err){
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Log in";
+        grecaptcha.reset();
+        captchaVerified = false;
+        showToast("Server error. Please try again.", true);
+    }
+});
+</script>
+
+</body>
+</html>

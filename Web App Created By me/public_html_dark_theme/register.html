@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Register — DGTechQA</title>
+<link rel="stylesheet" href="style.css?v=2.1">
+<script src="navbar.js" data-page="auth"></script>
+<!-- Google reCAPTCHA v2 -->
+<script src="https://www.google.com/recaptcha/api.js" async defer></script>
+<style>
+/* ── OTP Modal Overlay ───────────────────────────────────────── */
+#otpOverlay {
+    display: none;
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,.72);
+    backdrop-filter: blur(6px);
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+}
+#otpOverlay.show { display: flex; }
+
+#otpModal {
+    background: var(--surface, #161b22);
+    border: 1px solid var(--border, #30363d);
+    border-radius: 16px;
+    box-shadow: 0 32px 80px rgba(0,0,0,.6), 0 0 0 1px rgba(52,211,153,.08);
+    width: 380px;
+    max-width: calc(100vw - 32px);
+    padding: 36px 32px 32px;
+    text-align: center;
+    animation: modalIn .25s cubic-bezier(.34,1.56,.64,1);
+}
+@keyframes modalIn {
+    from { opacity:0; transform: scale(.88) translateY(16px); }
+    to   { opacity:1; transform: scale(1)  translateY(0); }
+}
+
+#otpModal .otp-icon {
+    width: 56px; height: 56px;
+    background: rgba(52,211,153,.1);
+    border: 1px solid rgba(52,211,153,.25);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 18px;
+    font-size: 24px;
+}
+#otpModal h3 {
+    font-size: 20px; font-weight: 700;
+    margin-bottom: 6px;
+    color: var(--text, #e6edf3);
+}
+#otpModal .otp-sub {
+    font-size: 13px;
+    color: var(--muted, #8b949e);
+    margin-bottom: 24px;
+    line-height: 1.5;
+}
+#otpModal .otp-sub strong { color: var(--text, #e6edf3); }
+
+/* 5-box digit inputs */
+.otp-inputs {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 8px;
+}
+.otp-inputs input {
+    width: 52px; height: 58px;
+    background: var(--surface-2, #0d1117);
+    border: 2px solid var(--border, #30363d);
+    border-radius: 10px;
+    font-size: 26px; font-weight: 700;
+    text-align: center;
+    color: var(--text, #e6edf3);
+    font-family: monospace;
+    outline: none;
+    transition: border-color .2s, box-shadow .2s;
+    caret-color: transparent;
+}
+.otp-inputs input:focus {
+    border-color: #34d399;
+    box-shadow: 0 0 0 3px rgba(52,211,153,.15);
+}
+.otp-inputs input.filled {
+    border-color: rgba(52,211,153,.5);
+}
+
+#otpError {
+    font-size: 12px; color: #f87171;
+    min-height: 18px; margin-bottom: 12px;
+    display: none;
+}
+#otpError.show { display: block; }
+
+#otpVerifyBtn {
+    width: 100%; padding: 13px;
+    background: #34d399; color: #06231a;
+    border: none; border-radius: 9px;
+    font-size: 15px; font-weight: 700;
+    cursor: pointer; font-family: var(--font-display, inherit);
+    transition: background .2s, box-shadow .2s, transform .2s;
+    margin-bottom: 14px;
+}
+#otpVerifyBtn:hover:not(:disabled) {
+    background: #2bbd8a;
+    box-shadow: 0 0 22px rgba(52,211,153,.3);
+    transform: translateY(-1px);
+}
+#otpVerifyBtn:disabled { opacity:.5; cursor:not-allowed; transform:none; }
+
+.otp-resend {
+    font-size: 13px; color: var(--muted, #8b949e);
+}
+.otp-resend button {
+    background: none; border: none;
+    color: #34d399; cursor: pointer;
+    font-size: 13px; font-weight: 600;
+    padding: 0; text-decoration: underline;
+}
+.otp-resend button:disabled { color: var(--muted, #8b949e); cursor:default; text-decoration:none; }
+
+/* countdown timer */
+#otpTimer { color: var(--muted, #8b949e); font-size: 12px; margin-top: 10px; }
+</style>
+<style>
+/* ══════════════════════════════════════════════════════════════
+   Register page — identical background to Login page
+   ══════════════════════════════════════════════════════════════ */
+
+/* 1. Same animated radial glows as the main body + login  */
+body{
+    background-image:
+        /* top-right blue accent */
+        radial-gradient(ellipse at 82% 5%,  rgba(96,165,250,.09)  0%, transparent 50%),
+        /* bottom-left green accent */
+        radial-gradient(ellipse at 12% 92%, rgba(52,211,153,.08)  0%, transparent 52%),
+        /* centre subtle warm pulse */
+        radial-gradient(ellipse at 50% 50%, rgba(52,211,153,.03)  0%, transparent 70%),
+        /* global grid from style.css */
+        linear-gradient(rgba(255,255,255,.022) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.022) 1px, transparent 1px);
+    background-size: auto, auto, auto, 48px 48px, 48px 48px;
+    background-attachment: fixed;
+    background-color: var(--bg);
+}
+
+/* 2. Full-viewport centering shell — same as .form-shell in style.css */
+.form-shell{
+    min-height: calc(100vh - 64px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+}
+
+/* 3. Wider card (register has more fields) */
+.form-container{
+    width: 460px;
+    max-width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow:
+        0 24px 60px rgba(0,0,0,.55),
+        0 0 0 1px rgba(52,211,153,.05),
+        inset 0 1px 0 rgba(255,255,255,.04);
+    overflow: hidden;
+}
+
+/* 4. Terminal-style header bar — same pattern as login */
+.form-header{
+    background: linear-gradient(90deg, var(--surface-2) 0%, var(--surface-3) 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.form-brand{
+    margin-left: auto;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--muted-2);
+    letter-spacing: .04em;
+}
+
+/* 5. Form body */
+.form-body{ padding: 30px 28px 36px; }
+.form-body h2{
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+.form-body .form-sub{
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 24px;
+}
+
+/* 6. Two-column grid for name + role */
+.field-row{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+/* 7. Submit button — glowing green, matches login */
+#submitBtn{
+    width: 100%;
+    margin-top: 8px;
+    padding: 13px;
+    background: var(--green);
+    color: #06231a;
+    border: none;
+    border-radius: 9px;
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+#submitBtn:hover:not(:disabled){
+    background: #2bbd8a;
+    box-shadow: 0 0 22px rgba(52,211,153,.28);
+    transform: translateY(-1px);
+}
+#submitBtn:disabled{ opacity:.6; cursor:not-allowed; transform:none; }
+
+/* 8. "already a member?" divider */
+.form-divider{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 20px 0;
+    color: var(--muted-2);
+    font-size: 12px;
+    font-family: var(--font-mono);
+}
+.form-divider::before,
+.form-divider::after{
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border-soft);
+}
+
+/* 9. Step-progress dots */
+.reg-steps{
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    margin-bottom: 22px;
+}
+.reg-step{
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--border);
+    transition: .25s ease;
+}
+.reg-step.active{
+    background: var(--green);
+    box-shadow: 0 0 8px rgba(52,211,153,.5);
+    width: 18px;
+    border-radius: 3px;
+}
+
+/* 10. Inputs — same dark tint as login inputs */
+.field input,
+.field select{
+    background: var(--surface-2) !important;
+    border-color: var(--border) !important;
+}
+.field input:focus,
+.field select:focus{
+    border-color: var(--green) !important;
+    background: var(--surface-3) !important;
+    box-shadow: 0 0 0 3px rgba(52,211,153,.08) !important;
+}
+
+/* 11. Mobile — stack two-column grid, tighten padding */
+@media (max-width: 500px){
+    .field-row{ grid-template-columns: 1fr; }
+    .form-body{ padding: 22px 18px 28px; }
+    .form-shell{ padding: 24px 14px; }
+}
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="container">
+        <a href="index.html" class="logo"><span class="bracket">&lt;</span>DGTechQA<span class="bracket">/&gt;</span></a>
+        <div class="auth-buttons">
+            <a href="login.html" class="login-btn">Log in</a>
+        </div>
+    </div>
+</nav>
+
+<div class="form-shell">
+    <div class="form-container">
+        <div class="form-header">
+            <span class="terminal-dot red"></span>
+            <span class="terminal-dot amber"></span>
+            <span class="terminal-dot green"></span>
+            <span class="terminal-title" style="margin-left:4px;">register.sh</span>
+            <span class="form-brand">DGTechQA v2.0</span>
+        </div>
+
+        <div class="form-body">
+            <div class="reg-steps">
+                <div class="reg-step active" id="step1"></div>
+                <div class="reg-step" id="step2"></div>
+                <div class="reg-step" id="step3"></div>
+            </div>
+
+            <h2>Create your account</h2>
+            <p class="form-sub">Join the tester community — takes less than a minute.</p>
+
+            <form id="registerForm" novalidate>
+
+                <div class="field-row">
+                    <div class="field" id="nameField">
+                        <label for="name">Full name</label>
+                        <input type="text" id="name" name="name"
+                               placeholder="e.g. Raj Sharma"
+                               autocomplete="name" required>
+                        <span class="field-error">Enter your full name.</span>
+                    </div>
+
+                    <div class="field" id="roleField">
+                        <label for="role">Tester type</label>
+                        <input type="text" id="role" name="role"
+                               placeholder="e.g. Automation Tester"
+                               required>
+                        <span class="field-error">Enter your tester type.</span>
+                    </div>
+                </div>
+
+                <div class="field" id="emailField">
+                    <label for="email">Email address</label>
+                    <input type="email" id="email" name="email"
+                           placeholder="you@example.com"
+                           autocomplete="email" required>
+                    <span class="field-error">Enter a valid email address.</span>
+                </div>
+
+                <div class="field" id="passwordField">
+                    <label for="password">Password</label>
+                    <div class="pass-toggle-wrap">
+                        <input type="password" id="password" name="password"
+                               placeholder="Min. 6 characters"
+                               autocomplete="new-password" required>
+                        <button type="button" class="pass-toggle" id="togglePass">SHOW</button>
+                    </div>
+                    <span class="field-error">Password must be at least 6 characters.</span>
+                </div>
+
+                <!-- Google reCAPTCHA v2 widget -->
+                <div class="field" id="captchaField" style="margin: 12px 0 4px;">
+                    <div class="g-recaptcha"
+                         data-sitekey="6Ld-aC0tAAAAAEYFQOI3ysw2EUy_VFVz1z-kCq9r"
+                         data-theme="dark"
+                         data-callback="onCaptchaSuccess"
+                         data-expired-callback="onCaptchaExpired">
+                    </div>
+                    <span class="field-error" id="captchaError" style="display:none;">Please complete the CAPTCHA.</span>
+                </div>
+
+                <button type="submit" id="submitBtn">Create Account →</button>
+
+                <div class="form-toast" id="formToast"></div>
+            </form>
+
+            <div class="form-divider">already a member?</div>
+
+            <div class="form-footer-link" style="text-align:center;margin-top:0;">
+                <a href="login.html">Log in to your account →</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+const form       = document.getElementById("registerForm");
+const submitBtn  = document.getElementById("submitBtn");
+const toast      = document.getElementById("formToast");
+const togglePass = document.getElementById("togglePass");
+const passInput  = document.getElementById("password");
+
+// reCAPTCHA callbacks
+let captchaVerified = false;
+function onCaptchaSuccess(token) {
+    captchaVerified = true;
+    document.getElementById("captchaError").style.display = "none";
+    document.getElementById("captchaField").classList.remove("has-error");
+}
+function onCaptchaExpired() { captchaVerified = false; }
+
+// Step indicator
+const inputs = ['name','email','role','password'];
+function updateSteps(){
+    const filled = inputs.filter(id => document.getElementById(id).value.trim().length > 0).length;
+    ['step1','step2','step3'].forEach((id,i) => {
+        document.getElementById(id).classList.toggle('active', filled > i * 1.2);
+    });
+}
+inputs.forEach(id => document.getElementById(id).addEventListener('input', updateSteps));
+
+togglePass.addEventListener("click", () => {
+    const show = passInput.type === "password";
+    passInput.type = show ? "text" : "password";
+    togglePass.textContent = show ? "HIDE" : "SHOW";
+});
+
+function setError(id, show){ document.getElementById(id).classList.toggle("has-error", show); }
+function showToast(msg, err){
+    toast.textContent = msg;
+    toast.className = "form-toast show " + (err ? "err" : "ok");
+}
+
+// ── OTP Modal logic ──────────────────────────────────────────────────────────
+const otpOverlay   = document.getElementById("otpOverlay");
+const otpVerifyBtn = document.getElementById("otpVerifyBtn");
+const otpResendBtn = document.getElementById("otpResendBtn");
+const otpErrorEl   = document.getElementById("otpError");
+const otpDigits    = Array.from(document.querySelectorAll(".otp-digit"));
+let   pendingFormData = null;
+let   countdownTimer  = null;
+
+// Auto-advance between digit boxes
+otpDigits.forEach((input, i) => {
+    input.addEventListener("input", e => {
+        const val = e.target.value.replace(/\D/g, "");
+        e.target.value = val.slice(-1);
+        e.target.classList.toggle("filled", val.length > 0);
+        if (val && i < 4) otpDigits[i + 1].focus();
+        clearOtpError();
+    });
+    input.addEventListener("keydown", e => {
+        if (e.key === "Backspace" && !input.value && i > 0) {
+            otpDigits[i - 1].value = "";
+            otpDigits[i - 1].classList.remove("filled");
+            otpDigits[i - 1].focus();
+        }
+        // Allow paste
+        if (e.key === "v" && (e.ctrlKey || e.metaKey)) return;
+    });
+    input.addEventListener("paste", e => {
+        e.preventDefault();
+        const pasted = (e.clipboardData || window.clipboardData).getData("text").replace(/\D/g, "").slice(0, 5);
+        pasted.split("").forEach((ch, j) => {
+            if (otpDigits[j]) {
+                otpDigits[j].value = ch;
+                otpDigits[j].classList.add("filled");
+            }
+        });
+        if (otpDigits[Math.min(pasted.length, 4)]) otpDigits[Math.min(pasted.length, 4)].focus();
+    });
+});
+
+function getOtpValue(){ return otpDigits.map(d => d.value).join(""); }
+
+function clearOtpError(){
+    otpErrorEl.textContent = "";
+    otpErrorEl.classList.remove("show");
+}
+function showOtpError(msg){
+    otpErrorEl.textContent = msg;
+    otpErrorEl.classList.add("show");
+    // Shake digits
+    otpDigits.forEach(d => { d.classList.add("has-error"); setTimeout(() => d.classList.remove("has-error"), 500); });
+}
+
+function startCountdown(seconds = 60){
+    clearInterval(countdownTimer);
+    let remaining = seconds;
+    document.getElementById("otpTimer").style.display = "block";
+    otpResendBtn.disabled = true;
+    document.getElementById("otpCountdown").textContent = remaining;
+    countdownTimer = setInterval(() => {
+        remaining--;
+        document.getElementById("otpCountdown").textContent = remaining;
+        if (remaining <= 0) {
+            clearInterval(countdownTimer);
+            otpResendBtn.disabled = false;
+            document.getElementById("otpTimer").style.display = "none";
+        }
+    }, 1000);
+}
+
+function openOtpModal(email){
+    document.getElementById("otpEmailDisplay").textContent = email;
+    otpDigits.forEach(d => { d.value = ""; d.classList.remove("filled", "has-error"); });
+    clearOtpError();
+    otpOverlay.classList.add("show");
+    startCountdown(60);
+    setTimeout(() => otpDigits[0].focus(), 100);
+}
+
+// Resend
+otpResendBtn.addEventListener("click", async () => {
+    if (!pendingFormData) return;
+    otpResendBtn.disabled = true;
+    clearOtpError();
+    try {
+        const fd = new FormData();
+        fd.append("email", pendingFormData.get("email"));
+        fd.append("name",  pendingFormData.get("name"));
+        const res  = await fetch("send-otp.php", { method:"POST", body: fd });
+        const data = await res.json();
+        if (data.status === "success") {
+            otpDigits.forEach(d => { d.value = ""; d.classList.remove("filled"); });
+            startCountdown(60);
+        } else {
+            showOtpError(data.message);
+            startCountdown(30);
+        }
+    } catch {
+        showOtpError("Could not resend. Please try again.");
+        startCountdown(30);
+    }
+});
+
+// Verify button
+otpVerifyBtn.addEventListener("click", async () => {
+    const otp = getOtpValue();
+    if (otp.length < 5) { showOtpError("Enter all 5 digits."); return; }
+
+    otpVerifyBtn.disabled = true;
+    otpVerifyBtn.textContent = "Verifying…";
+
+    const email = pendingFormData.get("email");
+    try {
+        const fd = new FormData();
+        fd.append("email", email);
+        fd.append("otp",   otp);
+        const res  = await fetch("verify-otp.php", { method:"POST", body: fd });
+        const data = await res.json();
+
+        if (data.status !== "success") {
+            otpVerifyBtn.disabled = false;
+            otpVerifyBtn.textContent = "Verify & Create Account";
+            showOtpError(data.message);
+            return;
+        }
+
+        // OTP verified — now submit registration
+        otpVerifyBtn.textContent = "Creating account…";
+        const res2  = await fetch("register.php", { method:"POST", body: pendingFormData });
+        const data2 = await res2.json();
+
+        if (data2.status === "success") {
+            otpOverlay.classList.remove("show");
+            clearInterval(countdownTimer);
+            showToast("✓ Account created! Redirecting to login…", false);
+            setTimeout(() => { window.location.href = "login.html"; }, 1500);
+        } else {
+            otpVerifyBtn.disabled = false;
+            otpVerifyBtn.textContent = "Verify & Create Account";
+            otpOverlay.classList.remove("show");
+            clearInterval(countdownTimer);
+            submitBtn.disabled = false;
+            submitBtn.textContent = "Create Account →";
+            showToast(data2.message, true);
+        }
+    } catch {
+        otpVerifyBtn.disabled = false;
+        otpVerifyBtn.textContent = "Verify & Create Account";
+        showOtpError("Server error. Please try again.");
+    }
+});
+
+// ── Main form submit: validate → send OTP → open modal ──────────────────────
+form.addEventListener("submit", async function(e){
+    e.preventDefault();
+
+    const name     = document.getElementById("name").value.trim();
+    const email    = document.getElementById("email").value.trim();
+    const role     = document.getElementById("role").value.trim();
+    const password = passInput.value;
+    const emailRE  = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    let valid = true;
+
+    ['nameField','emailField','roleField','passwordField'].forEach(id => setError(id, false));
+
+    if(name.length < 2)       { setError("nameField", true);     valid = false; }
+    if(!emailRE.test(email))  { setError("emailField", true);    valid = false; }
+    if(role.length < 2)       { setError("roleField", true);     valid = false; }
+    if(password.length < 6)   { setError("passwordField", true); valid = false; }
+
+    if(!valid){ showToast("Please fix the highlighted fields.", true); return; }
+
+    // Validate reCAPTCHA
+    const captchaToken = grecaptcha.getResponse();
+    if(!captchaToken){
+        document.getElementById("captchaField").classList.add("has-error");
+        document.getElementById("captchaError").style.display = "block";
+        showToast("Please complete the CAPTCHA verification.", true);
+        return;
+    }
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Sending code…";
+
+    ['step1','step2','step3'].forEach(id => document.getElementById(id).classList.add('active'));
+
+    // Build FormData to reuse on final submission
+    pendingFormData = new FormData(form);
+    pendingFormData.append("g-recaptcha-response", captchaToken);
+
+    // Send OTP
+    try {
+        const fd = new FormData();
+        fd.append("email", email);
+        fd.append("name",  name);
+        const res  = await fetch("send-otp.php", { method:"POST", body: fd });
+        const data = await res.json();
+
+        if (data.status === "success") {
+            submitBtn.disabled = false;
+            submitBtn.textContent = "Create Account →";
+            openOtpModal(email);
+        } else {
+            submitBtn.disabled = false;
+            submitBtn.textContent = "Create Account →";
+            grecaptcha.reset();
+            captchaVerified = false;
+            if(data.message.toLowerCase().includes("email") || data.message.toLowerCase().includes("exists")){
+                setError("emailField", true);
+            }
+            showToast(data.message, true);
+        }
+    } catch {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Create Account →";
+        grecaptcha.reset();
+        captchaVerified = false;
+        showToast("Cannot connect to server.", true);
+    }
+});
+</script>
+
+<!-- ── OTP Verification Modal ───────────────────────────────────── -->
+<div id="otpOverlay">
+    <div id="otpModal" role="dialog" aria-modal="true" aria-labelledby="otpTitle">
+        <div class="otp-icon">✉️</div>
+        <h3 id="otpTitle">Verify your email</h3>
+        <p class="otp-sub">We sent a 5-digit code to<br><strong id="otpEmailDisplay"></strong></p>
+
+        <div class="otp-inputs">
+            <input type="tel" maxlength="1" class="otp-digit" inputmode="numeric" pattern="[0-9]" autocomplete="off">
+            <input type="tel" maxlength="1" class="otp-digit" inputmode="numeric" pattern="[0-9]" autocomplete="off">
+            <input type="tel" maxlength="1" class="otp-digit" inputmode="numeric" pattern="[0-9]" autocomplete="off">
+            <input type="tel" maxlength="1" class="otp-digit" inputmode="numeric" pattern="[0-9]" autocomplete="off">
+            <input type="tel" maxlength="1" class="otp-digit" inputmode="numeric" pattern="[0-9]" autocomplete="off">
+        </div>
+
+        <div id="otpError"></div>
+
+        <button id="otpVerifyBtn" type="button">Verify &amp; Create Account</button>
+
+        <div class="otp-resend">
+            Didn't receive it?
+            <button id="otpResendBtn" type="button" disabled>Resend code</button>
+        </div>
+        <div id="otpTimer">Resend available in <span id="otpCountdown">60</span>s</div>
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard — DGTechQA</title>
+<link rel="stylesheet" href="style.css?v=2.1">
+<!-- navbar.js fires FIRST; if not logged in → redirect to login.html before page renders -->
+<script src="navbar.js" data-page="protected"></script>
+<style>
+/* ── Dashboard v3 — mobile-first redesign ── */
+
+/* Hide everything until auth confirmed — prevents flash of content for guests */
+body.db-loading { visibility: hidden; }
+
+/* Header */
+.db-header{
+    background:linear-gradient(135deg,var(--surface) 0%,var(--surface-2) 100%);
+    border-bottom:1px solid var(--border-soft);
+    padding:28px 0 0;
+}
+.db-top{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:16px;
+    margin-bottom:24px;
+}
+.db-greet{
+    display:flex;
+    align-items:center;
+    gap:14px;
+}
+.db-avatar{
+    width:52px;height:52px;
+    border-radius:14px;
+    background:var(--green);
+    color:#06231a;
+    font-family:var(--font-display);
+    font-weight:700;font-size:20px;
+    display:flex;align-items:center;justify-content:center;
+    flex-shrink:0;
+    box-shadow:0 0 20px rgba(52,211,153,.3);
+}
+.db-greet-text h1{
+    font-family:var(--font-display);
+    font-size:clamp(18px,3vw,24px);
+    font-weight:700;letter-spacing:-.01em;
+    margin-bottom:4px;
+}
+.db-greet-text span{
+    font-family:var(--font-mono);
+    font-size:12px;color:var(--muted);
+}
+.db-badge{
+    display:inline-flex;align-items:center;gap:6px;
+    background:var(--amber-dim);color:var(--amber);
+    border:1px solid rgba(251,191,36,.2);
+    padding:7px 14px;border-radius:100px;
+    font-family:var(--font-mono);font-size:12px;font-weight:600;
+    white-space:nowrap;
+}
+
+/* Stat tiles */
+.db-stats{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:12px;
+    padding-bottom:0;
+}
+.db-stat{
+    background:var(--bg);
+    border:1px solid var(--border);
+    border-top:2px solid var(--border);
+    border-radius:12px 12px 0 0;
+    padding:16px 16px 18px;
+    transition:.2s ease;
+    cursor:default;
+}
+.db-stat:hover{ border-top-color:var(--green); }
+.db-stat-top{
+    display:flex;align-items:center;
+    justify-content:space-between;margin-bottom:10px;
+}
+.db-stat-ico{ font-size:18px; }
+.db-stat-delta{
+    font-family:var(--font-mono);font-size:10px;font-weight:700;
+    padding:2px 7px;border-radius:100px;
+}
+.db-stat-delta.up{ background:var(--green-dim);color:var(--green); }
+.db-stat-delta.flat{ background:var(--surface-2);color:var(--muted-2); }
+.db-stat-num{
+    font-family:var(--font-mono);font-size:28px;
+    font-weight:700;color:var(--text);line-height:1;
+}
+.db-stat-label{ font-size:11.5px;color:var(--muted);margin-top:5px; }
+
+/* Main grid */
+.db-body{ padding:28px 0 56px; }
+.db-grid{
+    display:grid;
+    grid-template-columns:1.4fr 1fr;
+    gap:20px;
+}
+
+/* Panels */
+.db-panel{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:14px;
+    overflow:hidden;
+    box-shadow:0 2px 12px rgba(0,0,0,.25);
+}
+.db-panel-head{
+    display:flex;align-items:center;
+    justify-content:space-between;
+    padding:16px 20px;
+    border-bottom:1px solid var(--border-soft);
+    background:var(--surface-2);
+}
+.db-panel-head h3{
+    font-family:var(--font-display);
+    font-size:14.5px;font-weight:700;
+    display:flex;align-items:center;gap:8px;
+}
+.db-panel-link{
+    font-family:var(--font-mono);font-size:11.5px;
+    color:var(--muted);transition:.15s;
+}
+.db-panel-link:hover{ color:var(--green); }
+
+/* Quick-nav tiles — full row of 6 shortcuts (replaces menu bar) */
+.db-quicknav{
+    grid-column:1 / -1;
+    display:grid;
+    grid-template-columns:repeat(6,1fr);
+    gap:12px;
+}
+.db-qn-tile{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:18px 16px;
+    display:flex;flex-direction:column;
+    align-items:flex-start;gap:10px;
+    text-decoration:none;
+    transition:.2s ease;
+    box-shadow:0 2px 8px rgba(0,0,0,.2);
+}
+.db-qn-tile:hover{
+    border-color:var(--green);
+    background:var(--surface-2);
+    transform:translateY(-2px);
+    box-shadow:0 6px 20px rgba(52,211,153,.1);
+}
+.db-qn-ico{
+    font-size:24px;
+    width:44px;height:44px;
+    background:var(--surface-2);
+    border:1px solid var(--border);
+    border-radius:10px;
+    display:flex;align-items:center;justify-content:center;
+}
+.db-qn-label{
+    font-family:var(--font-display);
+    font-size:13px;font-weight:700;
+    color:var(--text);
+}
+.db-qn-sub{
+    font-size:11px;color:var(--muted);
+    font-family:var(--font-mono);
+}
+
+/* Today's site-wide digest strip */
+.db-digest{
+    grid-column:1 / -1;
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:14px 20px;
+    display:flex;gap:24px;align-items:center;flex-wrap:wrap;
+    box-shadow:0 2px 8px rgba(0,0,0,.2);
+}
+.db-digest-title{
+    font-family:var(--font-mono);font-size:11px;font-weight:700;
+    color:var(--muted-2);text-transform:uppercase;letter-spacing:.06em;
+    flex-shrink:0;
+}
+.db-digest-stat{
+    display:flex;align-items:center;gap:7px;
+}
+.db-digest-stat .num{
+    font-family:var(--font-mono);font-size:18px;font-weight:700;color:var(--green);
+}
+.db-digest-stat .lbl{
+    font-size:12px;color:var(--muted);
+}
+
+/* Activity */
+.act-list{ padding:8px 20px 16px; }
+.act-row{
+    display:flex;gap:12px;
+    padding:12px 0;
+    border-bottom:1px solid var(--border-soft);
+}
+.act-row:last-child{ border:none; }
+.act-dot-col{ display:flex;flex-direction:column;align-items:center;flex-shrink:0; }
+.act-dot{
+    width:8px;height:8px;border-radius:50%;
+    background:var(--green);box-shadow:0 0 6px var(--green);
+    margin-top:5px;flex-shrink:0;
+}
+.act-dot.amber{ background:var(--amber);box-shadow:0 0 6px var(--amber); }
+.act-dot.blue{ background:var(--blue);box-shadow:0 0 6px var(--blue); }
+.act-line{ width:1px;flex:1;background:var(--border-soft);margin-top:4px; }
+.act-body{ flex:1;min-width:0; }
+.act-body p{ font-size:13px;color:var(--text);line-height:1.45; }
+.act-body p strong{ font-weight:600; }
+.act-time{ font-family:var(--font-mono);font-size:11px;color:var(--muted-2);margin-top:3px;display:block; }
+
+/* Job mini */
+.job-list{ padding:8px 20px 16px;display:flex;flex-direction:column;gap:10px; }
+.job-mini{
+    display:flex;gap:12px;align-items:center;
+    padding:12px;
+    border:1px solid var(--border-soft);
+    border-radius:10px;transition:.15s;
+}
+.job-mini:hover{ background:var(--surface-2);border-color:var(--border); }
+.job-logo{
+    font-size:20px;width:38px;height:38px;
+    background:var(--surface-2);border:1px solid var(--border);
+    border-radius:8px;display:flex;align-items:center;justify-content:center;
+    flex-shrink:0;
+}
+.job-mini-body{ flex:1;min-width:0; }
+.job-mini-body h4{ font-size:13px;font-weight:600;margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis; }
+.job-mini-body p{ font-size:11.5px;color:var(--muted); }
+.job-match{
+    flex-shrink:0;font-family:var(--font-mono);font-size:11px;
+    font-weight:700;color:var(--green);
+    background:var(--green-dim);padding:3px 8px;border-radius:100px;
+}
+
+/* Flashcard */
+.fc-panel{ grid-column:1 / -1; }
+.fc-wrap{
+    padding:22px;
+    display:grid;
+    grid-template-columns:1fr 190px;
+    gap:22px;
+    align-items:center;
+}
+.fc-scene{ perspective:1200px; }
+.fc{
+    position:relative;height:210px;
+    border-radius:14px;cursor:pointer;
+    transition:transform .5s cubic-bezier(.4,.2,.2,1);
+    transform-style:preserve-3d;
+}
+.fc.flipped{ transform:rotateY(180deg); }
+.fc-face{
+    position:absolute;inset:0;
+    backface-visibility:hidden;
+    border-radius:14px;border:1px solid var(--border);
+    padding:22px;display:flex;flex-direction:column;justify-content:center;
+}
+.fc-front{
+    background:radial-gradient(circle at 85% 0%,rgba(52,211,153,.08),transparent 55%),var(--surface-2);
+}
+.fc-back{
+    background:radial-gradient(circle at 15% 100%,rgba(96,165,250,.09),transparent 55%),var(--surface-2);
+    transform:rotateY(180deg);
+}
+.fc-eyebrow{
+    font-family:var(--font-mono);font-size:10.5px;
+    text-transform:uppercase;letter-spacing:.06em;
+    color:var(--muted-2);margin-bottom:10px;
+}
+.fc-q{ font-family:var(--font-display);font-size:17px;font-weight:700;line-height:1.35; }
+.fc-a{ font-size:13.5px;color:var(--text);line-height:1.55; }
+.fc-tap{
+    position:absolute;bottom:14px;right:18px;
+    font-family:var(--font-mono);font-size:10.5px;color:var(--muted-2);
+}
+.fc-controls{ display:flex;flex-direction:column;gap:9px; }
+.fc-prog{ font-family:var(--font-mono);font-size:11.5px;color:var(--muted);margin-bottom:2px; }
+.fc-btn{
+    width:100%;padding:10px 8px;border-radius:8px;
+    font-size:12.5px;font-weight:600;
+    border:1px solid var(--border);background:transparent;
+    color:var(--text);cursor:pointer;transition:.15s;
+}
+.fc-btn:hover{ background:var(--surface-3); }
+.fc-btn.know{ border-color:var(--green-dim);color:var(--green); }
+.fc-btn.know:hover{ background:var(--green-dim); }
+.fc-btn.practice{ border-color:var(--amber-dim);color:var(--amber); }
+.fc-btn.practice:hover{ background:var(--amber-dim); }
+.fc-btn.next{ background:var(--green);color:#ffffff;border-color:var(--green); }
+.fc-btn.next:hover{ background:#2bbd8a; }
+.fc-score{ display:flex;gap:8px;margin-top:2px; }
+.fc-score span{
+    flex:1;text-align:center;
+    font-family:var(--font-mono);font-size:10.5px;
+    color:var(--muted-2);
+    background:var(--surface);border:1px solid var(--border-soft);
+    border-radius:7px;padding:5px 4px;
+}
+.fc-score b{ display:block;font-size:13px;color:var(--text); }
+
+/* ── COMMUNITY CARDS (blogs / interview Qs / jobs) ── */
+.community-card{
+    background:var(--bg);border:1px solid var(--border);
+    border-radius:10px;padding:14px;transition:.15s;
+    display:flex;flex-direction:column;gap:6px;
+}
+.cc-top{ display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:2px; }
+.cc-tag{
+    font-family:var(--font-mono);font-size:10px;font-weight:600;
+    color:var(--green);background:var(--green-dim);
+    padding:2px 8px;border-radius:100px;
+}
+.cc-tag--blue{ color:var(--blue,#60a5fa);background:rgba(96,165,250,.12); }
+.cc-diff{ font-family:var(--font-mono);font-size:10px;font-weight:600;padding:2px 7px;border-radius:100px; }
+.cc-diff--beginner{ color:#34d399;background:rgba(52,211,153,.12); }
+.cc-diff--intermediate{ color:var(--amber);background:var(--amber-dim); }
+.cc-diff--advanced{ color:#f87171;background:rgba(248,113,113,.12); }
+.cc-author{
+    font-family:var(--font-mono);font-size:10px;color:var(--muted-2);
+    background:var(--surface-2);border:1px solid var(--border-soft);
+    padding:2px 8px;border-radius:100px;margin-left:auto;
+}
+.cc-title{ font-size:13px;font-weight:600;line-height:1.35;color:var(--text); }
+.cc-body{ font-size:12px;color:var(--muted);line-height:1.45; }
+.cc-answer{ font-size:12px;color:var(--text);line-height:1.45;border-left:2px solid var(--border);padding-left:8px; }
+.cc-tags{ display:flex;flex-wrap:wrap;gap:4px;margin-top:2px; }
+.cc-pill{
+    font-family:var(--font-mono);font-size:10px;color:var(--muted-2);
+    background:var(--surface-2);border:1px solid var(--border-soft);
+    padding:1px 6px;border-radius:4px;
+}
+.cc-meta{ font-family:var(--font-mono);font-size:10.5px;color:var(--muted-2);margin-top:4px; }
+
+/* ── MOBILE RESPONSIVE ── */
+@media(max-width:1100px){
+    .db-quicknav{ grid-template-columns:repeat(3,1fr); }
+}
+@media(max-width:980px){
+    .db-stats{ grid-template-columns:repeat(2,1fr); }
+    .db-grid{ grid-template-columns:1fr; }
+    .db-quicknav{ grid-template-columns:repeat(3,1fr); }
+    .fc-wrap{ grid-template-columns:1fr; }
+    .fc-controls{ flex-direction:row;flex-wrap:wrap; }
+    .fc-btn{ width:auto;flex:1; }
+    .fc-score{ order:10;width:100%; }
+    .fc-prog{ width:100%; }
+}
+@media(max-width:600px){
+    .db-stats{ grid-template-columns:repeat(2,1fr); gap:8px; }
+    .db-stat-num{ font-size:22px; }
+    .db-top{ flex-direction:column;align-items:flex-start; }
+    .db-quicknav{ grid-template-columns:repeat(2,1fr);gap:8px; }
+    .db-qn-tile{ padding:14px 12px; }
+    .db-qn-ico{ width:38px;height:38px;font-size:20px; }
+    .db-grid{ gap:14px; }
+    .fc-wrap{ padding:16px; gap:16px; }
+    .fc{ height:200px; }
+    .fc-q{ font-size:15px; }
+    .db-body{ padding:16px 0 40px; }
+    .db-panel-head{ padding:13px 15px; }
+    .act-list,.job-list{ padding:6px 14px 14px; }
+    .job-mini-body h4{ font-size:12px; }
+    .db-digest{ gap:14px; }
+}
+@media(max-width:400px){
+    .db-stats{ grid-template-columns:1fr 1fr; }
+    .db-quicknav{ grid-template-columns:1fr 1fr; }
+    .db-badge{ display:none; }
+}
+</style>
+</head>
+<body class="db-loading">
+
+<div class="statusbar">
+    <div class="container">
+        <div class="status-left">
+            <span class="status-item"><span class="dot"></span> All systems operational</span>
+            <span class="status-item hide-mobile"><span class="dot"></span> <span id="statActive">…</span> testers online</span>
+            <span class="status-item hide-mobile"><span class="dot amber"></span> <span id="statToday">…</span> posts today</span>
+        </div>
+        <div class="status-item" id="clock">--:--:--</div>
+    </div>
+</div>
+
+<!-- ── NAVBAR: menu items hidden on dashboard — all nav is in the Quick-Nav tiles below ── -->
+<nav class="navbar">
+    <div class="container">
+        <a href="index.html" class="logo"><span class="bracket">&lt;</span>DGTechQA<span class="bracket">/&gt;</span></a>
+        <!-- No menu ul on the dashboard — navigation lives in Quick-Nav tiles -->
+        <div class="auth-buttons" id="navAuthArea"><!-- filled by navbar.js --></div>
+    </div>
+</nav>
+
+<!-- Dashboard Header -->
+<div class="db-header">
+    <div class="container">
+        <div class="db-top">
+            <div class="db-greet">
+                <div class="db-avatar" id="dbAvatar">?</div>
+                <div class="db-greet-text">
+                    <h1 id="dbName">Welcome back!</h1>
+                    <span id="dbRole">Loading your profile…</span>
+                </div>
+            </div>
+            <div class="db-badge" id="dbBadge">
+                <span>🔥</span><span>Active member</span>
+            </div>
+        </div>
+        <!-- Stat tiles -->
+        <div class="db-stats" id="dbStats"></div>
+    </div>
+</div>
+
+<!-- Body -->
+<div class="db-body">
+    <div class="container">
+
+        <!-- ── TODAY'S SITE-WIDE DIGEST — blogs + interview Qs added today ── -->
+        <div class="db-digest" id="dbDigest" style="margin-bottom:20px;">
+            <span class="db-digest-title">📅 Today on DGTechQA</span>
+            <div class="db-digest-stat">
+                <span class="num" id="digestBlogs">…</span>
+                <span class="lbl">new blog posts</span>
+            </div>
+            <div class="db-digest-stat">
+                <span class="num" id="digestQuestions">…</span>
+                <span class="lbl">new interview Qs</span>
+            </div>
+            <div class="db-digest-stat">
+                <span class="num" id="digestJobs">…</span>
+                <span class="lbl">new jobs posted</span>
+            </div>
+            <div class="db-digest-stat">
+                <span class="num" id="digestTesters">…</span>
+                <span class="lbl">testers online</span>
+            </div>
+            <div class="db-digest-stat">
+                <span class="num" id="digestNew">…</span>
+                <span class="lbl">new members today</span>
+            </div>
+        </div>
+
+        <!-- ── QUICK NAVIGATION TILES (replaces the menu bar on this page) ── -->
+        <div class="db-quicknav" style="margin-bottom:20px;">
+            <a href="interviews.html" class="db-qn-tile">
+                <div class="db-qn-ico">🎯</div>
+                <div>
+                    <div class="db-qn-label">Interview Qs</div>
+                    <div class="db-qn-sub" id="qnInterviews">loading…</div>
+                </div>
+            </a>
+            <a href="blogs.html" class="db-qn-tile">
+                <div class="db-qn-ico">📚</div>
+                <div>
+                    <div class="db-qn-label">Blogs</div>
+                    <div class="db-qn-sub" id="qnBlogs">loading…</div>
+                </div>
+            </a>
+            <a href="jobs.html" class="db-qn-tile">
+                <div class="db-qn-ico">💼</div>
+                <div>
+                    <div class="db-qn-label">QA Jobs</div>
+                    <div class="db-qn-sub" id="qnJobs">loading…</div>
+                </div>
+            </a>
+            <a href="discussions.html" class="db-qn-tile">
+                <div class="db-qn-ico">👨‍💻</div>
+                <div>
+                    <div class="db-qn-label">Discussions</div>
+                    <div class="db-qn-sub">Community live</div>
+                </div>
+            </a>
+            <a href="automation.html" class="db-qn-tile">
+                <div class="db-qn-ico">🤖</div>
+                <div>
+                    <div class="db-qn-label">Automation</div>
+                    <div class="db-qn-sub">140 guides</div>
+                </div>
+            </a>
+            <a href="api-testing.html" class="db-qn-tile">
+                <div class="db-qn-ico">🔗</div>
+                <div>
+                    <div class="db-qn-label">API Testing</div>
+                    <div class="db-qn-sub">Practice live</div>
+                </div>
+            </a>
+        </div>
+
+        <div class="db-grid">
+
+            <!-- ── YOUR ACTIVITY — personal feed from MySQL ── -->
+            <div class="db-panel" style="grid-column:1 / -1;">
+                <div class="db-panel-head">
+                    <h3><span>🕒</span>Your recent activity</h3>
+                    <a href="#" class="db-panel-link">Full log →</a>
+                </div>
+                <div class="act-list" id="actList">
+                    <div style="padding:20px;color:var(--muted);font-size:13px;text-align:center;font-family:var(--font-mono);">Loading…</div>
+                </div>
+            </div>
+
+            <!-- ── TESTER BLOGS — all public, with author name ── -->
+            <div class="db-panel" id="blogsPanel" style="grid-column:1 / -1;">
+                <div class="db-panel-head">
+                    <h3><span>📝</span>Tester Blog Posts</h3>
+                    <a href="blogs.html" class="db-panel-link">View all → &nbsp; <small style="color:var(--green);font-size:10px;">(+ Add on blogs.html)</small></a>
+                </div>
+                <div id="blogsList" style="padding:12px 20px 16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;"></div>
+            </div>
+
+            <!-- ── INTERVIEW QUESTIONS — all public, with author name ── -->
+            <div class="db-panel" id="iqPanel" style="grid-column:1 / -1;">
+                <div class="db-panel-head">
+                    <h3><span>🎯</span>Interview Questions Added by Testers</h3>
+                    <a href="interviews.html" class="db-panel-link">View all → &nbsp; <small style="color:var(--green);font-size:10px;">(+ Add on interviews.html)</small></a>
+                </div>
+                <div id="iqList" style="padding:12px 20px 16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;"></div>
+            </div>
+
+            <!-- ── JOBS — tester-posted community jobs, with poster name ── -->
+            <div class="db-panel" id="jobsPanel" style="grid-column:1 / -1;">
+                <div class="db-panel-head">
+                    <h3><span>💼</span>Jobs Shared by Testers</h3>
+                    <a href="jobs.html" class="db-panel-link">View all → &nbsp; <small style="color:var(--green);font-size:10px;">(+ Post on jobs.html)</small></a>
+                </div>
+                <div class="job-list" id="jobsList"></div>
+            </div>
+
+            <!-- ── FLASHCARD — concept of the day ── -->
+            <div class="db-panel fc-panel">
+                <div class="db-panel-head">
+                    <h3><span>🧠</span>Concept of the day</h3>
+                    <a href="interviews.html" class="db-panel-link">Browse all →</a>
+                </div>
+                <div class="fc-wrap">
+                    <div class="fc-scene">
+                        <div class="fc" id="fc">
+                            <div class="fc-face fc-front">
+                                <div class="fc-eyebrow"><span id="fcTag">SELENIUM</span> · <span id="fcIdx">1 / 5</span></div>
+                                <div class="fc-q" id="fcQ">Loading…</div>
+                                <span class="fc-tap">tap to flip ↻</span>
+                            </div>
+                            <div class="fc-face fc-back">
+                                <div class="fc-eyebrow">Answer</div>
+                                <div class="fc-a" id="fcA">Loading…</div>
+                                <span class="fc-tap">tap to flip ↻</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="fc-controls">
+                        <div class="fc-prog" id="fcProg">Card 1 of 5</div>
+                        <button class="fc-btn know"     id="btnKnow">✓ I knew this</button>
+                        <button class="fc-btn practice" id="btnPractice">↻ Needs practice</button>
+                        <button class="fc-btn next"     id="btnNext">Next card →</button>
+                        <div class="fc-score">
+                            <span><b id="knownN">0</b>known</span>
+                            <span><b id="practiceN">0</b>practice</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<footer>
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="index.html" class="logo"><span class="bracket">&lt;</span>DGTechQA<span class="bracket">/&gt;</span></a>
+                <p>A community dashboard for QA engineers — interview prep, automation knowledge, job openings and honest tester discussions.</p>
+            </div>
+            <div class="footer-col">
+                <h5>Community</h5>
+                <a href="discussions.html">Discussions</a>
+                <a href="interviews.html">Interview Questions</a>
+                <a href="blogs.html">QA Blogs</a>
+            </div>
+            <div class="footer-col">
+                <h5>Testing</h5>
+                <a href="automation.html">Automation</a>
+                <a href="api-testing.html">API Testing</a>
+                <a href="performance.html">Performance</a>
+            </div>
+            <div class="footer-col">
+                <h5>Account</h5>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="logout.php">Log out</a>
+                <a href="jobs.html">QA Jobs</a>
+            </div>
+            <div class="footer-col footer-contact">
+                <h5>Contact</h5>
+                <p class="contact-name">Mr. Dnyaneshwar Ghate</p>
+                <p class="contact-role">Senior Automation Test Engineer</p>
+                <a href="tel:+919767101437" class="contact-line"><span class="ico">📞</span> +91 97671 01438</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2026 DGTechQA Community</span>
+            <span>build passing · v2.0</span>
+        </div>
+    </div>
+</footer>
+
+<script>
+/* ── FLASHCARD DECK (only static data kept — these are concept cards, not DB content) ── */
+const deck = [
+    { tag:"SELENIUM",   q:"What is a StaleElementReferenceException, and how do you handle it?", a:"Thrown when a cached element is no longer in the DOM. Fix: re-locate it right before use, or retry with a loop instead of caching the reference." },
+    { tag:"API",        q:"How do you validate a JSON schema in REST Assured?",                  a:"Use matchesJsonSchemaInClasspath() with a JSON Schema file. It checks structure and types, catching contract-breaking changes early." },
+    { tag:"MANUAL",     q:"Difference between smoke testing and sanity testing?",                 a:"Smoke = broad, shallow check after a new build. Sanity = narrow, deep check that a specific fix or change works as expected." },
+    { tag:"PLAYWRIGHT", q:"How does Playwright auto-waiting differ from Selenium explicit waits?",a:"Playwright auto-waits for elements to be visible, stable and enabled before acting. Selenium needs explicit WebDriverWait conditions." },
+    { tag:"SQL",        q:"How would you find duplicate records in a test results table?",        a:"GROUP BY the columns that define a duplicate and use HAVING COUNT(*) > 1 to surface rows with more than one match." }
+];
+
+/* ── WAIT FOR AUTH then reveal page ──
+   PERFORMANCE FIX: navbar.js now dispatches 'dgUserReady' the instant auth
+   is confirmed, so we no longer have to poll every 80ms (was up to 4s
+   worst case). The poll is kept only as a safety net in case this script
+   runs after navbar.js already fired the event. */
+let dashboardStarted = false;
+function startDashboard(u){
+    if (dashboardStarted) return;
+    dashboardStarted = true;
+    document.body.classList.remove('db-loading');
+    document.getElementById('dbAvatar').textContent = u.name.charAt(0).toUpperCase();
+    document.getElementById('dbName').textContent   = 'Welcome back, ' + u.name.split(' ')[0] + '!';
+    document.getElementById('dbRole').textContent   = 'role: ' + u.role;
+
+    renderStats();
+    renderActivity();
+    renderBlogs();
+    renderInterviewQuestions();
+    renderJobs();
+    loadSiteStats();
+}
+window.addEventListener('dgUserReady', e => startDashboard(e.detail));
+function waitUser(cb, t=0){
+    if (window.currentUser){ cb(window.currentUser); return; }
+    if (t > 50){ return; }
+    setTimeout(()=>waitUser(cb, t+1), 80);
+}
+waitUser(startDashboard);
+
+/* ── STAT TILES — personal counts from activity-api ── */
+async function renderStats() {
+    let qs=0, jobs_v=0, apps=0, myBlogs=0;
+    try {
+        const r = await fetch('activity-api.php');
+        const d = await r.json();
+        if (d.status === 'success') {
+            d.activity.forEach(a => {
+                if (a.type === 'interview' || a.type === 'practice') qs++;
+                if (a.type === 'job_view')  jobs_v++;
+                if (a.type === 'job_apply') apps++;
+                if (a.type === 'blog')      myBlogs++;
+            });
+        }
+    } catch(e){}
+
+    const statData = [
+        { icon:"🎯", label:"Questions practiced", value:qs,      delta: qs      ? `+${qs} total`   : "start now!",  trend: qs      ? "up":"flat" },
+        { icon:"💼", label:"Jobs viewed",          value:jobs_v,  delta: jobs_v  ? `+${jobs_v}`     : "browse jobs", trend: jobs_v  ? "up":"flat" },
+        { icon:"📨", label:"Applications sent",    value:apps,    delta: apps    ? `+${apps}`       : "apply now",   trend: apps    ? "up":"flat" },
+        { icon:"📝", label:"My blogs posted",      value:myBlogs, delta: myBlogs ? `+${myBlogs}`    : "write one!",  trend: myBlogs ? "up":"flat" }
+    ];
+    document.getElementById('dbStats').innerHTML = statData.map(s=>`
+        <div class="db-stat">
+            <div class="db-stat-top">
+                <span class="db-stat-ico">${s.icon}</span>
+                <span class="db-stat-delta ${s.trend}">${s.delta}</span>
+            </div>
+            <div class="db-stat-num">${s.value}</div>
+            <div class="db-stat-label">${s.label}</div>
+        </div>`).join('');
+}
+
+/* ── ACTIVITY FEED — personal, from MySQL ── */
+const dotColor = { blog:'green', interview:'green', job_view:'blue', job_apply:'amber', practice:'amber', login:'blue' };
+async function renderActivity() {
+    const el = document.getElementById('actList');
+    try {
+        const r = await fetch('activity-api.php');
+        const d = await r.json();
+        if (d.status === 'success' && d.activity.length) {
+            el.innerHTML = d.activity.slice(0,8).map((a,i,arr)=>`
+                <div class="act-row">
+                    <div class="act-dot-col">
+                        <div class="act-dot ${dotColor[a.type]||''}"></div>
+                        ${i<arr.length-1?'<div class="act-line"></div>':''}
+                    </div>
+                    <div class="act-body">
+                        <p>${escHtml(a.label)}</p>
+                        <span class="act-time">${fmtDate(a.created_at)}</span>
+                    </div>
+                </div>`).join('');
+            return;
+        }
+    } catch(e){}
+    el.innerHTML = `<div style="padding:20px;color:var(--muted);font-size:13px;text-align:center;">No activity yet — start practicing!</div>`;
+}
+
+/* ── SITE STATS — digest strip + quick-nav counts ── */
+async function loadSiteStats() {
+    try {
+        const r = await fetch('stats-api.php');
+        const d = await r.json();
+        if (d.status !== 'success') return;
+
+        const sa = document.getElementById('statActive');
+        const st = document.getElementById('statToday');
+        if (sa) sa.textContent = d.active_testers.toLocaleString();
+        if (st) st.textContent = (d.blogs_today + d.questions_today).toLocaleString();
+
+        const set = (id,val)=>{ const el=document.getElementById(id); if(el) el.textContent=val; };
+        set('digestBlogs',     d.blogs_today.toLocaleString());
+        set('digestQuestions', d.questions_today.toLocaleString());
+        set('digestJobs',      d.jobs_today.toLocaleString());
+        set('digestTesters',   d.active_testers.toLocaleString());
+        set('digestNew',       d.testers_today.toLocaleString());
+        set('qnInterviews',    d.total_questions.toLocaleString() + ' questions');
+        set('qnBlogs',         d.total_blogs.toLocaleString() + ' posts');
+        set('qnJobs',          d.total_jobs.toLocaleString() + ' open roles');
+    } catch(e){}
+}
+
+/* ── BLOGS — all tester-posted blogs from MySQL, show author name ── */
+async function renderBlogs() {
+    const panel = document.getElementById('blogsPanel');
+    const list  = document.getElementById('blogsList');
+    if (!panel || !list) return;
+    list.innerHTML = loadingHTML('Loading blogs…');
+    try {
+        const r = await fetch('blogs-api.php');
+        const d = await r.json();
+        if (d.status === 'success' && d.blogs && d.blogs.length) {
+            panel.style.display = '';
+            list.innerHTML = d.blogs.slice(0,9).map(b=>`
+                <div class="community-card" onmouseover="this.style.borderColor='var(--green)'" onmouseout="this.style.borderColor='var(--border)'">
+                    <div class="cc-top">
+                        <span class="cc-tag">${escHtml(b.category||'General')}</span>
+                        <span class="cc-author">🧑‍💻 ${escHtml(b.author)}${b.author_role?` <small style="color:var(--muted-2);font-weight:400;">· ${escHtml(b.author_role)}</small>`:''}</span>
+                    </div>
+                    <h4 class="cc-title">${escHtml(b.title)}</h4>
+                    <p class="cc-body">${escHtml(b.content.length>120?b.content.slice(0,120)+'…':b.content)}</p>
+                    ${b.tags?`<div class="cc-tags">${b.tags.split(',').map(t=>`<span class="cc-pill">#${escHtml(t.trim())}</span>`).join('')}</div>`:''}
+                    <div class="cc-meta">${fmtDate(b.created_at)}</div>
+                </div>`).join('');
+        } else {
+            panel.style.display = '';
+            list.innerHTML = emptyHTML('No blogs yet — be the first to publish on blogs.html!');
+        }
+    } catch(e){ list.innerHTML = errorHTML('Could not load blogs.'); }
+}
+
+/* ── INTERVIEW QUESTIONS — all tester-added Qs from MySQL, show author name ── */
+async function renderInterviewQuestions() {
+    const panel = document.getElementById('iqPanel');
+    const list  = document.getElementById('iqList');
+    if (!panel || !list) return;
+    list.innerHTML = loadingHTML('Loading questions…');
+    try {
+        const r = await fetch('interviews-api.php');
+        const d = await r.json();
+        if (d.status === 'success' && d.questions && d.questions.length) {
+            panel.style.display = '';
+            list.innerHTML = d.questions.slice(0,6).map(q=>`
+                <div class="community-card" onmouseover="this.style.borderColor='var(--green)'" onmouseout="this.style.borderColor='var(--border)'">
+                    <div class="cc-top">
+                        <span class="cc-tag cc-tag--blue">${escHtml(q.category||'General')}</span>
+                        <span class="cc-diff cc-diff--${(q.difficulty||'Beginner').toLowerCase()}">${escHtml(q.difficulty||'Beginner')}</span>
+                        <span class="cc-author">🧑‍💻 ${escHtml(q.author)}${q.author_role?` <small style="color:var(--muted-2);font-weight:400;">· ${escHtml(q.author_role)}</small>`:''}</span>
+                    </div>
+                    <h4 class="cc-title">${escHtml(q.question)}</h4>
+                    <p class="cc-body cc-answer">${escHtml(q.answer.length>140?q.answer.slice(0,140)+'…':q.answer)}</p>
+                    <div class="cc-meta">${fmtDate(q.created_at)}</div>
+                </div>`).join('');
+        } else {
+            panel.style.display = '';
+            list.innerHTML = emptyHTML('No interview questions yet — add one on interviews.html!');
+        }
+    } catch(e){ list.innerHTML = errorHTML('Could not load interview questions.'); }
+}
+
+/* ── JOBS — all tester-posted jobs from MySQL, show poster name ── */
+async function renderJobs() {
+    const panel = document.getElementById('jobsPanel');
+    const list  = document.getElementById('jobsList');
+    if (!panel || !list) return;
+    list.innerHTML = loadingHTML('Loading jobs…');
+    try {
+        const r = await fetch('jobs-api.php');
+        const d = await r.json();
+        if (d.status === 'success' && d.jobs && d.jobs.length) {
+            panel.style.display = '';
+            list.innerHTML = d.jobs.slice(0,5).map(j=>`
+                <div class="job-mini" onmouseover="this.style.background='var(--surface-2)'" onmouseout="this.style.background=''">
+                    <div class="job-logo">${jobEmoji(j.job_type)}</div>
+                    <div class="job-mini-body">
+                        <h4>${escHtml(j.title)}</h4>
+                        <p>${escHtml([j.company,j.location,j.experience].filter(Boolean).join(' · '))}</p>
+                        <span style="font-family:var(--font-mono);font-size:10px;color:var(--muted-2);">shared by ${escHtml(j.posted_by)}${j.poster_role?` (${escHtml(j.poster_role)})`:''} · ${fmtDate(j.created_at)}</span>
+                    </div>
+                    <span class="job-match">${escHtml(j.job_type)}</span>
+                </div>`).join('');
+        } else {
+            panel.style.display = '';
+            list.innerHTML = emptyHTML('No jobs shared yet — post one on jobs.html!');
+        }
+    } catch(e){ list.innerHTML = errorHTML('Could not load jobs.'); }
+}
+
+function jobEmoji(type){
+    return {'Remote':'🌐','Hybrid':'🏢','On-site':'🏛️','Contract':'📋'}[type]||'💼';
+}
+
+/* ── FLASHCARD ── */
+let pos=0, known=0, practice=0, flipped=false;
+const fc=document.getElementById('fc');
+function loadCard(){
+    const c=deck[pos];
+    document.getElementById('fcTag').textContent=c.tag;
+    document.getElementById('fcIdx').textContent=(pos+1)+' / '+deck.length;
+    document.getElementById('fcQ').textContent=c.q;
+    document.getElementById('fcA').textContent=c.a;
+    document.getElementById('fcProg').textContent='Card '+(pos+1)+' of '+deck.length;
+    flipped=false; fc.classList.remove('flipped');
+}
+function flip(){ flipped=!flipped; fc.classList.toggle('flipped',flipped); }
+function next(){ pos=(pos+1)%deck.length; loadCard(); }
+fc.addEventListener('click',flip);
+document.getElementById('btnKnow').addEventListener('click',()=>{ known++; document.getElementById('knownN').textContent=known; next(); });
+document.getElementById('btnPractice').addEventListener('click',()=>{ practice++; document.getElementById('practiceN').textContent=practice; next(); });
+document.getElementById('btnNext').addEventListener('click',next);
+
+/* ── HELPERS ── */
+function escHtml(s){ const d=document.createElement('div'); d.textContent=s||''; return d.innerHTML; }
+function fmtDate(s){
+    if (!s) return '';
+    const d=new Date(s);
+    return isNaN(d)?s:d.toLocaleString('en-IN',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
+}
+function loadingHTML(msg){ return `<div style="padding:20px;color:var(--muted);font-size:13px;text-align:center;font-family:var(--font-mono);">${msg}</div>`; }
+function emptyHTML(msg){   return `<div style="padding:20px;color:var(--muted);font-size:13px;text-align:center;">${msg}</div>`; }
+function errorHTML(msg){   return `<div style="padding:20px;color:var(--red,#f87171);font-size:13px;text-align:center;">${msg}</div>`; }
+
+/* ── INIT ── */
+loadCard();
+window.addEventListener('blogAdded',     renderBlogs);
+window.addEventListener('questionAdded', renderInterviewQuestions);
+window.addEventListener('jobAdded',      renderJobs);
+setInterval(loadSiteStats,  60000);
+setInterval(renderActivity, 30000);
+</script>
+</body>
+</html>

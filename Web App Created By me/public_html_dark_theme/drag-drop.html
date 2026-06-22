@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Drag and Drop Practice</title>
+<link rel="stylesheet" href="practice.css?v=2.1">
+</head>
+<body>
+
+<div class="container">
+
+<a href="selenium-practice.html" class="back-link">&larr; Back to Selenium Practice</a>
+
+<h1>Drag &amp; Drop Handling</h1>
+
+<section class="card">
+<h2>Practice UI</h2>
+<div id="drag"
+draggable="true">
+Drag Me
+</div>
+
+<div id="drop">
+Drop Here
+</div>
+
+<pre>
+Actions act =
+new Actions(driver);
+
+act.dragAndDrop(
+source,
+target)
+.perform();
+</pre>
+
+<h3>Challenge</h3>
+
+<p>
+Move element from source
+to target.
+</p></section>
+
+</div>
+
+</body>
+</html>

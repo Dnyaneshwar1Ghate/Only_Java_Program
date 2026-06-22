@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Discussions — DGTechQA</title>
+<link rel="stylesheet" href="style.css?v=2.1">
+
+<script src="navbar.js" data-page="protected"></script>
+<style>
+/* ── Tester Discussions — live feed + thread detail ── */
+.feed-row{ cursor:pointer; }
+.feed-author{
+    font-size:12px;
+    color:var(--muted-2);
+    margin-top:6px;
+    display:flex;
+    align-items:center;
+    gap:5px;
+}
+.feed-author .author-name{ color:var(--muted); font-weight:600; }
+.feed-loading{
+    text-align:center;
+    padding:40px 20px;
+    color:var(--muted-2);
+    font-family:var(--font-mono);
+    font-size:12.5px;
+}
+.thread-item.is-new .feed-row{ animation: threadPulse 1.4s ease; }
+@keyframes threadPulse{
+    0%{ background:var(--green-dim); }
+    100%{ background:transparent; }
+}
+.thread-detail{
+    border-top:1px solid var(--border-soft);
+    background:var(--surface-2);
+    padding:18px 20px 20px;
+    animation:fadeIn .2s ease;
+}
+@keyframes fadeIn{ from{opacity:0;} to{opacity:1;} }
+.thread-detail-header{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    flex-wrap:wrap;
+    font-family:var(--font-mono);
+    font-size:11.5px;
+    color:var(--muted-2);
+    margin-bottom:10px;
+}
+.thread-detail-header .author{ color:var(--text); font-weight:700; font-family:var(--font-display); font-size:13px; }
+.thread-body-text{
+    font-size:13.5px;
+    color:var(--muted);
+    line-height:1.6;
+    white-space:pre-wrap;
+    word-break:break-word;
+    margin-bottom:16px;
+}
+.replies-heading{
+    font-family:var(--font-display);
+    font-size:12.5px;
+    font-weight:700;
+    color:var(--text);
+    text-transform:uppercase;
+    letter-spacing:.04em;
+    margin-bottom:10px;
+}
+
+/* Reply thread — reuses the live-chat bubble look */
+.chat-box{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:var(--radius-lg);
+    overflow:hidden;
+}
+.chat-messages{
+    max-height:300px;
+    overflow-y:auto;
+    padding:14px 16px;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    scroll-behavior:smooth;
+}
+.chat-loading{
+    text-align:center;
+    color:var(--muted-2);
+    font-family:var(--font-mono);
+    font-size:12px;
+    margin:auto;
+}
+.chat-msg{ display:flex; gap:10px; align-items:flex-start; animation:fadeIn .25s ease; }
+.chat-avatar{
+    width:30px; height:30px; border-radius:50%;
+    background:var(--green); color:#fff; font-size:12px; font-weight:700;
+    display:flex; align-items:center; justify-content:center; flex-shrink:0;
+    font-family:var(--font-display);
+}
+.chat-bubble{
+    background:var(--surface-2);
+    border:1px solid var(--border-soft);
+    border-radius:0 10px 10px 10px;
+    padding:8px 12px;
+    max-width:calc(100% - 46px);
+    flex:1;
+}
+.chat-bubble-header{ display:flex; align-items:baseline; gap:8px; margin-bottom:3px; }
+.chat-name{ font-size:12.5px; font-weight:700; color:var(--text); font-family:var(--font-display); }
+.chat-time{ font-family:var(--font-mono); font-size:10.5px; color:var(--muted-2); }
+.chat-text{ font-size:13.5px; color:var(--muted); line-height:1.5; word-break:break-word; }
+.chat-input-row{ border-top:1px solid var(--border); padding:12px 14px; background:var(--surface-2); }
+.chat-input-wrap{ display:flex; gap:10px; align-items:center; }
+.chat-input-wrap input{
+    flex:1; padding:10px 14px; border-radius:8px; font-size:14px;
+    border:1px solid var(--border); background:var(--surface); color:var(--text);
+    font-family:var(--font-body); transition:border-color .15s;
+}
+.chat-input-wrap input:focus{ outline:none; border-color:var(--green); box-shadow:0 0 0 3px rgba(5,150,105,.1); }
+.chat-send-btn{
+    background:var(--green); color:#fff; border:none; border-radius:8px;
+    padding:10px 18px; font-size:13px; font-weight:700; cursor:pointer;
+    font-family:var(--font-body); transition:.15s ease; white-space:nowrap;
+}
+.chat-send-btn:hover{ background:#047857; }
+.chat-send-btn:disabled{ opacity:.5; cursor:not-allowed; }
+.chat-login-notice{ font-size:13px; color:var(--muted); display:flex; align-items:center; gap:8px; width:100%; }
+.chat-login-notice a{ color:var(--green); font-weight:600; }
+</style>
+</head>
+<body>
+
+<div class="statusbar">
+    <div class="container">
+        <div class="status-left">
+            <span class="status-item"><span class="dot"></span> All systems operational</span>
+            <span class="status-item hide-mobile"><span class="dot"></span> <span id="sbTesters">1,248 testers online</span></span>
+            <span class="status-item hide-mobile"><span class="dot amber"></span> <span id="sbJobs">6 jobs added today</span></span>
+        </div>
+        <div class="status-item" id="clock">--:--:--</div>
+    </div>
+</div>
+<nav class="navbar">
+    <div class="container">
+        <a href="index.html" class="logo"><span class="bracket">&lt;</span>DGTechQA<span class="bracket">/&gt;</span></a>
+
+        <ul class="menu" id="navMenu">
+            <li><a href="index.html" class="active"><span class="ico">🏠</span>Home</a></li>
+            <li><a href="dashboard.html"><span class="ico">📊</span>Dashboard</a></li>
+          
+            <li><a href="interviews.html"><span class="ico">🎯</span>Interview Qs</a></li>
+            <li><a href="jobs.html"><span class="ico">💼</span>Jobs</a></li>
+            
+            <li><a href="blogs.html"><span class="ico">📚</span>Blogs</a></li>
+            <li><a href="discussions.html"><span class="ico">👨‍💻</span>Discussions</a></li> 
+          <!--   <li class="has-dropdown">
+                <a href="#" onclick="return false;"><span class="ico">🧩</span>Practice<span class="dropdown-arrow">▾</span></a>
+                <ul class="dropdown-menu">
+                    <li><a href="api-testing.html"><span class="ico">🔗</span>API Testing</a></li>
+                    <li><a href="performance.html"><span class="ico">☁️</span>Performance</a></li>
+                   
+                    <li><a href="selenium-practice.html"><span class="ico">🧪</span>Selenium Practice</a></li>
+                   
+                </ul>
+            </li>-->
+        </ul>
+
+        <div class="auth-buttons" id="navAuthArea"><!-- filled by navbar.js --></div>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+    </div>
+</nav>
+
+<div class="page-header">
+    <div class="container">
+        <div class="page-header-top">
+            <div class="page-title-row">
+                <div class="page-icon-badge">👨‍💻</div>
+                <div>
+                    <h1>Tester Discussions</h1>
+                    <p class="page-sub">Ask questions, share war stories, and debug your career alongside other QA engineers.</p>
+                </div>
+            </div>
+            <div class="page-stats">
+                <div><div class="stat-num" id="threadCount">—</div><div class="stat-label">threads</div></div>
+                <div><div class="stat-num" id="replyCount">—</div><div class="stat-label">replies</div></div>
+                <div><div class="stat-num" id="activeNowCount">—</div><div class="stat-label">active now</div></div>
+            </div>
+        </div>
+        <div class="filter-row">
+            <span class="chip active">All</span>
+            <span class="chip">Selenium</span>
+            <span class="chip">Playwright</span>
+            <span class="chip">API Testing</span>
+            <span class="chip">Career</span>
+            <span class="chip">Tools</span>
+            <span class="chip">General</span>
+        </div>
+    </div>
+</div>
+
+<section class="section">
+    <div class="container">
+        <div class="feed" id="discussionFeed">
+            <div class="feed-loading">Loading discussions…</div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="index.html" class="logo"><span class="bracket">&lt;</span>DGTechQA<span class="bracket">/&gt;</span></a>
+                <p>A community dashboard for QA engineers — interview prep, automation knowledge, job openings and honest tester discussions.</p>
+            </div>
+            <div class="footer-col">
+                <h5>Community</h5>
+                <a href="discussions.html">Discussions</a>
+                <a href="interviews.html">Interview Questions</a>
+                <a href="blogs.html">QA Blogs</a>
+            </div>
+            <div class="footer-col">
+                <h5>Testing</h5>
+                <a href="automation.html">Automation</a>
+                <a href="api-testing.html">API Testing</a>
+                <a href="performance.html">Performance</a>
+            </div>
+            <div class="footer-col">
+                <h5>Account</h5>
+                <a href="login.html">Log in</a>
+                <a href="register.html">Register</a>
+                <a href="jobs.html">QA Jobs</a>
+            </div>
+            <div class="footer-col footer-contact">
+                <h5>Contact</h5>
+                <p class="contact-name">Mr. Dnyaneshwar Ghate</p>
+                <p class="contact-role">Senior Automation Test Engineer</p>
+                <a href="tel:+919767101437" class="contact-line"><span class="ico">📞</span> +91 97671 01438</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2026 DGTechQA Community</span>
+            <span>build passing · v2.0</span>
+        </div>
+    </div>
+</footer>
+
+<script>
+function tick(){
+    const d = new Date();
+    document.getElementById('clock').textContent = d.toLocaleTimeString();
+}
+tick(); setInterval(tick, 1000);
+
+const toggle = document.getElementById('menuToggle');
+const menu = document.getElementById('navMenu');
+toggle.addEventListener('click', () => {
+    const isOpen = menu.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', isOpen);
+});
+</script>
+
+<script>
+/* ── Tester Discussions — live feed, real names, real counts from MySQL ── */
+(function(){
+
+    // Track logged-in user (navbar.js dispatches this once the session check resolves)
+    let pageUser = window.currentUser || null;
+    window.addEventListener('dgUserReady', e => { pageUser = e.detail; });
+
+    const feedEl = document.getElementById('discussionFeed');
+    const threadMap = new Map();   // id -> { wrapper, row, detail, data, repliesLoaded, lastReplyTs, pollTimer }
+    let openThreadId   = null;
+    let currentCategory = 'All';
+
+    const TAG_CLASS = { 'Selenium':'tag-green', 'Playwright':'tag-green', 'API Testing':'tag-amber', 'Career':'tag-blue', 'Tools':'tag-blue' };
+    const COLOURS   = ['#059669','#2563eb','#7c3aed','#d97706','#dc2626','#0891b2','#65a30d'];
+
+    function escHtml(s){ const d = document.createElement('div'); d.textContent = s || ''; return d.innerHTML; }
+    function excerpt(s){ s = s || ''; return s.length > 160 ? s.slice(0,160) + '…' : s; }
+    function tagClass(cat){ return TAG_CLASS[cat] || ''; }
+    function avatarColor(name){
+        let h = 0;
+        name = name || '?';
+        for(let i=0;i<name.length;i++) h = (h*31 + name.charCodeAt(i)) & 0xffffffff;
+        return COLOURS[Math.abs(h) % COLOURS.length];
+    }
+    function initials(name){
+        name = (name || '?').trim();
+        if(!name) return '?';
+        const parts = name.split(' ');
+        return (parts[0][0] + (parts[1] ? parts[1][0] : '')).toUpperCase();
+    }
+    function timeAgo(ts){
+        const diff = Math.floor((Date.now() - new Date(ts).getTime()) / 1000);
+        if(diff < 60)    return 'just now';
+        if(diff < 3600)  return Math.floor(diff/60) + 'm ago';
+        if(diff < 86400) return Math.floor(diff/3600) + 'h ago';
+        return Math.floor(diff/86400) + 'd ago';
+    }
+    function fmtTime(ts){ return new Date(ts).toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'}); }
+    function fmtDateTime(ts){
+        const d = new Date(ts);
+        return isNaN(d) ? ts : d.toLocaleString('en-IN', {day:'numeric', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit'});
+    }
+    function bumpStat(id, delta){
+        const el = document.getElementById(id);
+        if(!el) return;
+        const cur = parseInt((el.textContent || '0').replace(/,/g,''), 10) || 0;
+        el.textContent = (cur + delta).toLocaleString();
+    }
+
+    // ── Reply bubble (reuses the live-chat look) ──────────────────────────
+    function renderReplyBubble(m){
+        const div = document.createElement('div');
+        div.className = 'chat-msg';
+        div.innerHTML = `
+            <div class="chat-avatar" style="background:${avatarColor(m.name)}">${initials(m.name)}</div>
+            <div class="chat-bubble">
+                <div class="chat-bubble-header">
+                    <span class="chat-name">${escHtml(m.name)}</span>
+                    <span class="chat-time">${fmtTime(m.created_at)}</span>
+                </div>
+                <div class="chat-text">${escHtml(m.message)}</div>
+            </div>`;
+        return div;
+    }
+
+    function buildReplyInput(entry, wrapEl, msgsEl){
+        if(pageUser){
+            wrapEl.innerHTML = `
+                <input type="text" placeholder="Write a reply…" maxlength="2000" autocomplete="off">
+                <button class="chat-send-btn">Reply →</button>`;
+            const input = wrapEl.querySelector('input');
+            const btn   = wrapEl.querySelector('button');
+            let sending = false;
+            function send(){
+                const msg = input.value.trim();
+                if(!msg || sending) return;
+                sending = true; btn.disabled = true;
+                fetch('discussion-replies-api.php', {
+                    method:'POST',
+                    headers:{'Content-Type':'application/json'},
+                    body: JSON.stringify({ thread_id: entry.data.id, message: msg })
+                })
+                .then(r => r.json())
+                .then(d => {
+                    if(d.status === 'success'){
+                        input.value = '';
+                        const placeholder = msgsEl.querySelector('.chat-loading');
+                        if(placeholder) placeholder.remove();
+                        msgsEl.appendChild(renderReplyBubble(d.reply));
+                        entry.lastReplyTs = d.reply.created_at;
+                        msgsEl.scrollTop = msgsEl.scrollHeight;
+                        entry.data.reply_count = (entry.data.reply_count || 0) + 1;
+                        updateThreadMeta(entry, entry.data);
+                        bumpStat('replyCount', 1);
+                    } else {
+                        alert(d.message || 'Could not post reply.');
+                    }
+                })
+                .catch(()=>{})
+                .finally(()=>{ sending = false; btn.disabled = false; input.focus(); });
+            }
+            btn.addEventListener('click', send);
+            input.addEventListener('keydown', e => { if(e.key === 'Enter') send(); });
+        } else {
+            wrapEl.innerHTML = `<div class="chat-login-notice">💬 <a href="login.html">Log in</a> to join the discussion</div>`;
+        }
+    }
+
+    // ── Thread row + detail panel ─────────────────────────────────────────
+    function updateThreadMeta(entry, t){
+        entry.data = t;
+        entry.row.querySelector('.feed-meta').innerHTML =
+            `<span class="reply-count">${t.reply_count}</span> repl${t.reply_count === 1 ? 'y' : 'ies'}<br>` +
+            `<span class="time-ago">${timeAgo(t.last_activity || t.created_at)}</span>`;
+    }
+
+    function buildThreadItem(t){
+        const wrapper = document.createElement('div');
+        wrapper.className = 'thread-item';
+        wrapper.dataset.id = t.id;
+
+        const row = document.createElement('div');
+        row.className = 'feed-row';
+        row.innerHTML = `
+            <span class="feed-tag ${tagClass(t.category)}">${escHtml((t.category || 'General').toUpperCase())}</span>
+            <div class="feed-body">
+                <h4>${escHtml(t.title)}</h4>
+                <p>${escHtml(excerpt(t.body))}</p>
+                <div class="feed-author">🧑‍💻 <span class="author-name">${escHtml(t.author || 'Tester')}</span></div>
+            </div>
+            <div class="feed-meta">
+                <span class="reply-count">${t.reply_count}</span> repl${t.reply_count === 1 ? 'y' : 'ies'}<br>
+                <span class="time-ago">${timeAgo(t.last_activity || t.created_at)}</span>
+            </div>`;
+        row.addEventListener('click', () => toggleThread(String(t.id)));
+
+        const detail = document.createElement('div');
+        detail.className = 'thread-detail';
+        detail.style.display = 'none';
+
+        wrapper.appendChild(row);
+        wrapper.appendChild(detail);
+
+        threadMap.set(String(t.id), { wrapper, row, detail, data: t, repliesLoaded: false, lastReplyTs: null, pollTimer: null });
+        return wrapper;
+    }
+
+    async function loadThreadDetail(entry){
+        const t = entry.data;
+        entry.detail.innerHTML = `
+            <div class="thread-detail-header">
+                <span class="author">🧑‍💻 ${escHtml(t.author || 'Tester')}</span>
+                <span>·</span><span>${escHtml(t.author_role || '')}</span>
+                <span>·</span><span>${fmtDateTime(t.created_at)}</span>
+            </div>
+            <div class="thread-body-text">${escHtml(t.body)}</div>
+            <div class="replies-heading">Replies (<span class="replies-count-label">${t.reply_count}</span>)</div>
+            <div class="chat-box">
+                <div class="chat-messages"><div class="chat-loading">Loading replies…</div></div>
+                <div class="chat-input-row"><div class="chat-input-wrap"></div></div>
+            </div>`;
+
+        const msgsEl = entry.detail.querySelector('.chat-messages');
+        const wrapEl = entry.detail.querySelector('.chat-input-wrap');
+
+        try{
+            const r = await fetch('discussion-replies-api.php?thread_id=' + t.id);
+            const d = await r.json();
+            msgsEl.innerHTML = '';
+            if(d.status === 'success'){
+                if(!d.replies.length){
+                    msgsEl.innerHTML = '<div class="chat-loading">No replies yet — be the first to respond! 👋</div>';
+                    entry.lastReplyTs = t.created_at;
+                } else {
+                    d.replies.forEach(m => msgsEl.appendChild(renderReplyBubble(m)));
+                    entry.lastReplyTs = d.replies[d.replies.length - 1].created_at;
+                    msgsEl.scrollTop = msgsEl.scrollHeight;
+                }
+            } else {
+                msgsEl.innerHTML = '<div class="chat-loading">Could not load replies.</div>';
+                entry.lastReplyTs = t.created_at;
+            }
+        } catch(e){
+            msgsEl.innerHTML = '<div class="chat-loading">Could not load replies.</div>';
+            entry.lastReplyTs = t.created_at;
+        }
+
+        buildReplyInput(entry, wrapEl, msgsEl);
+        entry.repliesLoaded = true;
+    }
+
+    function startReplyPoll(entry){
+        stopReplyPoll(entry);
+        entry.pollTimer = setInterval(async () => {
+            if(!entry.lastReplyTs) return;
+            try{
+                const r = await fetch(`discussion-replies-api.php?thread_id=${entry.data.id}&since=${encodeURIComponent(entry.lastReplyTs)}`);
+                const d = await r.json();
+                if(d.status === 'success' && d.replies.length){
+                    const msgsEl = entry.detail.querySelector('.chat-messages');
+                    if(!msgsEl) return;
+                    const placeholder = msgsEl.querySelector('.chat-loading');
+                    if(placeholder) placeholder.remove();
+                    const atBottom = msgsEl.scrollHeight - msgsEl.scrollTop - msgsEl.clientHeight < 60;
+                    d.replies.forEach(m => msgsEl.appendChild(renderReplyBubble(m)));
+                    entry.lastReplyTs = d.replies[d.replies.length - 1].created_at;
+                    entry.data.reply_count = (entry.data.reply_count || 0) + d.replies.length;
+                    updateThreadMeta(entry, entry.data);
+                    if(atBottom) msgsEl.scrollTop = msgsEl.scrollHeight;
+                }
+            } catch(e){}
+        }, 4000);
+    }
+    function stopReplyPoll(entry){
+        if(entry.pollTimer){ clearInterval(entry.pollTimer); entry.pollTimer = null; }
+    }
+
+    async function toggleThread(id){
+        const entry = threadMap.get(id);
+        if(!entry) return;
+
+        if(openThreadId === id){
+            entry.detail.style.display = 'none';
+            entry.wrapper.classList.remove('expanded');
+            stopReplyPoll(entry);
+            openThreadId = null;
+            return;
+        }
+        if(openThreadId){
+            const prev = threadMap.get(openThreadId);
+            if(prev){ prev.detail.style.display = 'none'; prev.wrapper.classList.remove('expanded'); stopReplyPoll(prev); }
+        }
+
+        openThreadId = id;
+        entry.wrapper.classList.add('expanded');
+        entry.detail.style.display = 'block';
+
+        if(!entry.repliesLoaded){
+            entry.detail.innerHTML = '<div class="feed-loading">Loading discussion…</div>';
+            await loadThreadDetail(entry);
+        }
+        startReplyPoll(entry);
+    }
+
+    // ── Feed loading (initial / category switch / live poll) ──────────────
+    async function loadFeed(reset){
+        try{
+            const url = 'discussions-api.php' + (currentCategory !== 'All' ? ('?category=' + encodeURIComponent(currentCategory)) : '');
+            const r = await fetch(url);
+            const d = await r.json();
+            if(d.status !== 'success') return;
+
+            if(reset || threadMap.size === 0){
+                threadMap.forEach(e => stopReplyPoll(e));
+                threadMap.clear();
+                openThreadId = null;
+                feedEl.innerHTML = '';
+                if(!d.threads.length){
+                    feedEl.innerHTML = '<div class="feed-loading">No discussions yet — be the first to start one! 👋</div>';
+                    return;
+                }
+                d.threads.forEach(t => feedEl.appendChild(buildThreadItem(t)));
+                return;
+            }
+
+            // Live poll: merge — update existing rows in place, prepend brand-new ones
+            const newOnes = [];
+            d.threads.forEach(t => {
+                const key = String(t.id);
+                if(threadMap.has(key)) updateThreadMeta(threadMap.get(key), t);
+                else newOnes.push(t);
+            });
+            newOnes.reverse().forEach(t => {
+                const item = buildThreadItem(t);
+                item.classList.add('is-new');
+                feedEl.insertBefore(item, feedEl.firstChild);
+            });
+        } catch(e){}
+    }
+
+    // ── Category filter chips ──────────────────────────────────────────────
+    document.querySelectorAll('.filter-row .chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+            document.querySelectorAll('.filter-row .chip').forEach(c => c.classList.remove('active'));
+            chip.classList.add('active');
+            currentCategory = chip.textContent.trim();
+            loadFeed(true);
+        });
+    });
+
+    // ── New discussion posted via navbar's "+ New Discussion" modal ───────
+    window.addEventListener('threadAdded', e => {
+        const t = e.detail;
+        if(!t){ loadFeed(true); return; }
+        if(currentCategory !== 'All' && t.category !== currentCategory){
+            bumpStat('threadCount', 1);
+            return;
+        }
+        if(threadMap.size === 0){ feedEl.innerHTML = ''; }
+        const item = buildThreadItem(t);
+        item.classList.add('is-new');
+        feedEl.insertBefore(item, feedEl.firstChild);
+        bumpStat('threadCount', 1);
+    });
+
+    // ── Real counts from DB (threads / replies / active now) ──────────────
+    async function loadStats(){
+        try{
+            const r = await fetch('stats-api.php');
+            const d = await r.json();
+            if(d.status !== 'success') return;
+            const tc = document.getElementById('threadCount');
+            const rc = document.getElementById('replyCount');
+            const ac = document.getElementById('activeNowCount');
+            if(tc) tc.textContent = d.total_threads.toLocaleString();
+            if(rc) rc.textContent = d.total_replies.toLocaleString();
+            if(ac) ac.textContent = d.active_testers.toLocaleString();
+        } catch(e){}
+    }
+
+    loadFeed(true);
+    loadStats();
+    setInterval(() => loadFeed(false), 7000);
+    setInterval(loadStats, 10000);
+
+})();
+</script>
+
+<script>
+(function loadStatusStats(){
+  fetch("stats-api.php")
+    .then(function(r){return r.json();})
+    .then(function(d){
+      if(d.status!=="success") return;
+      var ta=document.getElementById("sbTesters");
+      var tj=document.getElementById("sbJobs");
+      if(ta) ta.textContent=d.active_testers.toLocaleString()+" testers online";
+      if(tj) tj.textContent=d.jobs_today.toLocaleString()+" jobs added today";
+    })
+    .catch(function(){});
+  setTimeout(loadStatusStats, 60000);
+})();
+</script>
+</body>
+</html>

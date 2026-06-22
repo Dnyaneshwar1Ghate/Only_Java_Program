@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Frames Practice</title>
+<link rel="stylesheet" href="practice.css?v=2.1">
+</head>
+<body>
+
+<div class="container">
+
+<a href="selenium-practice.html" class="back-link">&larr; Back to Selenium Practice</a>
+
+<h1>Frames Handling</h1>
+
+<section class="card">
+<h2>Practice UI</h2>
+<iframe
+src="frame-content.html"
+width="400"
+height="200">
+</iframe>
+
+<pre>
+driver.switchTo()
+.frame(0);
+
+driver.switchTo()
+.defaultContent();
+</pre>
+
+<h3>Interview Question</h3>
+
+<details>
+<summary>
+How to switch to parent frame?
+</summary>
+
+<p>
+Use parentFrame().
+</p>
+
+</details></section>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QA Blogs — DGTechQA</title>
+<link rel="stylesheet" href="style.css?v=2.2">
+<script src="navbar.js?v=3.3" data-page="protected"></script>
+<style>
+.back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    background: var(--surface);
+    padding: 7px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: .15s;
+    margin-bottom: 16px;
+    display: inline-flex;
+}
+.back-btn:hover { color: var(--green); border-color: var(--green); background: var(--green-dim); }
+
+/* User blog cards */
+.blog-card.user-blog {
+    border-color: var(--green);
+    position: relative;
+}
+.blog-card.user-blog::before {
+    content: '✍️ Your post';
+    position: absolute;
+    top: 12px;
+    right: 14px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--green);
+    background: var(--green-dim);
+    padding: 2px 8px;
+    border-radius: 100px;
+    font-weight: 600;
+}
+</style>
+</head>
+<body>
+
+<div class="statusbar">
+    <div class="container">
+        <div class="status-left">
+            <span class="status-item"><span class="dot"></span> All systems operational</span>
+            <span class="status-item hide-mobile"><span class="dot"></span> <span id="sbTesters">1,248 testers online</span></span>
+            <span class="status-item hide-mobile"><span class="dot amber"></span> <span id="sbJobs">6 jobs added today</span></span>
+        </div>
+        <div class="status-item" id="clock">--:--:--</div>
+    </div>
+</div>
+
+<nav class="navbar">
+    <div class="container">
+        <a href="index.html" class="logo"><span class="bracket">&lt;</span>DGTechQA<span class="bracket">/&gt;</span></a>
+
+        <ul class="menu" id="navMenu">
+            <li><a href="index.html" class="active"><span class="ico">🏠</span>Home</a></li>
+            <li><a href="dashboard.html"><span class="ico">📊</span>Dashboard</a></li>
+          
+            <li><a href="interviews.html"><span class="ico">🎯</span>Interview Qs</a></li>
+            <li><a href="jobs.html"><span class="ico">💼</span>Jobs</a></li>
+            
+            <li><a href="blogs.html"><span class="ico">📚</span>Blogs</a></li>
+            <li><a href="discussions.html"><span class="ico">👨‍💻</span>Discussions</a></li> 
+          <!--   <li class="has-dropdown">
+                <a href="#" onclick="return false;"><span class="ico">🧩</span>Practice<span class="dropdown-arrow">▾</span></a>
+                <ul class="dropdown-menu">
+                    <li><a href="api-testing.html"><span class="ico">🔗</span>API Testing</a></li>
+                    <li><a href="performance.html"><span class="ico">☁️</span>Performance</a></li>
+                   
+                    <li><a href="selenium-practice.html"><span class="ico">🧪</span>Selenium Practice</a></li>
+                   
+                </ul>
+            </li>-->
+        </ul>
+
+        <div class="auth-buttons" id="navAuthArea"><!-- filled by navbar.js --></div>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+    </div>
+</nav>
+
+
+<div class="page-header">
+    <div class="container">
+        <!-- Back button -->
+        <a href="javascript:history.back()" class="back-btn">← Back</a>
+
+        <div class="page-header-top">
+            <div class="page-title-row">
+                <div class="page-icon-badge">📚</div>
+                <div>
+                    <h1>QA Blogs</h1>
+                    <p class="page-sub">Community-contributed articles, tutorials and lessons learned from the testing trenches.</p>
+                </div>
+            </div>
+            <div class="page-stats">
+                <div><div class="stat-num" id="blogCount">320</div><div class="stat-label">posts</div></div>
+                <div><div class="stat-num">open</div><div class="stat-label">to write</div></div>
+            </div>
+        </div>
+        <div class="filter-row">
+            <span class="chip active">All</span>
+            <span class="chip">Automation</span>
+            <span class="chip">Manual</span>
+            <span class="chip">API</span>
+            <span class="chip">Performance</span>
+            <span class="chip">Career</span>
+            <span class="chip">Tools</span>
+            <span class="chip">Opinion</span>
+        </div>
+    </div>
+</div>
+
+<section class="section">
+    <div class="container">
+        <!-- User-submitted blogs will be injected here -->
+        <div id="userBlogsSection"></div>
+
+        <div class="dashboard" id="blogGrid">
+            <div class="blog-card read-clickable" data-category="Automation" onclick="window.openReadModal({icon:'📚', title:this.querySelector('h3').textContent, meta:'<b>🧑‍💻 Priya N.</b> &nbsp;·&nbsp; Automation &nbsp;·&nbsp; 6 min read', bodyHtml: this.querySelector('p').textContent})">
+                <div class="blog-cat">Automation</div>
+                <h3>Why flaky tests are a process problem, not a tooling problem</h3>
+                <p>A look at the root causes teams blame on their framework when the real issue is environment instability and test isolation.</p>
+                <div class="blog-meta"><span>Priya N.</span><span>6 min read</span></div>
+            </div>
+
+          
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="index.html" class="logo"><span class="bracket">&lt;</span>DGTechQA<span class="bracket">/&gt;</span></a>
+                <p>A community dashboard for QA engineers — interview prep, automation knowledge, job openings and honest tester discussions.</p>
+            </div>
+            <div class="footer-col">
+                <h5>Community</h5>
+                <a href="discussions.html">Discussions</a>
+                <a href="interviews.html">Interview Questions</a>
+                <a href="blogs.html">QA Blogs</a>
+            </div>
+            <div class="footer-col">
+                <h5>Testing</h5>
+                <a href="automation.html">Automation</a>
+                <a href="api-testing.html">API Testing</a>
+                <a href="performance.html">Performance</a>
+            </div>
+            <div class="footer-col">
+                <h5>Account</h5>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="logout.php">Log out</a>
+                <a href="jobs.html">QA Jobs</a>
+            </div>
+            <div class="footer-col footer-contact">
+                <h5>Contact</h5>
+                <p class="contact-name">Mr. Dnyaneshwar Ghate</p>
+                <p class="contact-role">Senior Automation Test Engineer</p>
+                <a href="tel:+919767101437" class="contact-line"><span class="ico">📞</span> +91 97671 01437</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2026 DGTechQA Community</span>
+            <span>build passing · v2.0</span>
+        </div>
+    </div>
+</footer>
+
+<script>
+/* ── Load all public tester blogs from MySQL, with working category filter chips ── */
+let allBlogs = [];
+let currentBlogCategory = 'All';
+
+function norm(s){ return (s||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim(); }
+function tagMatches(haystack, chipLabel){
+    if (chipLabel === 'All') return true;
+    return norm(haystack).includes(norm(chipLabel));
+}
+
+function buildBlogCard(b){
+    const card = document.createElement('div');
+    card.className = 'blog-card user-blog read-clickable';
+    const safeTitle   = escHtml(b.title);
+    const safeContent = escHtml(b.content.length > 180 ? b.content.slice(0,180)+'…' : b.content);
+    const safeAuthor  = escHtml(b.author || 'Tester');
+    const safeTags    = b.tags ? b.tags.split(',').map(t=>'#'+escHtml(t.trim())).join(' ') : '';
+    const safeDate    = fmtDate(b.created_at);
+    card.innerHTML = `
+        <div class="blog-cat">${escHtml(b.category||'General')}</div>
+        <h3>${safeTitle}</h3>
+        <p>${safeContent}</p>
+        <div class="blog-meta">
+            <span>🧑‍💻 ${safeAuthor}</span>
+            <span>${safeTags}</span>
+            <span style="color:var(--muted-2);font-size:11px">${safeDate}</span>
+        </div>`;
+    card.addEventListener('click', () => {
+        window.openReadModal({
+            icon: '📚',
+            title: safeTitle,
+            meta: `<b>🧑‍💻 ${safeAuthor}</b> &nbsp;·&nbsp; ${escHtml(b.category||'General')} &nbsp;·&nbsp; ${safeDate}`,
+            bodyHtml: escHtml(b.content),
+            tagsHtml: b.tags ? b.tags.split(',').map(t=>`<span>#${escHtml(t.trim())}</span>`).join('') : ''
+        });
+    });
+    return card;
+}
+
+function renderBlogs(){
+    const section = document.getElementById('userBlogsSection');
+    if (!section) return;
+
+    const filtered = allBlogs.filter(b => tagMatches((b.category||'') + ' ' + (b.tags||''), currentBlogCategory));
+
+    section.innerHTML = '';
+    if (!filtered.length) {
+        if (allBlogs.length) {
+            const empty = document.createElement('p');
+            empty.style.cssText = 'color:var(--muted-2);font-size:13px;margin-bottom:20px;';
+            empty.textContent = `No community posts in "${currentBlogCategory}" yet.`;
+            section.appendChild(empty);
+        }
+        return;
+    }
+
+    const header = document.createElement('h4');
+    header.style.cssText = 'font-family:var(--font-display);font-size:13px;color:var(--muted);margin-bottom:12px;letter-spacing:.04em;text-transform:uppercase;';
+    header.textContent = `✍️ Community Posts (${filtered.length})`;
+    section.appendChild(header);
+
+    const userGrid = document.createElement('div');
+    userGrid.className = 'dashboard';
+    userGrid.style.marginBottom = '28px';
+    filtered.forEach(b => userGrid.appendChild(buildBlogCard(b)));
+    section.appendChild(userGrid);
+}
+
+async function loadUserBlogs() {
+    const section = document.getElementById('userBlogsSection');
+    if (!section) return;
+
+    try {
+        const r = await fetch('blogs-api.php');
+        const d = await r.json();
+        allBlogs = (d.status === 'success' && d.blogs) ? d.blogs : [];
+        renderBlogs();
+
+        const countEl = document.getElementById('blogCount');
+        if (countEl) countEl.textContent = allBlogs.length.toLocaleString(); // community-posted; real total loaded via stats-api
+    } catch(e) {
+        section.innerHTML = '';
+    }
+}
+
+function escHtml(s){ const d=document.createElement('div'); d.textContent=s||''; return d.innerHTML; }
+function fmtDate(s){
+    if (!s) return '';
+    const d = new Date(s);
+    return isNaN(d) ? s : d.toLocaleString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+}
+
+// ── Category filter chips (also filters the sample card below by data-category) ──
+document.querySelectorAll('.filter-row .chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+        document.querySelectorAll('.filter-row .chip').forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+        currentBlogCategory = chip.textContent.trim();
+        renderBlogs();
+        document.querySelectorAll('#blogGrid > .blog-card[data-category]').forEach(card => {
+            card.style.display = tagMatches(card.dataset.category, currentBlogCategory) ? '' : 'none';
+        });
+    });
+});
+
+loadUserBlogs();
+window.addEventListener('blogAdded', loadUserBlogs);
+
+/* ── Real counts from DB ── */
+(async function loadPageStats(){
+    try {
+        const r = await fetch('stats-api.php');
+        const d = await r.json();
+        if (d.status !== 'success') return;
+        const el = document.getElementById('blogCount');
+        if (el) el.textContent = d.total_blogs.toLocaleString();
+    } catch(e){}
+})();
+</script>
+
+<script>
+(function loadStatusStats(){
+  fetch("stats-api.php")
+    .then(function(r){return r.json();})
+    .then(function(d){
+      if(d.status!=="success") return;
+      var ta=document.getElementById("sbTesters");
+      var tj=document.getElementById("sbJobs");
+      if(ta) ta.textContent=d.active_testers.toLocaleString()+" testers online";
+      if(tj) tj.textContent=d.jobs_today.toLocaleString()+" jobs added today";
+    })
+    .catch(function(){});
+  setTimeout(loadStatusStats, 60000);
+})();
+</script>
+</body>
+</html>

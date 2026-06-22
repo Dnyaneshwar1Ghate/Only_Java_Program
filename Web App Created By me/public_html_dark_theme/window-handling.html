@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Window Handling Practice</title>
+<link rel="stylesheet" href="practice.css?v=2.1">
+</head>
+<body>
+
+<div class="container">
+
+<a href="selenium-practice.html" class="back-link">&larr; Back to Selenium Practice</a>
+
+<h1>Window Handling</h1>
+
+<section class="card">
+
+<h2>Practice UI</h2>
+
+<button onclick="openWin()">
+Open New Window
+</button>
+
+</section>
+
+<script>
+
+function openWin(){
+window.open(
+"https://google.com",
+"_blank"
+);
+}
+
+</script>
+
+<section class="card">
+
+<h2>Selenium Java</h2>
+
+<pre>
+String parent =
+driver.getWindowHandle();
+
+for(String win :
+driver.getWindowHandles()){
+
+driver.switchTo()
+.window(win);
+
+}
+</pre>
+
+</section>
+
+<section class="card">
+
+<h2>XPath</h2>
+
+<pre>
+//button[text()='Open New Window']
+</pre>
+
+</section>
+
+<section class="card">
+
+<h2>Scenario</h2>
+
+<p>
+Payment gateway opens in
+new browser window.
+</p>
+
+</section>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Selenium Practice — DGTechQA</title>
+<link rel="stylesheet" href="style.css?v=2.1">
+
+<script src="navbar.js" data-page="protected"></script>
+</head>
+<body>
+
+<div class="statusbar">
+    <div class="container">
+        <div class="status-left">
+            <span class="status-item"><span class="dot"></span> All systems operational</span>
+            <span class="status-item hide-mobile"><span class="dot"></span> <span id="sbTesters">1,248 testers online</span></span>
+            <span class="status-item hide-mobile"><span class="dot amber"></span> <span id="sbJobs">6 jobs added today</span></span>
+        </div>
+        <div class="status-item" id="clock">--:--:--</div>
+    </div>
+</div>
+
+<nav class="navbar">
+    <div class="container">
+        <a href="index.html" class="logo"><span class="bracket">&lt;</span>DGTechQA<span class="bracket">/&gt;</span></a>
+
+        <ul class="menu" id="navMenu">
+            <li><a href="index.html" class="active"><span class="ico">🏠</span>Home</a></li>
+            <li><a href="dashboard.html"><span class="ico">📊</span>Dashboard</a></li>
+           <!--/* <li><a href="discussions.html"><span class="ico">👨‍💻</span>Discussions</a></li> */-->
+            <li><a href="interviews.html"><span class="ico">🎯</span>Interview Qs</a></li>
+            <li><a href="jobs.html"><span class="ico">💼</span>Jobs</a></li>
+            
+            <li><a href="blogs.html"><span class="ico">📚</span>Blogs</a></li>
+            <li class="has-dropdown">
+                <a href="#" onclick="return false;"><span class="ico">🧩</span>Practice<span class="dropdown-arrow">▾</span></a>
+                <ul class="dropdown-menu">
+                    <li><a href="api-testing.html"><span class="ico">🔗</span>API Testing</a></li>
+                    <li><a href="performance.html"><span class="ico">☁️</span>Performance</a></li>
+                    <li><a href="automation.html"><span class="ico">🤖</span>Automation</a></li>
+                    <li><a href="selenium-practice.html"><span class="ico">🧪</span>Selenium Practice</a></li>
+                </ul>
+            </li>
+        </ul>
+
+        <div class="auth-buttons" id="navAuthArea"><!-- filled by navbar.js --></div>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+    </div>
+</nav>
+
+<div class="page-header">
+    <div class="container">
+        <div class="page-header-top">
+            <div class="page-title-row">
+                <div class="page-icon-badge">🧪</div>
+                <div>
+                    <h1>Selenium Practice</h1>
+                    <p class="page-sub">Hands-on practice pages for every core WebDriver scenario — textboxes, tables, alerts, windows, frames, dates and drag-and-drop — each with Selenium Java code and XPath examples.</p>
+                </div>
+            </div>
+            <div class="page-stats">
+                <div><div class="stat-num">7</div><div class="stat-label">practice modules</div></div>
+                <div><div class="stat-num">100%</div><div class="stat-label">hands-on</div></div>
+            </div>
+        </div>
+        <div class="filter-row">
+            <span class="chip active">All</span>
+            <span class="chip">Forms</span>
+            <span class="chip">Pop-ups</span>
+            <span class="chip">Navigation</span>
+        </div>
+    </div>
+</div>
+
+<section class="section">
+    <div class="container">
+        <div class="dashboard">
+
+            <div class="card">
+                <div class="card-top">
+                    <div class="card-icon">⌨️</div>
+                    <span class="pill pill-pass">forms</span>
+                </div>
+                <h3>Textbox Handling</h3>
+                <p>Practice sendKeys(), clear() and getAttribute() on text, email and textarea fields.</p>
+                <div class="card-meta"><span>fullname, email, address</span><span>beginner</span></div>
+                <a href="textbox.html" class="card-cta">Start practice →</a>
+            </div>
+
+            <div class="card">
+                <div class="card-top">
+                    <div class="card-icon">📋</div>
+                    <span class="pill pill-info">data</span>
+                </div>
+                <h3>Web Table Handling</h3>
+                <p>Locate rows and cells dynamically and iterate over a table with findElements().</p>
+                <div class="card-meta"><span>dynamic XPath</span><span>intermediate</span></div>
+                <a href="webtable.html" class="card-cta">Start practice →</a>
+            </div>
+
+            <div class="card">
+                <div class="card-top">
+                    <div class="card-icon">🪟</div>
+                    <span class="pill pill-warn">navigation</span>
+                </div>
+                <h3>Window Handling</h3>
+                <p>Switch between parent and child browser windows using getWindowHandles().</p>
+                <div class="card-meta"><span>multi-window</span><span>intermediate</span></div>
+                <a href="window-handling.html" class="card-cta">Start practice →</a>
+            </div>
+
+            <div class="card">
+                <div class="card-top">
+                    <div class="card-icon">⚠️</div>
+                    <span class="pill pill-live">pop-ups</span>
+                </div>
+                <h3>Alert Handling</h3>
+                <p>Accept, dismiss and send keys to simple, confirmation and prompt JavaScript alerts.</p>
+                <div class="card-meta"><span>switchTo().alert()</span><span>beginner</span></div>
+                <a href="alerts.html" class="card-cta">Start practice →</a>
+            </div>
+
+            <div class="card">
+                <div class="card-top">
+                    <div class="card-icon">📅</div>
+                    <span class="pill pill-pass">forms</span>
+                </div>
+                <h3>Date Picker Handling</h3>
+                <p>Enter dates directly via sendKeys on native HTML5 date input fields.</p>
+                <div class="card-meta"><span>booking flow scenario</span><span>beginner</span></div>
+                <a href="datepicker.html" class="card-cta">Start practice →</a>
+            </div>
+
+            <div class="card">
+                <div class="card-top">
+                    <div class="card-icon">🖱️</div>
+                    <span class="pill pill-info">actions</span>
+                </div>
+                <h3>Drag &amp; Drop</h3>
+                <p>Use the Actions class to move an element from a source to a target container.</p>
+                <div class="card-meta"><span>Actions API</span><span>intermediate</span></div>
+                <a href="drag-drop.html" class="card-cta">Start practice →</a>
+            </div>
+
+            <div class="card">
+                <div class="card-top">
+                    <div class="card-icon">🖼️</div>
+                    <span class="pill pill-warn">navigation</span>
+                </div>
+                <h3>Frames Handling</h3>
+                <p>Switch into an iframe, interact with its content, and return to the default page.</p>
+                <div class="card-meta"><span>switchTo().frame()</span><span>intermediate</span></div>
+                <a href="frames.html" class="card-cta">Start practice →</a>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="index.html" class="logo"><span class="bracket">&lt;</span>DGTechQA<span class="bracket">/&gt;</span></a>
+                <p>A community dashboard for QA engineers — interview prep, automation knowledge, job openings and honest tester discussions.</p>
+            </div>
+            <div class="footer-col">
+                <h5>Community</h5>
+                <a href="discussions.html">Discussions</a>
+                <a href="interviews.html">Interview Questions</a>
+                <a href="blogs.html">QA Blogs</a>
+            </div>
+            <div class="footer-col">
+                <h5>Testing</h5>
+                <a href="automation.html">Automation</a>
+                <a href="api-testing.html">API Testing</a>
+                <a href="performance.html">Performance</a>
+            </div>
+            <div class="footer-col">
+                <h5>Account</h5>
+                <a href="login.html">Log in</a>
+                <a href="register.html">Register</a>
+                <a href="jobs.html">QA Jobs</a>
+            </div>
+            <div class="footer-col footer-contact">
+                <h5>Contact</h5>
+                <p class="contact-name">Mr. Dnyaneshwar Ghate</p>
+                <p class="contact-role">Senior Automation Test Engineer</p>
+                <a href="tel:+919767101437" class="contact-line"><span class="ico">📞</span> +91 97671 01438</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2026 DGTechQA Community</span>
+            <span>build passing · v2.0</span>
+        </div>
+    </div>
+</footer>
+
+<script>
+function tick(){
+    const d = new Date();
+    document.getElementById('clock').textContent = d.toLocaleTimeString();
+}
+tick(); setInterval(tick, 1000);
+
+const toggle = document.getElementById('menuToggle');
+const menu = document.getElementById('navMenu');
+toggle.addEventListener('click', () => {
+    const isOpen = menu.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', isOpen);
+});
+</script>
+
+<script>
+(function loadStatusStats(){
+  fetch("stats-api.php")
+    .then(function(r){return r.json();})
+    .then(function(d){
+      if(d.status!=="success") return;
+      var ta=document.getElementById("sbTesters");
+      var tj=document.getElementById("sbJobs");
+      if(ta) ta.textContent=d.active_testers.toLocaleString()+" testers online";
+      if(tj) tj.textContent=d.jobs_today.toLocaleString()+" jobs added today";
+    })
+    .catch(function(){});
+  setTimeout(loadStatusStats, 60000);
+})();
+</script>
+</body>
+</html>

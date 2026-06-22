@@ -1,0 +1,39 @@
+# DGTechQA — Hostinger Apache config
+Options -Indexes
+
+# Enable output buffering to prevent headers-already-sent errors
+php_value output_buffering 4096
+
+# Ensure PHP errors don't leak into JSON responses
+php_flag display_errors Off
+php_value error_reporting 0
+
+# Session cookie settings (security)
+php_value session.cookie_httponly 1
+php_value session.use_strict_mode 1
+
+# Force UTF-8
+AddDefaultCharset UTF-8
+
+# ── Cache Control ──────────────────────────────────────────────────────────────
+# CSS and JS: short cache (1 hour) so theme updates appear quickly.
+# Versioned files (?v=x) are forced fresh every time.
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/css             "access plus 1 hour"
+    ExpiresByType application/javascript "access plus 1 hour"
+    ExpiresByType text/html            "access plus 0 seconds"
+</IfModule>
+
+<IfModule mod_headers.c>
+    # HTML — never cache
+    <FilesMatch "\.(html|php)$">
+        Header set Cache-Control "no-cache, no-store, must-revalidate"
+        Header set Pragma "no-cache"
+        Header set Expires "0"
+    </FilesMatch>
+    # CSS and JS — short cache, must revalidate
+    <FilesMatch "\.(css|js)$">
+        Header set Cache-Control "public, max-age=3600, must-revalidate"
+    </FilesMatch>
+</IfModule>

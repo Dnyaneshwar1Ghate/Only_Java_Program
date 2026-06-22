@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Selenium WebDriver — DGTechQA</title>
+<link rel="stylesheet" href="style.css?v=2.1">
+<script src="navbar.js" data-page="protected"></script>
+<style>
+.practice-box{background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius);padding:24px;margin-bottom:18px;}
+.practice-box h4{font-family:var(--font-mono);font-size:13px;color:var(--green);margin-bottom:10px;text-transform:uppercase;letter-spacing:.05em;}
+.code-block{background:#0f172a;color:#e2e8f0;font-family:var(--font-mono);font-size:13px;border-radius:8px;padding:18px 20px;overflow-x:auto;line-height:1.7;margin:10px 0 0;}
+.code-block .kw{color:#7dd3fc;}.code-block .cls{color:#34d399;}.code-block .str{color:#fbbf24;}.code-block .cmt{color:#64748b;}
+.practice-live{border:2px dashed var(--border);border-radius:var(--radius);padding:24px;text-align:center;background:#fff;}
+.practice-live button,.practice-live input,.practice-live select{margin:6px;padding:8px 18px;border-radius:6px;border:1px solid var(--border);font-family:var(--font-body);font-size:14px;cursor:pointer;}
+.practice-live button{background:var(--green);color:#fff;border-color:var(--green);}
+.practice-live button:hover{background:#047857;}
+.result-box{margin-top:12px;padding:10px 14px;border-radius:6px;font-family:var(--font-mono);font-size:13px;background:var(--surface-2);border:1px solid var(--border);min-height:32px;}
+.tab-bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px;}
+.tab-btn{padding:6px 16px;border-radius:20px;border:1px solid var(--border);background:#fff;font-size:13px;font-family:var(--font-mono);cursor:pointer;font-weight:600;color:var(--muted);}
+.tab-btn.active{background:var(--green);color:#fff;border-color:var(--green);}
+.tab-panel{display:none;}.tab-panel.active{display:block;}
+.tip-box{background:var(--green-dim);border-left:3px solid var(--green);border-radius:6px;padding:12px 16px;font-size:13.5px;color:#065f46;margin:10px 0;}
+</style>
+</head>
+<body>
+<div class="statusbar">
+    <div class="container">
+        <div class="status-left">
+            <span class="status-item"><span class="dot"></span> All systems operational</span>
+            <span class="status-item hide-mobile"><span class="dot"></span> <span id="sbTesters">…</span></span>
+            <span class="status-item hide-mobile"><span class="dot amber"></span> <span id="sbJobs">…</span></span>
+        </div>
+        <div class="status-item" id="clock">--:--:--</div>
+    </div>
+</div>
+
+<nav class="navbar">
+    <div class="container">
+        <a href="index.html" class="logo"><span class="bracket">&lt;</span>DGTechQA<span class="bracket">/&gt;</span></a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+        <ul class="menu" id="navMenu">
+            <li><a href="index.html"><span class="ico">🏠</span>Home</a></li>
+            <li><a href="dashboard.html"><span class="ico">📊</span>Dashboard</a></li>
+            <li><a href="interviews.html"><span class="ico">🎯</span>Interview Qs</a></li>
+            <li><a href="jobs.html"><span class="ico">💼</span>Jobs</a></li>
+            <li class="has-dropdown">
+                <a href="#" onclick="return false;"><span class="ico">🧩</span>Practice<span class="dropdown-arrow">▾</span></a>
+                <ul class="dropdown-menu">
+                    <li><a href="api-testing.html"><span class="ico">🔗</span>API Testing</a></li>
+                    <li><a href="performance.html"><span class="ico">☁️</span>Performance</a></li>
+                    <li><a href="automation.html"><span class="ico">🤖</span>Automation</a></li>
+                    <li><a href="selenium-practice.html"><span class="ico">🧪</span>Selenium Practice</a></li>
+                </ul>
+            </li>
+            <li><a href="blogs.html"><span class="ico">📚</span>Blogs</a></li>
+        </ul>
+        <div class="auth-buttons" id="navAuthArea"></div>
+    </div>
+</nav>
+<div class="page-header">
+    <div class="container">
+        <div class="page-header-top">
+            <div class="page-title-row">
+                <div class="page-icon-badge">🧪</div>
+                <div>
+                    <h1>Selenium WebDriver</h1>
+                    <p class="page-sub">The industry-standard browser automation framework — master locators, waits, POM and CI integration.</p>
+                </div>
+            </div>
+            <div class="page-stats"><div><div class="stat-num">6</div><div class="stat-label">guides</div></div><div><div class="stat-num">4</div><div class="stat-label">practice modules</div></div></div>
+        </div>
+        <div class="filter-row"><span class="chip  active">All</span><span class="chip">Java</span><span class="chip">XPath</span><span class="chip">Waits</span><span class="chip">POM</span><span class="chip">CI/CD</span></div>
+    </div>
+</div>
+
+<section class="section">
+    <div class="container">
+        <span class="section-eyebrow">// guides &amp; concepts</span>
+        <h2 style="margin-bottom:24px;">Learn Selenium WebDriver</h2>
+        <div class="dashboard">
+<div class="guide-card">
+    <span class="guide-level level-beginner">Beginner</span>
+    <h3>Setting up WebDriver &amp; Browser Options</h3>
+    <p>Install ChromeDriver, configure WebDriverManager and launch your first browser session in Java.</p>
+    <div class="guide-tools"><span>Java</span><span>ChromeDriver</span><span>Maven</span></div>
+    <a href="selenium-practice.html" class="card-cta">Go to practice →</a>
+</div>
+<div class="guide-card">
+    <span class="guide-level level-beginner">Beginner</span>
+    <h3>Locators: XPath, CSS &amp; By strategies</h3>
+    <p>Master all eight By locators — ID, Name, CSS, XPath (absolute &amp; relative), Link Text and more.</p>
+    <div class="guide-tools"><span>XPath</span><span>CSS Selectors</span></div>
+    <a href="selenium-practice.html" class="card-cta">Practice locators →</a>
+</div>
+<div class="guide-card">
+    <span class="guide-level level-intermediate">Intermediate</span>
+    <h3>Waits: Implicit, Explicit &amp; Fluent</h3>
+    <p>Eliminate flaky tests by choosing the right wait strategy for dynamic, AJAX-heavy applications.</p>
+    <div class="guide-tools"><span>WebDriverWait</span><span>ExpectedConditions</span></div>
+    <a href="selenium-practice.html" class="card-cta">Explore waits →</a>
+</div>
+<div class="guide-card">
+    <span class="guide-level level-intermediate">Intermediate</span>
+    <h3>Page Object Model (POM) Design</h3>
+    <p>Build a maintainable test framework using POM — separate page classes, reusable actions and clear test flow.</p>
+    <div class="guide-tools"><span>POM</span><span>TestNG</span><span>Java</span></div>
+    <a href="automation.html" class="card-cta">Read guide →</a>
+</div>
+<div class="guide-card">
+    <span class="guide-level level-advanced">Advanced</span>
+    <h3>Actions API: Hover, Drag &amp; Drop, Keys</h3>
+    <p>Simulate complex mouse and keyboard interactions using the Actions class for real-world UI scenarios.</p>
+    <div class="guide-tools"><span>Actions</span><span>Keys</span></div>
+    <a href="drag-drop.html" class="card-cta">Practice drag &amp; drop →</a>
+</div>
+<div class="guide-card">
+    <span class="guide-level level-advanced">Advanced</span>
+    <h3>Running Selenium in CI/CD Pipelines</h3>
+    <p>Configure headless Chrome in GitHub Actions or Jenkins, generate reports and fail builds on test failure.</p>
+    <div class="guide-tools"><span>CI/CD</span><span>Headless</span><span>Jenkins</span></div>
+    <a href="automation.html" class="card-cta">Read guide →</a>
+</div></div>
+    </div>
+</section>
+
+<section class="section" style="background:var(--surface-2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+    <div class="container">
+        <span class="section-eyebrow">// hands-on</span>
+        <h2 style="margin-bottom:24px;">Live Practice Lab</h2>
+        
+<div class="tab-bar">
+    <button class="tab-btn active" onclick="showTab('sel','locator')">Locator Tester</button>
+    <button class="tab-btn" onclick="showTab('sel','wait')">Wait Demo</button>
+    <button class="tab-btn" onclick="showTab('sel','xpath')">XPath Builder</button>
+</div>
+<div id="sel-locator" class="tab-panel active">
+    <div class="practice-box">
+        <h4>🔍 Locator Strategy Tester</h4>
+        <div class="practice-live">
+            <input id="sel-input" type="text" placeholder="Type something here (id='sel-input')" style="width:280px;">
+            <br>
+            <button onclick="selTest()">findElement by ID &amp; read value</button>
+            <select id="sel-select"><option>Manual Testing</option><option>Automation</option><option>Performance</option></select>
+            <div class="result-box" id="sel-result">Result appears here…</div>
+        </div>
+        <div class="code-block"><span class="cls">WebElement</span> el = driver.findElement(<span class="kw">By</span>.id(<span class="str">"sel-input"</span>));<br>System.out.println(el.getAttribute(<span class="str">"value"</span>));<br><span class="cmt">// select dropdown</span><br><span class="kw">new</span> <span class="cls">Select</span>(driver.findElement(<span class="kw">By</span>.id(<span class="str">"sel-select"</span>))).selectByVisibleText(<span class="str">"Automation"</span>);</div>
+    </div>
+</div>
+<div id="sel-wait" class="tab-panel">
+    <div class="practice-box">
+        <h4>⏱ Explicit Wait Demo</h4>
+        <div class="practice-live">
+            <button onclick="selShowDelayed()">Load Element (2s delay)</button>
+            <div id="sel-delayed" style="display:none;margin-top:12px;padding:10px;background:var(--green-dim);color:#065f46;border-radius:6px;">✅ Element appeared after wait!</div>
+        </div>
+        <div class="code-block"><span class="cls">WebDriverWait</span> wait = <span class="kw">new</span> <span class="cls">WebDriverWait</span>(driver, <span class="cls">Duration</span>.ofSeconds(<span class="str">10</span>));<br>wait.until(<span class="cls">ExpectedConditions</span>.visibilityOfElementLocated(<span class="kw">By</span>.id(<span class="str">"delayed"</span>)));</div>
+    </div>
+</div>
+<div id="sel-xpath" class="tab-panel">
+    <div class="practice-box">
+        <h4>🛤 XPath Quick Reference</h4>
+        <div class="tip-box">💡 Always prefer relative XPath — it's shorter and more resilient to DOM changes.</div>
+        <div class="code-block"><span class="cmt">// Absolute (avoid)</span><br>/html/body/div[1]/input<br><br><span class="cmt">// Relative (preferred)</span><br>//input[@id=<span class="str">'username'</span>]<br>//button[text()=<span class="str">'Login'</span>]<br>//div[@class=<span class="str">'card'</span> and @data-id=<span class="str">'5'</span>]<br>//table/tr[<span class="str">2</span>]/td[<span class="str">3</span>]</div>
+    </div>
+</div>
+<script>
+function showTab(ns,id){
+    document.querySelectorAll('[id^="'+ns+'-"]').forEach(function(el){el.classList.remove('active');});
+    document.querySelectorAll('.tab-btn').forEach(function(b){b.classList.remove('active');});
+    document.getElementById(ns+'-'+id).classList.add('active');
+    event.target.classList.add('active');
+}
+function selTest(){
+    var v=document.getElementById('sel-input').value||'(empty)';
+    var s=document.getElementById('sel-select').value;
+    document.getElementById('sel-result').textContent='Input value: "'+v+'" | Selected: "'+s+'"';
+}
+function selShowDelayed(){
+    var el=document.getElementById('sel-delayed');
+    el.style.display='none';
+    setTimeout(function(){el.style.display='block';},2000);
+}
+</script>
+    </div>
+</section>
+<footer>
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="index.html" class="logo"><span class="bracket">&lt;</span>DGTechQA<span class="bracket">/&gt;</span></a>
+                <p>A community dashboard for QA engineers — interview prep, automation knowledge, job openings and honest tester discussions.</p>
+            </div>
+            <div class="footer-col">
+                <h5>Community</h5>
+                <a href="discussions.html">Discussions</a>
+                <a href="interviews.html">Interview Questions</a>
+                <a href="blogs.html">QA Blogs</a>
+            </div>
+            <div class="footer-col">
+                <h5>Testing</h5>
+                <a href="automation.html">Automation</a>
+                <a href="api-testing.html">API Testing</a>
+                <a href="performance.html">Performance</a>
+            </div>
+            <div class="footer-col">
+                <h5>Tools</h5>
+                <a href="tool-selenium.html">Selenium</a>
+                <a href="tool-playwright.html">Playwright</a>
+                <a href="tool-cypress.html">Cypress</a>
+                <a href="tool-rest-assured.html">REST Assured</a>
+                <a href="tool-appium.html">Appium</a>
+                <a href="tool-jmeter.html">JMeter</a>
+                <a href="tool-postman.html">Postman</a>
+            </div>
+            <div class="footer-col footer-contact">
+                <h5>Contact</h5>
+                <p class="contact-name">Mr. Dnyaneshwar Ghate</p>
+                <p class="contact-role">Senior Automation Test Engineer</p>
+                <a href="tel:+919767101437" class="contact-line"><span class="ico">📞</span> +91 97671 01438</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2026 DGTechQA Community</span>
+            <span>build passing · v2.0</span>
+        </div>
+    </div>
+</footer>
+
+<script>
+(function loadStatusStats(){
+  fetch("stats-api.php")
+    .then(function(r){return r.json();})
+    .then(function(d){
+      if(d.status!=="success") return;
+      var ta=document.getElementById("sbTesters");
+      var tj=document.getElementById("sbJobs");
+      if(ta) ta.textContent=d.active_testers.toLocaleString()+" testers online";
+      if(tj) tj.textContent=d.jobs_today.toLocaleString()+" jobs added today";
+    })
+    .catch(function(){});
+  setTimeout(loadStatusStats,60000);
+})();
+</script>
+</body>
+</html>

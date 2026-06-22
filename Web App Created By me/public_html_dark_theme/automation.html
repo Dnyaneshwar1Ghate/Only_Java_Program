@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Automation Testing — DGTechQA</title>
+<link rel="stylesheet" href="style.css?v=2.1">
+
+<script src="navbar.js" data-page="protected"></script>
+</head>
+<body>
+
+<div class="statusbar">
+    <div class="container">
+        <div class="status-left">
+            <span class="status-item"><span class="dot"></span> All systems operational</span>
+            <span class="status-item hide-mobile"><span class="dot"></span> <span id="sbTesters">1,248 testers online</span></span>
+            <span class="status-item hide-mobile"><span class="dot amber"></span> <span id="sbJobs">6 jobs added today</span></span>
+        </div>
+        <div class="status-item" id="clock">--:--:--</div>
+    </div>
+</div>
+
+<nav class="navbar">
+    <div class="container">
+        <a href="index.html" class="logo"><span class="bracket">&lt;</span>DGTechQA<span class="bracket">/&gt;</span></a>
+
+        <ul class="menu" id="navMenu">
+            <li><a href="index.html" class="active"><span class="ico">🏠</span>Home</a></li>
+            <li><a href="dashboard.html"><span class="ico">📊</span>Dashboard</a></li>
+           <!--/* <li><a href="discussions.html"><span class="ico">👨‍💻</span>Discussions</a></li> */-->
+            <li><a href="interviews.html"><span class="ico">🎯</span>Interview Qs</a></li>
+            <li><a href="jobs.html"><span class="ico">💼</span>Jobs</a></li>
+            
+            <li><a href="blogs.html"><span class="ico">📚</span>Blogs</a></li>
+            <li class="has-dropdown">
+                <a href="#" onclick="return false;"><span class="ico">🧩</span>Practice<span class="dropdown-arrow">▾</span></a>
+                <ul class="dropdown-menu">
+                    <li><a href="api-testing.html"><span class="ico">🔗</span>API Testing</a></li>
+                    <li><a href="performance.html"><span class="ico">☁️</span>Performance</a></li>
+                    <li><a href="automation.html"><span class="ico">🤖</span>Automation</a></li>
+                    <li><a href="selenium-practice.html"><span class="ico">🧪</span>Selenium Practice</a></li>
+                </ul>
+            </li>
+        </ul>
+
+        <div class="auth-buttons" id="navAuthArea"><!-- filled by navbar.js --></div>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+    </div>
+</nav>
+
+<div class="page-header">
+    <div class="container">
+        <div class="page-header-top">
+            <div class="page-title-row">
+                <div class="page-icon-badge">🤖</div>
+                <div>
+                    <h1>Automation Testing</h1>
+                    <p class="page-sub">Frameworks, Selenium, Playwright, Cypress, Appium and AI-assisted testing walkthroughs.</p>
+                </div>
+            </div>
+            <div class="page-stats">
+                <div><div class="stat-num">140</div><div class="stat-label">guides</div></div>
+                <div><div class="stat-num">5</div><div class="stat-label">frameworks covered</div></div>
+            </div>
+        </div>
+        <div class="filter-row">
+            <span class="chip active">All</span>
+            <span class="chip">Selenium</span>
+            <span class="chip">Playwright</span>
+            <span class="chip">Cypress</span>
+            <span class="chip">Appium</span>
+            <span class="chip">AI Testing</span>
+        </div>
+    </div>
+</div>
+
+<section class="section">
+    <div class="container">
+        <div class="dashboard">
+
+            <div class="guide-card">
+                <span class="guide-level level-beginner">Beginner</span>
+                <h3>Building your first Selenium + Java framework from scratch</h3>
+                <p>Page Object Model, TestNG runners, and a clean project structure to start from.</p>
+                <div class="guide-tools"><span>Selenium</span><span>Java</span><span>TestNG</span></div>
+                <a href="#" class="card-cta">Read guide →</a>
+            </div>
+
+            <div class="guide-card">
+                <span class="guide-level level-intermediate">Intermediate</span>
+                <h3>Parallel execution with Playwright across browsers</h3>
+                <p>Configuring workers, sharding test suites, and reading trace viewer output.</p>
+                <div class="guide-tools"><span>Playwright</span><span>TypeScript</span></div>
+                <a href="#" class="card-cta">Read guide →</a>
+            </div>
+
+            <div class="guide-card">
+                <span class="guide-level level-beginner">Beginner</span>
+                <h3>Cypress component testing for front-end teams</h3>
+                <p>Testing components in isolation before they hit a full end-to-end suite.</p>
+                <div class="guide-tools"><span>Cypress</span><span>React</span></div>
+                <a href="#" class="card-cta">Read guide →</a>
+            </div>
+
+            <div class="guide-card">
+                <span class="guide-level level-advanced">Advanced</span>
+                <h3>Cross-platform mobile automation with Appium 2.0</h3>
+                <p>Driver setup, capability configs, and handling flaky gestures on real devices.</p>
+                <div class="guide-tools"><span>Appium</span><span>Android</span><span>iOS</span></div>
+                <a href="#" class="card-cta">Read guide →</a>
+            </div>
+
+            <div class="guide-card">
+                <span class="guide-level level-intermediate">Intermediate</span>
+                <h3>Self-healing locators: how much should you trust AI?</h3>
+                <p>A practical look at AI-assisted element detection tools and their failure modes.</p>
+                <div class="guide-tools"><span>AI Testing</span><span>Selenium</span></div>
+                <a href="#" class="card-cta">Read guide →</a>
+            </div>
+
+            <div class="guide-card">
+                <span class="guide-level level-advanced">Advanced</span>
+                <h3>Designing a hybrid framework for web and API in one suite</h3>
+                <p>Sharing fixtures, auth tokens, and reporting between UI and API test layers.</p>
+                <div class="guide-tools"><span>Playwright</span><span>REST Assured</span></div>
+                <a href="#" class="card-cta">Read guide →</a>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="index.html" class="logo"><span class="bracket">&lt;</span>DGTechQA<span class="bracket">/&gt;</span></a>
+                <p>A community dashboard for QA engineers — interview prep, automation knowledge, job openings and honest tester discussions.</p>
+            </div>
+            <div class="footer-col">
+                <h5>Community</h5>
+                <a href="discussions.html">Discussions</a>
+                <a href="interviews.html">Interview Questions</a>
+                <a href="blogs.html">QA Blogs</a>
+            </div>
+            <div class="footer-col">
+                <h5>Testing</h5>
+                <a href="automation.html">Automation</a>
+                <a href="api-testing.html">API Testing</a>
+                <a href="performance.html">Performance</a>
+            </div>
+            <div class="footer-col">
+                <h5>Account</h5>
+                <a href="login.html">Log in</a>
+                <a href="register.html">Register</a>
+                <a href="jobs.html">QA Jobs</a>
+            </div>
+            <div class="footer-col footer-contact">
+                <h5>Contact</h5>
+                <p class="contact-name">Mr. Dnyaneshwar Ghate</p>
+                <p class="contact-role">Senior Automation Test Engineer</p>
+                <a href="tel:+919767101437" class="contact-line"><span class="ico">📞</span> +91 97671 01438</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2026 DGTechQA Community</span>
+            <span>build passing · v2.0</span>
+        </div>
+    </div>
+</footer>
+
+<script>
+function tick(){
+    const d = new Date();
+    document.getElementById('clock').textContent = d.toLocaleTimeString();
+}
+tick(); setInterval(tick, 1000);
+
+const toggle = document.getElementById('menuToggle');
+const menu = document.getElementById('navMenu');
+toggle.addEventListener('click', () => {
+    const isOpen = menu.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', isOpen);
+});
+</script>
+
+<script>
+(function loadStatusStats(){
+  fetch("stats-api.php")
+    .then(function(r){return r.json();})
+    .then(function(d){
+      if(d.status!=="success") return;
+      var ta=document.getElementById("sbTesters");
+      var tj=document.getElementById("sbJobs");
+      if(ta) ta.textContent=d.active_testers.toLocaleString()+" testers online";
+      if(tj) tj.textContent=d.jobs_today.toLocaleString()+" jobs added today";
+    })
+    .catch(function(){});
+  setTimeout(loadStatusStats, 60000);
+})();
+</script>
+</body>
+</html>

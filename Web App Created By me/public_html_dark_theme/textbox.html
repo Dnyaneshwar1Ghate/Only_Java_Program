@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Textbox Practice</title>
+<link rel="stylesheet" href="practice.css?v=2.1">
+</head>
+<body>
+
+<div class="container">
+
+<a href="selenium-practice.html" class="back-link">&larr; Back to Selenium Practice</a>
+
+<h1>Textbox Handling</h1>
+
+<!-- Practice UI -->
+
+<section class="card">
+
+<h2>Practice UI</h2>
+
+<input
+type="text"
+id="fullname"
+placeholder="Enter Full Name">
+
+<input
+type="email"
+id="email"
+placeholder="Enter Email">
+
+<textarea
+id="address"
+placeholder="Address">
+</textarea>
+
+<button>Submit</button>
+
+</section>
+
+<!-- Selenium Code -->
+
+<section class="card">
+
+<h2>Selenium Java Example</h2>
+
+<pre>
+WebElement name =
+driver.findElement(
+By.id("fullname"));
+
+name.sendKeys("John");
+
+WebElement email =
+driver.findElement(
+By.id("email"));
+
+email.sendKeys("john@test.com");
+</pre>
+
+</section>
+
+<!-- XPath -->
+
+<section class="card">
+
+<h2>XPath Examples</h2>
+
+<pre>
+//input[@id='fullname']
+
+//input[@type='email']
+
+//textarea[@id='address']
+</pre>
+
+</section>
+
+<!-- Interview -->
+
+<section class="card">
+
+<h2>Interview Questions</h2>
+
+<details>
+<summary>Difference between sendKeys and getText?</summary>
+<p>sendKeys enters data. getText reads visible text.</p>
+</details>
+
+<details>
+<summary>How to clear textbox?</summary>
+<p>Use clear() method.</p>
+</details>
+
+</section>
+
+<!-- Scenario -->
+
+<section class="card">
+
+<h2>Real World Scenario</h2>
+
+<p>
+Automate customer registration form
+for an e-commerce application.
+</p>
+
+</section>
+
+<!-- Challenge -->
+
+<section class="card">
+
+<h2>Challenge Task</h2>
+
+<p>
+Fill all fields and verify entered values.
+</p>
+
+<button onclick="showSolution()">
+Show Solution
+</button>
+
+<div id="solution" style="display:none">
+
+<pre>
+Assert.assertEquals(
+driver.findElement(
+By.id("fullname"))
+.getAttribute("value"),
+"John");
+</pre>
+
+</div>
+
+</section>
+
+<!-- Output -->
+
+<section class="card">
+
+<h2>Expected Output</h2>
+
+<ul>
+<li>Name entered successfully</li>
+<li>Email entered successfully</li>
+<li>Address entered successfully</li>
+</ul>
+
+</section>
+
+</div>
+
+<script>
+function showSolution(){
+document.getElementById("solution")
+.style.display="block";
+}
+</script>
+
+</body>
+</html>
